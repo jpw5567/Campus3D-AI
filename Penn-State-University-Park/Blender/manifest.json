@@ -1,0 +1,128 @@
+{
+  "campus": {
+    "objects": 5021,
+    "faces": 6182685
+  },
+  "buildings": {
+    "Old-Main": {
+      "collection": "01   OLD MAIN    /    Architecture",
+      "objects": 154,
+      "meshes": 137,
+      "polygons": 379720,
+      "cameras": 15,
+      "camera": "Study   /   Front"
+    },
+    "Schwab-Auditorium": {
+      "collection": "03   SCHWAB    /    Auditorium",
+      "objects": 130,
+      "meshes": 121,
+      "polygons": 96759,
+      "cameras": 6,
+      "camera": "Study   /   Mall facade"
+    },
+    "Carnegie": {
+      "collection": "04   CARNEGIE    /    College",
+      "objects": 120,
+      "meshes": 109,
+      "polygons": 95754,
+      "cameras": 5,
+      "camera": "Study   /   Carnegie steps"
+    },
+    "Old-Botany": {
+      "collection": "05   OLD BOTANY    /    Zoology",
+      "objects": 222,
+      "meshes": 216,
+      "polygons": 67690,
+      "cameras": 3,
+      "camera": "Study   /   Old Botany"
+    },
+    "Sparks": {
+      "collection": "06   SPARKS    /    Architecture",
+      "objects": 91,
+      "meshes": 75,
+      "polygons": 62598,
+      "cameras": 1,
+      "camera": "Study   /   Sparks"
+    },
+    "Burrowes": {
+      "collection": "07   BURROWES    /    Architecture",
+      "objects": 114,
+      "meshes": 109,
+      "polygons": 90686,
+      "cameras": 1,
+      "camera": "Study   /   Burrowes"
+    },
+    "McAllister": {
+      "collection": "08   MCALLISTER    /    Architecture",
+      "objects": 96,
+      "meshes": 92,
+      "polygons": 66526,
+      "cameras": 1,
+      "camera": "Study   /   McAllister"
+    },
+    "Henderson": {
+      "collection": "09   HENDERSON    /    Architecture",
+      "objects": 82,
+      "meshes": 78,
+      "polygons": 84785,
+      "cameras": 1,
+      "camera": "Study   /   Henderson"
+    },
+    "HUB-Robeson": {
+      "collection": "10   HUB-ROBESON    /    Architecture",
+      "objects": 105,
+      "meshes": 100,
+      "polygons": 76634,
+      "cameras": 1,
+      "camera": "Study   /   HUB-Robeson"
+    },
+    "Willard": {
+      "collection": "11   WILLARD    /    Architecture",
+      "objects": 94,
+      "meshes": 89,
+      "polygons": 64664,
+      "cameras": 1,
+      "camera": "Study   /   Willard"
+    },
+    "Chandlee": {
+      "collection": "12   CHANDLEE    /    Architecture",
+      "objects": 123,
+      "meshes": 119,
+      "polygons": 46810,
+      "cameras": 1,
+      "camera": "Study   /   Chandlee"
+    },
+    "Pattee-Paterno": {
+      "collection": "13   PATTEE    /    Architecture",
+      "objects": 159,
+      "meshes": 141,
+      "polygons": 63342,
+      "cameras": 1,
+      "camera": "Study   /   Pattee"
+    },
+    "Biobehavioral-Health": {
+      "collection": "14   BBH    /    Architecture",
+      "objects": 75,
+      "meshes": 71,
+      "polygons": 61615,
+      "cameras": 1,
+      "camera": "Study   /   BBH"
+    },
+    "Davey": {
+      "collection": "15   DAVEY    /    Architecture",
+      "objects": 111,
+      "meshes": 105,
+      "polygons": 57456,
+      "cameras": 1,
+      "camera": "Study   /   Davey"
+    },
+    "Pond": {
+      "collection": "16   POND    /    Architecture",
+      "objects": 66,
+      "meshes": 63,
+      "polygons": 98610,
+      "cameras": 1,
+      "camera": "Study   /   Pond"
+    }
+  }
+}

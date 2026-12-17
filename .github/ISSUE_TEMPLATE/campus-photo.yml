@@ -1,0 +1,45 @@
+name: Share campus photos
+description: Help reconstruct a building, an interior, a footpath or a neighborhood street.
+title: "[Photos] University Park — "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing a part of campus. **Anyone can download an attachment here, including its metadata.** Review the files before uploading. Originals may contain exact coordinates, times and device identifiers. If you want to arrange a private handoff, open a blank issue with just the building name and no files or personal contact details.
+        [Photo guide and current requests](https://github.com/jpw5567/Campus3D-AI/blob/main/CONTRIBUTING.md)
+  - type: input
+    id: place
+    attributes:
+      label: Building, path or intersection
+      placeholder: "Paterno Library, east plaza"
+    validations:
+      required: true
+  - type: textarea
+    id: view
+    attributes:
+      label: Where were you standing and which way were you looking?
+      description: An approximate date helps us distinguish renovations. Include the time zone if known.
+      placeholder: "October 2025. On the plaza facing the east doors, then inside looking back out."
+  - type: textarea
+    id: files
+    attributes:
+      label: Original photos with metadata
+      description: Drag in your original files or a ZIP containing them. Keep all available metadata intact. Up to 10 MB per image or 25 MB per ZIP. Let the upload finish before submitting.
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Optional photo credit
+      description: Enter the name or handle you prefer, or write “no credit”. Your GitHub account is visible on this public issue.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission and public visibility
+      options:
+        - label: I took these photos or have permission to share them for this purpose. I allow the project to retain and use the files and metadata as modeling references and publish the resulting models and renders.
+          required: true
+        - label: I reviewed the images and metadata and am comfortable making them public. They contain no identifiable bystanders or sensitive details.
+          required: true
+        - label: The project may also show my photos in public comparisons and documentation with my credit preference above.
+          required: false

@@ -1,0 +1,2913 @@
+{
+ "errors": [],
+ "routes": [
+  {
+   "name": "Pollock",
+   "start": [
+    0,
+    27.9,
+    2.959
+   ],
+   "end": [
+    0,
+    5.36,
+    5.05
+   ],
+   "gap": 0.161,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pollock out",
+   "start": [
+    0,
+    5.36,
+    5.05
+   ],
+   "end": [
+    0,
+    27.9,
+    2.959
+   ],
+   "gap": 0.16,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Shop",
+   "start": [
+    -10,
+    -3.2,
+    4.983
+   ],
+   "end": [
+    -10,
+    -1.68,
+    4.995
+   ],
+   "gap": 0.001,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Shop",
+   "start": [
+    -10,
+    -1.68,
+    4.995
+   ],
+   "end": [
+    -8.52,
+    -1.68,
+    5.012
+   ],
+   "gap": 0.001,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Shop out",
+   "start": [
+    -8.52,
+    -1.68,
+    5.012
+   ],
+   "end": [
+    -10,
+    -1.68,
+    4.995
+   ],
+   "gap": 0.001,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Shop out",
+   "start": [
+    -10,
+    -1.68,
+    4.995
+   ],
+   "end": [
+    -10,
+    -3.2,
+    4.983
+   ],
+   "gap": 0.001,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Enter",
+   "start": [
+    0,
+    5.599,
+    5.05
+   ],
+   "end": [
+    0,
+    3.09,
+    5.05
+   ],
+   "gap": 0,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Office",
+   "start": [
+    0,
+    3.09,
+    5.05
+   ],
+   "end": [
+    -4.25,
+    3.09,
+    5.05
+   ],
+   "gap": 0,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Hall",
+   "start": [
+    -4.25,
+    3.09,
+    5.05
+   ],
+   "end": [
+    0,
+    3.09,
+    5.05
+   ],
+   "gap": 0,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Exit",
+   "start": [
+    0,
+    3.09,
+    5.05
+   ],
+   "end": [
+    0,
+    5.58,
+    5.05
+   ],
+   "gap": 0,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Liberal Arts",
+   "start": [
+    -0.5,
+    31.52,
+    7.901
+   ],
+   "end": [
+    -0.5,
+    12.19,
+    9.821
+   ],
+   "gap": 0.172,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Liberal Arts out",
+   "start": [
+    -0.5,
+    12.19,
+    9.821
+   ],
+   "end": [
+    -0.5,
+    31.52,
+    7.901
+   ],
+   "gap": 0.173,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "South wing",
+   "start": [
+    -39.29,
+    31.05,
+    7.412
+   ],
+   "end": [
+    -39.29,
+    20.765,
+    9.82
+   ],
+   "gap": 0.161,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "South wing out",
+   "start": [
+    -39.29,
+    20.765,
+    9.82
+   ],
+   "end": [
+    -39.29,
+    31.05,
+    7.412
+   ],
+   "gap": 0.163,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "North wing",
+   "start": [
+    39.687,
+    42.9,
+    9.068
+   ],
+   "end": [
+    39.687,
+    20.782,
+    9.826
+   ],
+   "gap": 0.008,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "North wing out",
+   "start": [
+    39.687,
+    20.782,
+    9.826
+   ],
+   "end": [
+    39.687,
+    42.9,
+    9.068
+   ],
+   "gap": 0.008,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "South rear",
+   "start": [
+    -39.495,
+    -30,
+    5.871
+   ],
+   "end": [
+    -39.495,
+    -14.68,
+    9.823
+   ],
+   "gap": 0.187,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "South rear out",
+   "start": [
+    -39.495,
+    -14.68,
+    9.823
+   ],
+   "end": [
+    -39.495,
+    -30,
+    5.871
+   ],
+   "gap": 0.189,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "North rear",
+   "start": [
+    39.219,
+    -24.65,
+    8.523
+   ],
+   "end": [
+    39.219,
+    -14.66,
+    9.799
+   ],
+   "gap": 0.15,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "North rear out",
+   "start": [
+    39.219,
+    -14.66,
+    9.799
+   ],
+   "end": [
+    39.219,
+    -24.65,
+    8.523
+   ],
+   "gap": 0.15,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Burrowes",
+   "start": [
+    1.15,
+    39,
+    7.656
+   ],
+   "end": [
+    1.15,
+    13.54,
+    9.127
+   ],
+   "gap": 0.112,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Burrowes",
+   "start": [
+    1.15,
+    13.54,
+    9.127
+   ],
+   "end": [
+    0.12,
+    12.68,
+    9.137
+   ],
+   "gap": 0.001,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Burrowes",
+   "start": [
+    0.12,
+    12.68,
+    9.137
+   ],
+   "end": [
+    0.12,
+    9.963,
+    9.745
+   ],
+   "gap": 0.136,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Burrowes out",
+   "start": [
+    0.12,
+    9.963,
+    9.745
+   ],
+   "end": [
+    0.12,
+    12.68,
+    9.137
+   ],
+   "gap": 0.136,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Burrowes out",
+   "start": [
+    0.12,
+    12.68,
+    9.137
+   ],
+   "end": [
+    1.15,
+    13.54,
+    9.127
+   ],
+   "gap": 0.001,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Burrowes out",
+   "start": [
+    1.15,
+    13.54,
+    9.127
+   ],
+   "end": [
+    1.15,
+    39,
+    7.656
+   ],
+   "gap": 0.121,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Left flight",
+   "start": [
+    -4.87,
+    23.75,
+    0.581
+   ],
+   "end": [
+    0,
+    23.75,
+    1.809
+   ],
+   "gap": 0.176,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Left flight",
+   "start": [
+    0,
+    23.75,
+    1.809
+   ],
+   "end": [
+    0,
+    21.91,
+    2.171
+   ],
+   "gap": 0.184,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Left flight out",
+   "start": [
+    0,
+    21.91,
+    2.171
+   ],
+   "end": [
+    0,
+    23.75,
+    1.809
+   ],
+   "gap": 0.184,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Left flight out",
+   "start": [
+    0,
+    23.75,
+    1.809
+   ],
+   "end": [
+    -4.87,
+    23.75,
+    0.581
+   ],
+   "gap": 0.176,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Right flight",
+   "start": [
+    5.42,
+    23.75,
+    0.232
+   ],
+   "end": [
+    0,
+    23.75,
+    1.809
+   ],
+   "gap": 0.175,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Right flight",
+   "start": [
+    0,
+    23.75,
+    1.809
+   ],
+   "end": [
+    0,
+    21.91,
+    2.171
+   ],
+   "gap": 0.184,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Right flight out",
+   "start": [
+    0,
+    21.91,
+    2.171
+   ],
+   "end": [
+    0,
+    23.75,
+    1.809
+   ],
+   "gap": 0.184,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Right flight out",
+   "start": [
+    0,
+    23.75,
+    1.809
+   ],
+   "end": [
+    5.42,
+    23.75,
+    0.232
+   ],
+   "gap": 0.175,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Henderson portico",
+   "start": [
+    0,
+    27.22,
+    -3.503
+   ],
+   "end": [
+    0,
+    21.8,
+    -3.237
+   ],
+   "gap": 0.01,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Henderson portico",
+   "start": [
+    0,
+    21.8,
+    -3.237
+   ],
+   "end": [
+    0,
+    18,
+    -1.907
+   ],
+   "gap": 0.146,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Henderson portico",
+   "start": [
+    0,
+    18,
+    -1.907
+   ],
+   "end": [
+    0,
+    12.1,
+    -1.91
+   ],
+   "gap": 0.003,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Henderson portico out",
+   "start": [
+    0,
+    12.1,
+    -1.91
+   ],
+   "end": [
+    0,
+    18,
+    -1.907
+   ],
+   "gap": 0.003,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Henderson portico out",
+   "start": [
+    0,
+    18,
+    -1.907
+   ],
+   "end": [
+    0,
+    21.8,
+    -3.237
+   ],
+   "gap": 0.146,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Henderson portico out",
+   "start": [
+    0,
+    21.8,
+    -3.237
+   ],
+   "end": [
+    0,
+    27.22,
+    -3.503
+   ],
+   "gap": 0.009,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Henderson outer steps",
+   "start": [
+    3.66,
+    26.7,
+    -3.572
+   ],
+   "end": [
+    3.66,
+    21.7,
+    -3.23
+   ],
+   "gap": 0.084,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Henderson outer steps",
+   "start": [
+    3.66,
+    21.7,
+    -3.23
+   ],
+   "end": [
+    3.66,
+    16.72,
+    -1.907
+   ],
+   "gap": 0.146,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Henderson outer steps out",
+   "start": [
+    3.66,
+    16.72,
+    -1.907
+   ],
+   "end": [
+    3.66,
+    21.7,
+    -3.23
+   ],
+   "gap": 0.146,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Henderson outer steps out",
+   "start": [
+    3.66,
+    21.7,
+    -3.23
+   ],
+   "end": [
+    3.66,
+    26.7,
+    -3.572
+   ],
+   "gap": 0.085,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pollock doors",
+   "start": [
+    -27.53,
+    -49.61,
+    2.582
+   ],
+   "end": [
+    -27.53,
+    -45.12,
+    2.695
+   ],
+   "gap": 0.002,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pollock doors out",
+   "start": [
+    -27.53,
+    -45.12,
+    2.695
+   ],
+   "end": [
+    -27.53,
+    -49.61,
+    2.582
+   ],
+   "gap": 0.002,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Heritage steps",
+   "start": [
+    51.29,
+    44.58,
+    -4.844
+   ],
+   "end": [
+    49.226,
+    43.046,
+    -4.17
+   ],
+   "gap": 0.167,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Heritage steps out",
+   "start": [
+    49.226,
+    43.046,
+    -4.17
+   ],
+   "end": [
+    51.29,
+    44.58,
+    -4.844
+   ],
+   "gap": 0.167,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Bookstore walk",
+   "start": [
+    83.777,
+    1.247,
+    -0.608
+   ],
+   "end": [
+    75.291,
+    -4.643,
+    -0.513
+   ],
+   "gap": 0.003,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Bookstore walk out",
+   "start": [
+    75.291,
+    -4.643,
+    -0.513
+   ],
+   "end": [
+    83.777,
+    1.247,
+    -0.608
+   ],
+   "gap": 0.003,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Terrace doors",
+   "start": [
+    -22.05,
+    39.28,
+    -1.708
+   ],
+   "end": [
+    -22.05,
+    26.25,
+    -1.139
+   ],
+   "gap": 0.01,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Terrace doors out",
+   "start": [
+    -22.05,
+    26.25,
+    -1.139
+   ],
+   "end": [
+    -22.05,
+    39.28,
+    -1.708
+   ],
+   "gap": 0.01,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Willard steps",
+   "start": [
+    -4.65,
+    47.8,
+    1.059
+   ],
+   "end": [
+    -4.65,
+    38.15,
+    2.86
+   ],
+   "gap": 0.142,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Willard steps out",
+   "start": [
+    -4.65,
+    38.15,
+    2.86
+   ],
+   "end": [
+    -4.65,
+    47.8,
+    1.059
+   ],
+   "gap": 0.142,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Willard Pollock",
+   "start": [
+    48,
+    -18.01,
+    1.566
+   ],
+   "end": [
+    35.4,
+    -18.01,
+    3.31
+   ],
+   "gap": 0.169,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Willard Pollock out",
+   "start": [
+    35.4,
+    -18.01,
+    3.31
+   ],
+   "end": [
+    48,
+    -18.01,
+    1.566
+   ],
+   "gap": 0.169,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Willard west door",
+   "start": [
+    34,
+    25.04,
+    1.769
+   ],
+   "end": [
+    28,
+    25.04,
+    2.86
+   ],
+   "gap": 0.155,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Willard west door out",
+   "start": [
+    28,
+    25.04,
+    2.86
+   ],
+   "end": [
+    34,
+    25.04,
+    1.769
+   ],
+   "gap": 0.155,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Chandlee front",
+   "start": [
+    15.42,
+    43.72,
+    1.887
+   ],
+   "end": [
+    15.42,
+    26.88,
+    3.589
+   ],
+   "gap": 0.158,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Chandlee front out",
+   "start": [
+    15.42,
+    26.88,
+    3.589
+   ],
+   "end": [
+    15.42,
+    43.72,
+    1.887
+   ],
+   "gap": 0.158,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Chandlee east",
+   "start": [
+    33.45,
+    12.17,
+    2.202
+   ],
+   "end": [
+    24.662,
+    12.17,
+    3.587
+   ],
+   "gap": 0.163,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Chandlee east out",
+   "start": [
+    24.662,
+    12.17,
+    3.587
+   ],
+   "end": [
+    33.45,
+    12.17,
+    2.202
+   ],
+   "gap": 0.163,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Chandlee west",
+   "start": [
+    -32.67,
+    12.19,
+    3.573
+   ],
+   "end": [
+    -26.28,
+    12.19,
+    3.583
+   ],
+   "gap": 0.003,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Chandlee west out",
+   "start": [
+    -26.28,
+    12.19,
+    3.583
+   ],
+   "end": [
+    -32.67,
+    12.19,
+    3.573
+   ],
+   "gap": 0.003,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Chandlee north",
+   "start": [
+    10.32,
+    -28.86,
+    3.088
+   ],
+   "end": [
+    10.32,
+    -25.11,
+    3.585
+   ],
+   "gap": 0.138,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Chandlee north out",
+   "start": [
+    10.32,
+    -25.11,
+    3.585
+   ],
+   "end": [
+    10.32,
+    -28.86,
+    3.088
+   ],
+   "gap": 0.138,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pattee Mall",
+   "start": [
+    -25.685,
+    48.26,
+    9.529
+   ],
+   "end": [
+    -25.685,
+    38.56,
+    11.368
+   ],
+   "gap": 0.142,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pattee Mall",
+   "start": [
+    -25.685,
+    38.56,
+    11.368
+   ],
+   "end": [
+    -26.905,
+    37.414,
+    11.368
+   ],
+   "gap": 0,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pattee Mall",
+   "start": [
+    -26.905,
+    37.414,
+    11.368
+   ],
+   "end": [
+    -26.905,
+    28.74,
+    12.683
+   ],
+   "gap": 0.146,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pattee Mall out",
+   "start": [
+    -26.905,
+    28.74,
+    12.683
+   ],
+   "end": [
+    -26.905,
+    37.414,
+    11.368
+   ],
+   "gap": 0.146,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pattee Mall out",
+   "start": [
+    -26.905,
+    37.414,
+    11.368
+   ],
+   "end": [
+    -25.685,
+    38.56,
+    11.368
+   ],
+   "gap": 0,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pattee Mall out",
+   "start": [
+    -25.685,
+    38.56,
+    11.368
+   ],
+   "end": [
+    -25.685,
+    48.26,
+    9.529
+   ],
+   "gap": 0.147,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "West Pattee",
+   "start": [
+    -70.11,
+    27.516,
+    9.481
+   ],
+   "end": [
+    -68.43,
+    22.582,
+    9.491
+   ],
+   "gap": 0,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "West Pattee out",
+   "start": [
+    -68.43,
+    22.582,
+    9.491
+   ],
+   "end": [
+    -70.11,
+    27.516,
+    9.481
+   ],
+   "gap": 0,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Library East",
+   "start": [
+    19.543,
+    -16.256,
+    12.811
+   ],
+   "end": [
+    19.543,
+    -6.673,
+    12.797
+   ],
+   "gap": 0,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Library East out",
+   "start": [
+    19.543,
+    -6.673,
+    12.797
+   ],
+   "end": [
+    19.543,
+    -16.256,
+    12.811
+   ],
+   "gap": 0,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Paterno stairs",
+   "start": [
+    29.99,
+    32.877,
+    9.462
+   ],
+   "end": [
+    35.077,
+    27.742,
+    10.353
+   ],
+   "gap": 0.164,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Paterno stairs out",
+   "start": [
+    35.077,
+    27.742,
+    10.353
+   ],
+   "end": [
+    29.99,
+    32.877,
+    9.462
+   ],
+   "gap": 0.164,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "BBH lawn entrance",
+   "start": [
+    4.21,
+    45.7,
+    -6.189
+   ],
+   "end": [
+    4.21,
+    41.45,
+    -6.218
+   ],
+   "gap": 0.005,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "BBH lawn entrance",
+   "start": [
+    4.21,
+    41.45,
+    -6.218
+   ],
+   "end": [
+    4.21,
+    36.31,
+    -6.201
+   ],
+   "gap": 0.001,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "BBH lawn entrance out",
+   "start": [
+    4.21,
+    36.31,
+    -6.201
+   ],
+   "end": [
+    4.21,
+    41.45,
+    -6.218
+   ],
+   "gap": 0.001,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "BBH lawn entrance out",
+   "start": [
+    4.21,
+    41.45,
+    -6.218
+   ],
+   "end": [
+    4.21,
+    45.7,
+    -6.189
+   ],
+   "gap": 0.005,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "BBH terrace entrance",
+   "start": [
+    -15.92,
+    -15.785,
+    -6.223
+   ],
+   "end": [
+    -10.358,
+    -15.785,
+    -6.197
+   ],
+   "gap": 0.025,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "BBH terrace entrance",
+   "start": [
+    -10.358,
+    -15.785,
+    -6.197
+   ],
+   "end": [
+    -6.36,
+    -15.785,
+    -6.197
+   ],
+   "gap": 0,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "BBH terrace entrance out",
+   "start": [
+    -6.36,
+    -15.785,
+    -6.197
+   ],
+   "end": [
+    -10.358,
+    -15.785,
+    -6.197
+   ],
+   "gap": 0,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "BBH terrace entrance out",
+   "start": [
+    -10.358,
+    -15.785,
+    -6.197
+   ],
+   "end": [
+    -15.92,
+    -15.785,
+    -6.223
+   ],
+   "gap": 0.025,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Davey Pollock steps",
+   "start": [
+    6.17,
+    38.66,
+    2.269
+   ],
+   "end": [
+    6.17,
+    26.83,
+    3.709
+   ],
+   "gap": 0.17,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Davey Pollock steps out",
+   "start": [
+    6.17,
+    26.83,
+    3.709
+   ],
+   "end": [
+    6.17,
+    38.66,
+    2.269
+   ],
+   "gap": 0.17,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Davey west entrance",
+   "start": [
+    -32.5,
+    13.575,
+    2.619
+   ],
+   "end": [
+    -22.96,
+    13.575,
+    3.709
+   ],
+   "gap": 0.174,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Davey west entrance out",
+   "start": [
+    -22.96,
+    13.575,
+    3.709
+   ],
+   "end": [
+    -32.5,
+    13.575,
+    2.619
+   ],
+   "gap": 0.174,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Davey bridge",
+   "start": [
+    25.6,
+    24.1,
+    2.657
+   ],
+   "end": [
+    25.6,
+    14.2,
+    2.814
+   ],
+   "gap": 0.002,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Davey bridge",
+   "start": [
+    25.6,
+    14.2,
+    2.814
+   ],
+   "end": [
+    25.6,
+    1.5,
+    2.862
+   ],
+   "gap": 0.001,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Davey bridge out",
+   "start": [
+    25.6,
+    1.5,
+    2.862
+   ],
+   "end": [
+    25.6,
+    14.2,
+    2.814
+   ],
+   "gap": 0.001,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Davey bridge out",
+   "start": [
+    25.6,
+    14.2,
+    2.814
+   ],
+   "end": [
+    25.6,
+    24.1,
+    2.657
+   ],
+   "gap": 0.002,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Osmond half of bridge",
+   "start": [
+    29.54,
+    20,
+    2.796
+   ],
+   "end": [
+    29.54,
+    3,
+    3.044
+   ],
+   "gap": 0.002,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Osmond half of bridge out",
+   "start": [
+    29.54,
+    3,
+    3.044
+   ],
+   "end": [
+    29.54,
+    20,
+    2.796
+   ],
+   "gap": 0.002,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pond north walk",
+   "start": [
+    -6.538,
+    -13.602,
+    4.762
+   ],
+   "end": [
+    -6.538,
+    -5.141,
+    4.929
+   ],
+   "gap": 0.005,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pond north walk out",
+   "start": [
+    -6.538,
+    -5.141,
+    4.929
+   ],
+   "end": [
+    -6.538,
+    -13.602,
+    4.762
+   ],
+   "gap": 0.005,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pond south walk",
+   "start": [
+    10.922,
+    -14.804,
+    4.652
+   ],
+   "end": [
+    10.922,
+    -5.132,
+    4.929
+   ],
+   "gap": 0.005,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pond south walk out",
+   "start": [
+    10.922,
+    -5.132,
+    4.929
+   ],
+   "end": [
+    10.922,
+    -14.804,
+    4.652
+   ],
+   "gap": 0.005,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pond rear",
+   "start": [
+    -6.535,
+    19.409,
+    4.798
+   ],
+   "end": [
+    -6.535,
+    12.083,
+    4.929
+   ],
+   "gap": 0.006,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pond rear out",
+   "start": [
+    -6.535,
+    12.083,
+    4.929
+   ],
+   "end": [
+    -6.535,
+    19.409,
+    4.798
+   ],
+   "gap": 0.006,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pond service",
+   "start": [
+    31.185,
+    16.098,
+    4.157
+   ],
+   "end": [
+    31.185,
+    10.94,
+    4.929
+   ],
+   "gap": 0.162,
+   "air": 0,
+   "drift": 0
+  },
+  {
+   "name": "Pond service out",
+   "start": [
+    31.185,
+    10.94,
+    4.929
+   ],
+   "end": [
+    31.185,
+    16.098,
+    4.157
+   ],
+   "gap": 0.162,
+   "air": 0,
+   "drift": 0
+  }
+ ],
+ "rails": [
+  {
+   "building": "botany",
+   "position": [
+    -1.01,
+    6.225,
+    5.628
+   ],
+   "expected": 5.628
+  },
+  {
+   "building": "botany",
+   "position": [
+    1.22,
+    6.225,
+    5.628
+   ],
+   "expected": 5.628
+  },
+  {
+   "building": "sparks",
+   "position": [
+    -4.663,
+    26.315,
+    9.445
+   ],
+   "expected": 9.445
+  },
+  {
+   "building": "sparks",
+   "position": [
+    -2.344,
+    26.315,
+    9.445
+   ],
+   "expected": 9.445
+  },
+  {
+   "building": "sparks",
+   "position": [
+    0.097,
+    26.315,
+    9.445
+   ],
+   "expected": 9.445
+  },
+  {
+   "building": "sparks",
+   "position": [
+    2.538,
+    26.315,
+    9.445
+   ],
+   "expected": 9.445
+  },
+  {
+   "building": "sparks",
+   "position": [
+    4.857,
+    26.315,
+    9.446
+   ],
+   "expected": 9.445
+  },
+  {
+   "building": "sparks",
+   "position": [
+    -40.74,
+    21.919,
+    10.365
+   ],
+   "expected": 10.365
+  },
+  {
+   "building": "sparks",
+   "position": [
+    -37.84,
+    21.919,
+    10.365
+   ],
+   "expected": 10.365
+  },
+  {
+   "building": "sparks",
+   "position": [
+    -40.74,
+    26.429,
+    9.393
+   ],
+   "expected": 9.393
+  },
+  {
+   "building": "sparks",
+   "position": [
+    -37.84,
+    26.429,
+    9.393
+   ],
+   "expected": 9.393
+  },
+  {
+   "building": "sparks",
+   "position": [
+    -40.934,
+    -15.813,
+    10.427
+   ],
+   "expected": 10.427
+  },
+  {
+   "building": "sparks",
+   "position": [
+    -38.056,
+    -15.813,
+    10.427
+   ],
+   "expected": 10.427
+  },
+  {
+   "building": "sparks",
+   "position": [
+    -40.934,
+    -19.92,
+    9.478
+   ],
+   "expected": 9.479
+  },
+  {
+   "building": "sparks",
+   "position": [
+    -38.056,
+    -19.92,
+    9.478
+   ],
+   "expected": 9.479
+  },
+  {
+   "building": "sparks",
+   "position": [
+    -40.934,
+    -25.658,
+    8.16
+   ],
+   "expected": 8.16
+  },
+  {
+   "building": "sparks",
+   "position": [
+    -38.056,
+    -25.658,
+    8.16
+   ],
+   "expected": 8.16
+  },
+  {
+   "building": "sparks",
+   "position": [
+    37.827,
+    -16.646,
+    10.211
+   ],
+   "expected": 10.211
+  },
+  {
+   "building": "sparks",
+   "position": [
+    40.611,
+    -16.646,
+    10.211
+   ],
+   "expected": 10.211
+  },
+  {
+   "building": "burrowes",
+   "position": [
+    -4.482,
+    11.407,
+    10.308
+   ],
+   "expected": 10.308
+  },
+  {
+   "building": "burrowes",
+   "position": [
+    4.887,
+    11.407,
+    10.308
+   ],
+   "expected": 10.308
+  },
+  {
+   "building": "burrowes",
+   "position": [
+    -4.529,
+    23.891,
+    9.621
+   ],
+   "expected": 9.621
+  },
+  {
+   "building": "burrowes",
+   "position": [
+    -2.164,
+    23.891,
+    9.621
+   ],
+   "expected": 9.621
+  },
+  {
+   "building": "burrowes",
+   "position": [
+    0.206,
+    23.891,
+    9.621
+   ],
+   "expected": 9.621
+  },
+  {
+   "building": "burrowes",
+   "position": [
+    2.581,
+    23.891,
+    9.621
+   ],
+   "expected": 9.621
+  },
+  {
+   "building": "burrowes",
+   "position": [
+    4.948,
+    23.891,
+    9.621
+   ],
+   "expected": 9.621
+  },
+  {
+   "building": "mcallister",
+   "position": [
+    -3.005,
+    23.052,
+    2.07
+   ],
+   "expected": 2.07
+  },
+  {
+   "building": "mcallister",
+   "position": [
+    -3.005,
+    24.515,
+    2.07
+   ],
+   "expected": 2.07
+  },
+  {
+   "building": "mcallister",
+   "position": [
+    3.395,
+    23.052,
+    1.984
+   ],
+   "expected": 1.984
+  },
+  {
+   "building": "mcallister",
+   "position": [
+    3.395,
+    24.515,
+    1.985
+   ],
+   "expected": 1.984
+  },
+  {
+   "building": "mcallister",
+   "position": [
+    0.11,
+    24.515,
+    2.768
+   ],
+   "expected": 2.768
+  },
+  {
+   "building": "mcallister",
+   "position": [
+    -1.91,
+    22.26,
+    2.957
+   ],
+   "expected": 2.957
+  },
+  {
+   "building": "mcallister",
+   "position": [
+    1.94,
+    22.26,
+    2.957
+   ],
+   "expected": 2.957
+  },
+  {
+   "building": "henderson",
+   "position": [
+    -2.21,
+    18.374,
+    -0.992
+   ],
+   "expected": -0.992
+  },
+  {
+   "building": "henderson",
+   "position": [
+    -2.21,
+    20.255,
+    -1.61
+   ],
+   "expected": -1.61
+  },
+  {
+   "building": "henderson",
+   "position": [
+    -2.21,
+    21.838,
+    -2.228
+   ],
+   "expected": -2.228
+  },
+  {
+   "building": "henderson",
+   "position": [
+    2.21,
+    18.375,
+    -0.992
+   ],
+   "expected": -0.992
+  },
+  {
+   "building": "henderson",
+   "position": [
+    2.21,
+    20.255,
+    -1.61
+   ],
+   "expected": -1.61
+  },
+  {
+   "building": "henderson",
+   "position": [
+    2.21,
+    21.838,
+    -2.228
+   ],
+   "expected": -2.228
+  },
+  {
+   "building": "hub",
+   "position": [
+    51.895,
+    38.337,
+    -3.15
+   ],
+   "expected": -3.15
+  },
+  {
+   "building": "hub",
+   "position": [
+    52.703,
+    38.505,
+    -3.471
+   ],
+   "expected": -3.471
+  },
+  {
+   "building": "hub",
+   "position": [
+    45.865,
+    46.704,
+    -3.15
+   ],
+   "expected": -3.15
+  },
+  {
+   "building": "hub",
+   "position": [
+    46.28,
+    47.417,
+    -3.472
+   ],
+   "expected": -3.471
+  },
+  {
+   "building": "hub",
+   "position": [
+    79.98,
+    16.973,
+    3.689
+   ],
+   "expected": 3.689
+  },
+  {
+   "building": "hub",
+   "position": [
+    -62.429,
+    14.281,
+    -0.388
+   ],
+   "expected": -0.388
+  },
+  {
+   "building": "hub",
+   "position": [
+    -59.536,
+    14.072,
+    -0.388
+   ],
+   "expected": -0.388
+  },
+  {
+   "building": "willard",
+   "position": [
+    -6.007,
+    40.747,
+    3.447
+   ],
+   "expected": 3.447
+  },
+  {
+   "building": "willard",
+   "position": [
+    -5.789,
+    40.747,
+    3.447
+   ],
+   "expected": 3.447
+  },
+  {
+   "building": "willard",
+   "position": [
+    -3.589,
+    40.747,
+    3.447
+   ],
+   "expected": 3.447
+  },
+  {
+   "building": "willard",
+   "position": [
+    -3.371,
+    40.747,
+    3.447
+   ],
+   "expected": 3.447
+  },
+  {
+   "building": "willard",
+   "position": [
+    -1.171,
+    40.747,
+    3.447
+   ],
+   "expected": 3.447
+  },
+  {
+   "building": "willard",
+   "position": [
+    -0.953,
+    40.747,
+    3.447
+   ],
+   "expected": 3.447
+  },
+  {
+   "building": "willard",
+   "position": [
+    -6.007,
+    44.258,
+    2.597
+   ],
+   "expected": 2.597
+  },
+  {
+   "building": "willard",
+   "position": [
+    -5.789,
+    44.258,
+    2.597
+   ],
+   "expected": 2.597
+  },
+  {
+   "building": "willard",
+   "position": [
+    -3.589,
+    44.258,
+    2.597
+   ],
+   "expected": 2.597
+  },
+  {
+   "building": "willard",
+   "position": [
+    -3.371,
+    44.258,
+    2.597
+   ],
+   "expected": 2.597
+  },
+  {
+   "building": "willard",
+   "position": [
+    -1.171,
+    44.258,
+    2.597
+   ],
+   "expected": 2.597
+  },
+  {
+   "building": "willard",
+   "position": [
+    -0.953,
+    44.258,
+    2.597
+   ],
+   "expected": 2.597
+  },
+  {
+   "building": "willard",
+   "position": [
+    40.476,
+    -16.538,
+    3.894
+   ],
+   "expected": 3.894
+  },
+  {
+   "building": "willard",
+   "position": [
+    40.476,
+    -19.66,
+    3.894
+   ],
+   "expected": 3.894
+  },
+  {
+   "building": "willard",
+   "position": [
+    40.476,
+    -22.782,
+    3.894
+   ],
+   "expected": 3.894
+  },
+  {
+   "building": "willard",
+   "position": [
+    44.746,
+    -16.538,
+    3.079
+   ],
+   "expected": 3.079
+  },
+  {
+   "building": "willard",
+   "position": [
+    44.746,
+    -19.66,
+    3.079
+   ],
+   "expected": 3.079
+  },
+  {
+   "building": "willard",
+   "position": [
+    44.746,
+    -22.782,
+    3.079
+   ],
+   "expected": 3.079
+  },
+  {
+   "building": "willard",
+   "position": [
+    29.342,
+    28.451,
+    3.563
+   ],
+   "expected": 3.563
+  },
+  {
+   "building": "willard",
+   "position": [
+    29.342,
+    28.233,
+    3.563
+   ],
+   "expected": 3.563
+  },
+  {
+   "building": "willard",
+   "position": [
+    29.342,
+    26.238,
+    3.563
+   ],
+   "expected": 3.563
+  },
+  {
+   "building": "willard",
+   "position": [
+    29.342,
+    26.02,
+    3.564
+   ],
+   "expected": 3.563
+  },
+  {
+   "building": "willard",
+   "position": [
+    29.342,
+    24.025,
+    3.563
+   ],
+   "expected": 3.563
+  },
+  {
+   "building": "willard",
+   "position": [
+    29.342,
+    23.807,
+    3.563
+   ],
+   "expected": 3.563
+  },
+  {
+   "building": "willard",
+   "position": [
+    30.917,
+    34.576,
+    3.279
+   ],
+   "expected": 3.279
+  },
+  {
+   "building": "willard",
+   "position": [
+    32.552,
+    34.576,
+    3.279
+   ],
+   "expected": 3.279
+  },
+  {
+   "building": "chandlee",
+   "position": [
+    13.642,
+    29.714,
+    4.061
+   ],
+   "expected": 4.061
+  },
+  {
+   "building": "chandlee",
+   "position": [
+    13.642,
+    34.137,
+    3.435
+   ],
+   "expected": 3.435
+  },
+  {
+   "building": "chandlee",
+   "position": [
+    16.547,
+    29.714,
+    4.061
+   ],
+   "expected": 4.061
+  },
+  {
+   "building": "chandlee",
+   "position": [
+    16.547,
+    34.137,
+    3.435
+   ],
+   "expected": 3.435
+  },
+  {
+   "building": "chandlee",
+   "position": [
+    19.452,
+    29.714,
+    4.06
+   ],
+   "expected": 4.061
+  },
+  {
+   "building": "chandlee",
+   "position": [
+    19.452,
+    34.137,
+    3.435
+   ],
+   "expected": 3.435
+  },
+  {
+   "building": "chandlee",
+   "position": [
+    27.094,
+    13.178,
+    3.963
+   ],
+   "expected": 3.963
+  },
+  {
+   "building": "chandlee",
+   "position": [
+    27.094,
+    11.061,
+    3.963
+   ],
+   "expected": 3.963
+  },
+  {
+   "building": "chandlee",
+   "position": [
+    11.072,
+    -25.74,
+    4.333
+   ],
+   "expected": 4.333
+  },
+  {
+   "building": "chandlee",
+   "position": [
+    9.513,
+    -25.74,
+    4.333
+   ],
+   "expected": 4.333
+  },
+  {
+   "building": "library",
+   "position": [
+    -33.937,
+    33.073,
+    13.718
+   ],
+   "expected": 13.718
+  },
+  {
+   "building": "library",
+   "position": [
+    -33.937,
+    34.935,
+    13.06
+   ],
+   "expected": 13.061
+  },
+  {
+   "building": "library",
+   "position": [
+    -33.937,
+    36.699,
+    12.403
+   ],
+   "expected": 12.403
+  },
+  {
+   "building": "library",
+   "position": [
+    -29.157,
+    33.073,
+    13.718
+   ],
+   "expected": 13.718
+  },
+  {
+   "building": "library",
+   "position": [
+    -29.157,
+    34.934,
+    13.061
+   ],
+   "expected": 13.061
+  },
+  {
+   "building": "library",
+   "position": [
+    -29.157,
+    36.699,
+    12.403
+   ],
+   "expected": 12.403
+  },
+  {
+   "building": "library",
+   "position": [
+    -24.653,
+    33.073,
+    13.718
+   ],
+   "expected": 13.718
+  },
+  {
+   "building": "library",
+   "position": [
+    -24.653,
+    34.935,
+    13.06
+   ],
+   "expected": 13.061
+  },
+  {
+   "building": "library",
+   "position": [
+    -24.653,
+    36.699,
+    12.403
+   ],
+   "expected": 12.403
+  },
+  {
+   "building": "library",
+   "position": [
+    -19.873,
+    33.072,
+    13.718
+   ],
+   "expected": 13.718
+  },
+  {
+   "building": "library",
+   "position": [
+    -19.873,
+    34.934,
+    13.061
+   ],
+   "expected": 13.061
+  },
+  {
+   "building": "library",
+   "position": [
+    -19.873,
+    36.699,
+    12.403
+   ],
+   "expected": 12.403
+  },
+  {
+   "building": "library",
+   "position": [
+    -39.725,
+    41.433,
+    12.403
+   ],
+   "expected": 12.403
+  },
+  {
+   "building": "library",
+   "position": [
+    -39.725,
+    43.295,
+    11.773
+   ],
+   "expected": 11.773
+  },
+  {
+   "building": "library",
+   "position": [
+    -39.725,
+    45.059,
+    11.142
+   ],
+   "expected": 11.142
+  },
+  {
+   "building": "library",
+   "position": [
+    -33.621,
+    41.433,
+    12.403
+   ],
+   "expected": 12.403
+  },
+  {
+   "building": "library",
+   "position": [
+    -33.621,
+    43.295,
+    11.773
+   ],
+   "expected": 11.773
+  },
+  {
+   "building": "library",
+   "position": [
+    -33.621,
+    45.059,
+    11.142
+   ],
+   "expected": 11.142
+  },
+  {
+   "building": "library",
+   "position": [
+    -26.905,
+    41.433,
+    12.403
+   ],
+   "expected": 12.403
+  },
+  {
+   "building": "library",
+   "position": [
+    -26.905,
+    43.295,
+    11.772
+   ],
+   "expected": 11.773
+  },
+  {
+   "building": "library",
+   "position": [
+    -26.905,
+    45.059,
+    11.142
+   ],
+   "expected": 11.142
+  },
+  {
+   "building": "library",
+   "position": [
+    -20.189,
+    41.433,
+    12.403
+   ],
+   "expected": 12.403
+  },
+  {
+   "building": "library",
+   "position": [
+    -20.189,
+    43.295,
+    11.772
+   ],
+   "expected": 11.773
+  },
+  {
+   "building": "library",
+   "position": [
+    -20.189,
+    45.059,
+    11.142
+   ],
+   "expected": 11.142
+  },
+  {
+   "building": "library",
+   "position": [
+    -14.085,
+    41.434,
+    12.403
+   ],
+   "expected": 12.403
+  },
+  {
+   "building": "library",
+   "position": [
+    -14.085,
+    43.295,
+    11.772
+   ],
+   "expected": 11.773
+  },
+  {
+   "building": "library",
+   "position": [
+    -14.085,
+    45.059,
+    11.142
+   ],
+   "expected": 11.142
+  },
+  {
+   "building": "library",
+   "position": [
+    -55.365,
+    37.942,
+    12.438
+   ],
+   "expected": 12.438
+  },
+  {
+   "building": "library",
+   "position": [
+    -3.384,
+    37.942,
+    12.438
+   ],
+   "expected": 12.438
+  },
+  {
+   "building": "library",
+   "position": [
+    -70.892,
+    35.874,
+    11.79
+   ],
+   "expected": 11.79
+  },
+  {
+   "building": "library",
+   "position": [
+    -70.892,
+    37.883,
+    11.79
+   ],
+   "expected": 11.79
+  },
+  {
+   "building": "library",
+   "position": [
+    7.483,
+    35.734,
+    11.681
+   ],
+   "expected": 11.681
+  },
+  {
+   "building": "library",
+   "position": [
+    7.483,
+    37.766,
+    11.681
+   ],
+   "expected": 11.681
+  },
+  {
+   "building": "library",
+   "position": [
+    8.867,
+    24.094,
+    11.352
+   ],
+   "expected": 11.352
+  },
+  {
+   "building": "library",
+   "position": [
+    8.867,
+    24.983,
+    11.03
+   ],
+   "expected": 11.03
+  },
+  {
+   "building": "library",
+   "position": [
+    8.867,
+    25.774,
+    10.709
+   ],
+   "expected": 10.709
+  },
+  {
+   "building": "library",
+   "position": [
+    16.003,
+    24.093,
+    11.352
+   ],
+   "expected": 11.352
+  },
+  {
+   "building": "library",
+   "position": [
+    16.003,
+    24.983,
+    11.03
+   ],
+   "expected": 11.03
+  },
+  {
+   "building": "library",
+   "position": [
+    16.003,
+    25.774,
+    10.709
+   ],
+   "expected": 10.709
+  },
+  {
+   "building": "library",
+   "position": [
+    9.79,
+    -3.963,
+    14.028
+   ],
+   "expected": 14.029
+  },
+  {
+   "building": "library",
+   "position": [
+    14.063,
+    -3.963,
+    14.029
+   ],
+   "expected": 14.029
+  },
+  {
+   "building": "library",
+   "position": [
+    31.174,
+    28.857,
+    11.011
+   ],
+   "expected": 11.011
+  },
+  {
+   "building": "library",
+   "position": [
+    33.999,
+    31.655,
+    11.011
+   ],
+   "expected": 11.011
+  },
+  {
+   "building": "bbh",
+   "position": [
+    -12.697,
+    -44.703,
+    -5.819
+   ],
+   "expected": -5.819
+  },
+  {
+   "building": "bbh",
+   "position": [
+    -25.729,
+    -43.607,
+    -5.819
+   ],
+   "expected": -5.819
+  },
+  {
+   "building": "bbh",
+   "position": [
+    -32.462,
+    -40.034,
+    -5.819
+   ],
+   "expected": -5.819
+  },
+  {
+   "building": "davey",
+   "position": [
+    5.177,
+    33.588,
+    4.302
+   ],
+   "expected": 4.302
+  },
+  {
+   "building": "davey",
+   "position": [
+    7.219,
+    33.587,
+    4.302
+   ],
+   "expected": 4.302
+  },
+  {
+   "building": "davey",
+   "position": [
+    5.177,
+    36.308,
+    3.58
+   ],
+   "expected": 3.58
+  },
+  {
+   "building": "davey",
+   "position": [
+    7.219,
+    36.308,
+    3.58
+   ],
+   "expected": 3.58
+  },
+  {
+   "building": "davey",
+   "position": [
+    -26.637,
+    28.547,
+    4.077
+   ],
+   "expected": 4.077
+  },
+  {
+   "building": "davey",
+   "position": [
+    -24.722,
+    28.546,
+    4.077
+   ],
+   "expected": 4.077
+  },
+  {
+   "building": "davey",
+   "position": [
+    -28.211,
+    12.213,
+    4.294
+   ],
+   "expected": 4.293
+  },
+  {
+   "building": "davey",
+   "position": [
+    -28.211,
+    15.117,
+    4.294
+   ],
+   "expected": 4.293
+  },
+  {
+   "building": "pond",
+   "position": [
+    30.208,
+    12.53,
+    5.439
+   ],
+   "expected": 5.439
+  },
+  {
+   "building": "pond",
+   "position": [
+    32.162,
+    12.53,
+    5.439
+   ],
+   "expected": 5.439
+  }
+ ]
+}

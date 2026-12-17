@@ -1,0 +1,47 @@
+/* Keep the centre clear for the tower, facade and stair flight. */
+#where,#mapToggle,#minibox,#reticle,#weather,#light{display:none}
+#comparison,#shotbar,#keys,#menuBtn,#guide,#speed{
+ color:#fcfbf6;background:#102332de;border:1px solid #ffffff24;
+ box-shadow:0 3px 16px #101b2825;backdrop-filter:blur(11px)
+}
+#comparison,#shotbar{position:absolute;display:flex;align-items:center;left:50%;transform:translateX(-50%);white-space:nowrap}
+#comparison{top:17px;height:34px;border-radius:20px;font-weight:550;font-size:13px;letter-spacing:.22px}
+#comparison span{min-width:85px;text-align:center}
+#comparison button{height:32px;min-width:35px;font:22px/25px Georgia;cursor:pointer;background:none;border-radius:32px;pointer-events:auto;color:#fff2d5;padding:0 5px 3px}
+#comparison button:hover{background:#ffffff26}
+#comparison i{width:1px;height:15px;background:#ffe0a8}
+nav{top:17px;right:18px;left:auto}
+#menuBtn{font-size:12px;border-radius:18px;height:34px;padding:6px 14px}
+#menuBtn::after{content:"  ↗";margin-left:5px;color:#ffe0a8}
+#shotbar{bottom:52px;gap:3px;border-radius:25px;padding:4px;pointer-events:auto}
+#shotbar button{background:none;border-radius:22px;color:#fff;font-size:13px;font-weight:530;padding:7px 14px 7px 10px}
+#shotbar button[aria-pressed=true]{background:#fff3d7;color:#213241}
+#shotbar button:hover{background:#ffffff20}
+#shotbar button[aria-pressed=true]:hover{background:#ffe7b1}
+#shotbar b,#keys b{display:inline-block;border:1px solid #ffffff30;padding:1px 4px;font:600 10px/14px "Segoe UI",sans-serif;background:#ffffff0c;color:inherit;margin-right:6px;border-radius:5px}
+#shotbar button[aria-pressed=true] b{border-color:#293d5640}
+#keys{bottom:10px;font-size:12px;padding:6px 14px;border-radius:17px;gap:15px}
+#speed{bottom:16px;left:16px;padding:6px 12px;font-size:12px;border-radius:19px}
+#guide{bottom:110px;font-size:14px;border-radius:22px}
+@media(max-width:850px){#speed{display:none}#keys{gap:10px}#shotbar{bottom:49px}}
+@media(max-width:630px){
+ #keys span:nth-child(n){display:inline-block}
+ #keys{gap:6px;padding:5px 10px;font-size:11px;max-width:97vw;flex-wrap:wrap;justify-content:center;width:max-content}
+ #keys b{margin-right:3px;padding:0 2px}
+ #shotbar{bottom:67px;gap:0}
+ #shotbar button{font-size:12px;padding:6px}
+ #shotbar b{margin-right:3px}
+ #comparison{top:11px;height:30px;font-size:12px}
+ #comparison span{width:103px}
+ nav{top:11px;right:10px;left:auto}
+ #menuBtn{font-size:0;height:30px;padding:6px 10px}
+ #menuBtn::after{content:"☰";font-size:13px;margin:0}
+ #guide{bottom:118px}
+}
+@media(max-width:487px){#shotbar b{display:none}#shotbar button{padding:7px 8px;font-size:12px}}
+@media(max-width:364px){#shotbar button{padding:6px 5px;font-size:11px}}
+#comparison .single{width:auto;min-width:145px;padding:0 18px}
+@media(max-width:805px){#shotbar{gap:0}#shotbar button{font-size:12px;padding:7px 8px}#shotbar b{display:none}}
+@media(max-width:565px){#shotbar{white-space:normal;width:min(96%,400px);justify-content:center;flex-wrap:wrap;border-radius:18px}#shotbar button{padding:5px 7px}#guide{bottom:144px}}
+@media(max-height:540px){#keys{display:none}#shotbar{bottom:8px}#guide{bottom:60px}#comparison,nav{top:7px}}
+#sites{pointer-events:auto;flex:0 0 134px;width:134px;background:#f9e7bf;color:#142835;font:bold 13px system-ui;border:0;border-radius:18px;padding:7px 8px;cursor:pointer;max-width:134px}#sites option{background:white}@media(max-width:1380px){#shotbar button{padding:7px;font-size:12px}#shotbar button b{display:none}}

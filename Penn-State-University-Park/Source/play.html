@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>RetroCart • University Park</title>
+<style>/*theme*/</style></head>
+<body>
+<canvas id="view" tabindex="0"></canvas>
+<div id="hud">
+<div id="where" class="glass"><span class="check"></span><div><small>RETROCART　 /　 PENN STATE</small><strong id="area">Old Main</strong></div></div>
+<nav><button id="light">Daylight</button><button id="weather">Clear</button><button id="mapToggle">Map</button><button id="menuBtn">Explore　☰</button></nav>
+<div id="reticle"></div>
+<div id="guide" hidden></div>
+<div id="keys"></div>
+<div id="minibox"><canvas id="mini" width="292" height="292"></canvas><b>N</b></div>
+<div id="speed"></div>
+</div>
+<div id="panel" hidden>
+<div class="container">
+<header><div><small>RETROCART　 /　 MAP 02</small><h1>University Park</h1></div><button id="close">Back to game　×</button></header>
+<div id="layout">
+<div id="mapArea"><canvas id="map" width="1152" height="956"></canvas><div id="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></div><div class="legend">Drag to pan　 ·　 Scroll to zoom　 ·　 Click to fly here</div></div>
+<aside>
+<div id="tabs"><button data-tab="visit">Places</button><button data-tab="loop">Blue Loop</button><button data-tab="settings">Settings</button></div>
+<section id="visit"><input id="find" type="search" placeholder="Find a building or street…"><div id="places"></div></section>
+<section id="loop" hidden><p>Ride the CATA Blue Loop. Choose a stop to board. Press E to step off.</p><div id="busStops"></div></section>
+<section id="settings" hidden>
+<label>Light<select id="timeSelect"></select></label>
+<label>Weather<select id="weatherSelect"></select></label>
+<label>Ground cover<select id="season"><option>Summer</option><option>Autumn</option><option>Winter</option></select></label>
+<label>Graphics<select id="quality"><option value="lite">Lite</option><option value="normal" selected>Standard</option><option value="high">Long view</option></select></label>
+<label>Ride speed<select id="fast"><option value="1">Normal</option><option value="2">2×</option><option value="4">4×</option></select></label>
+<p>WASD to move, Shift to run, Space to jump twice. Drag the view to look around. Scroll to change the camera distance. Use V to switch views.</p>
+<p>B for a bike, K for a kart, F to fly. In flight, Space climbs and Ctrl descends. Press E by a marked door. Room layouts are imagined.</p>
+</section>
+</aside></div>
+<footer>Penn State OPP / PASDA　 ·　 USGS 3DEP　 ·　 CATA　 ·　 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>　 ·　 <a href="Notes.md" target="_blank">Map notes</a></footer>
+</div></div>
+<div id="load"><div><div class="word"><span class="check"></span> Retro<span>Cart</span></div><div class="eyebrow">PENNSYLVANIA　　 /　　 MAP 02</div><h1>University Park</h1><p id="message">Opening the campus survey…</p><div class="track"><div id="progress"></div></div><p id="error"></p></div></div>
+<script>
+function fail(e){console.error(e);document.getElementById('load').hidden=false;document.getElementById('error').innerText='Unable to start. '+e.message}
+window.addEventListener('error',e=>fail(e.error||e))
+async function survey(){
+ const raw=Uint8Array.from(atob(document.getElementById('db').textContent),c=>c.charCodeAt(0))
+ const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))
+ return JSON.parse(await new Response(stream).text())
+}
+</script>
+<script id="db" type="text/plain">DATA_HERE</script>
+<!--SCRIPTS-->
+</body></html>
+

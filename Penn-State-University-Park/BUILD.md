@@ -1,0 +1,61 @@
+# Building University Park
+
+[Campus overview](README.md) · [Sources and credits](Notes.md) · [Blender files](Blender/README.md)
+
+To explore the campus, download [Library/Walk.html](Library/Walk.html) and open it locally in a recent browser with WebGL. The map runs offline. The remaining instructions are for editing or rebuilding it.
+
+## Rebuild the browser map
+
+Start in `Penn-State-University-Park`. Run the commands below in the same terminal. Python 3.10.11 and its standard library are sufficient for the browser build.
+
+```sh
+cd Library/Source
+python game.py
+python Verify.py
+```
+
+`game.py` combines the shared engine and terrain in [Source](Source/) with the building meshes, lighting and controls in [Library/Source](Library/Source/). Keep these folders in place. The build replaces `../Walk.html`. Reload the local file to see the result. `Verify.py` checks saved geometry, including the join between Old Main’s halves.
+
+## Change a building
+
+Run the relevant generator after editing the Python files. Each writes new geometry beside the script. Then rerun `python game.py` and `python Verify.py`. For changes to JavaScript or CSS, the two build commands above are sufficient.
+
+| Area | Generator | Optional shading script |
+| --- | --- | --- |
+| Old Main, steps, hardware and armillary sphere | `python kit.py` | `bounce.py` |
+| Schwab Auditorium and memorial bench | `python schwab.py` | `schwab_bake.py` |
+| Carnegie Building and surroundings | `python carnegie.py` | `carnegie_bake.py` |
+| Twelve other landmark groups, including the libraries | `python mall.py` | `mall_bake.py` |
+
+The plaza uses the supplied `court.json`. For the twelve groups in `mall.py`, update the building module’s saved views, collision shapes, rails and test routes when moving an entrance. Check the generated JSON changes before committing.
+
+For soft shadows in recesses, run the matching shading script in Blender after regenerating geometry and before building the HTML. Mesh hashes prevent old shading from being applied to changed geometry. The command below uses Blender 4.5.18 on the executable path.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P mall_bake.py
+```
+
+## Test walking and jumping
+
+Install Playwright locally with Node.js and npm. The browser checks and scene export both use headless Chromium. If you already have Playwright, use its Chromium installation or set `EDGE_PATH` to a compatible executable.
+
+```sh
+npm install --no-save --no-package-lock playwright
+npx playwright install chromium
+node review.cjs test
+```
+
+The six checks exercise selected routes, entries, landings and railings. They replace the JSON reports in `Library/`. Inspect any nonempty error lists.
+
+## Export an editable campus scene
+
+For the prepared scene, see [Blender/README.md](Blender/README.md). To export your changes, rebuild the HTML first. Use a fresh, empty export folder with ample disk space. Back up any edits to `Library/LibraryWalk.blend` because `scene.py` replaces that file.
+
+```sh
+node export.cjs ../../CampusExport
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P ../../Source/to_blender.py -- ../../CampusExport
+blender -b --factory-startup --disable-autoexec ../../CampusExport/PennState.blend --python-exit-code 1 -P scene.py -- map
+blender -b --factory-startup --disable-autoexec ../LibraryWalk.blend --python-exit-code 1 -P Verify.py
+```
+
+The last command reopens the finished scene and checks meshes, materials and cameras. The exporter runs in one direction. To keep the walk and Blender scene aligned, make shared changes in the generators and rebuild both outputs.

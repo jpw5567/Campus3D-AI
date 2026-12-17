@@ -1,0 +1,23 @@
+# Local environments and exports
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+.DS_Store
+Thumbs.db
+*.blend[0-9]*
+*.blend@
+**/CampusExport/
+**/Library/LibraryWalk.blend
+**/Blender/University-Park.blend
+**/Blender/Preview.png
+**/Library/Source/geometry-coarse.json
+# Original research files and camera records stay in the working archive
+**/PhotoInbox/
+**/PrivateReferences/
+**/Originals/
+**/MetadataArchive/
+*.las
+*.laz
+*.exr
+*.zip

@@ -1,0 +1,28 @@
+name: Report a missing or inaccurate detail
+description: Share a memory, flag a changed building or report a problem walking through the model.
+title: "[Correction] University Park — "
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Where on campus or in State College?
+      placeholder: "West Pattee, terrace steps"
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What did you see, and what should be there?
+      description: A memory is welcome. If the problem involves movement, describe where you started and what you tried.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: When did you see it in person?
+      description: A year or semester helps us tell which version of a place you remember.
+  - type: textarea
+    id: source
+    attributes:
+      label: Optional supporting evidence
+      description: A public link, video timestamp or in-game screenshot is helpful. For original campus pictures, use the separate photo form. This report is public.

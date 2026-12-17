@@ -1,0 +1,241 @@
+{
+ "rails": 3,
+ "checks": 66,
+ "samples": 5226,
+ "holes": 0,
+ "largestJump": 0.1727,
+ "joined": true,
+ "routes": [
+  {
+   "name": "upper -4.81 climb",
+   "metres": 5.14,
+   "start": 2.6484,
+   "end": 4.05,
+   "maxUp": 0.1729,
+   "maxDown": 0.0005,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "upper -4.81 descend",
+   "metres": 5.14,
+   "start": 4.05,
+   "end": 2.6484,
+   "maxUp": 0,
+   "maxDown": 0.1728,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "upper 0 climb",
+   "metres": 5.14,
+   "start": 2.6504,
+   "end": 4.05,
+   "maxUp": 0.1726,
+   "maxDown": 0.0005,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "upper 0 descend",
+   "metres": 5.14,
+   "start": 4.05,
+   "end": 2.6504,
+   "maxUp": 0,
+   "maxDown": 0.1721,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "upper 4.81 climb",
+   "metres": 5.14,
+   "start": 2.6484,
+   "end": 4.05,
+   "maxUp": 0.1729,
+   "maxDown": 0.0005,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "upper 4.81 descend",
+   "metres": 5.14,
+   "start": 4.05,
+   "end": 2.6484,
+   "maxUp": 0,
+   "maxDown": 0.1728,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "approach -4.81 lower flight",
+   "metres": 4.82,
+   "start": 2.2492,
+   "end": 2.6471,
+   "maxUp": 0.146,
+   "maxDown": 0,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "approach -4.81 through to entry",
+   "metres": 5.16,
+   "start": 2.6471,
+   "end": 4.05,
+   "maxUp": 0.1731,
+   "maxDown": 0.0005,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "approach -4.81 both flights down",
+   "metres": 9.98,
+   "start": 4.05,
+   "end": 2.2492,
+   "maxUp": 0.0005,
+   "maxDown": 0.1732,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "approach -1.17 lower flight",
+   "metres": 4.82,
+   "start": 2.1851,
+   "end": 2.6471,
+   "maxUp": 0.146,
+   "maxDown": 0.0005,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "approach -1.17 through to entry",
+   "metres": 5.16,
+   "start": 2.6471,
+   "end": 4.05,
+   "maxUp": 0.1731,
+   "maxDown": 0.0005,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "approach -1.17 both flights down",
+   "metres": 9.98,
+   "start": 4.05,
+   "end": 2.1851,
+   "maxUp": 0.0005,
+   "maxDown": 0.1732,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "approach 1.17 lower flight",
+   "metres": 4.82,
+   "start": 2.1377,
+   "end": 2.6471,
+   "maxUp": 0.146,
+   "maxDown": 0.0005,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "approach 1.17 through to entry",
+   "metres": 5.16,
+   "start": 2.6471,
+   "end": 4.05,
+   "maxUp": 0.1731,
+   "maxDown": 0.0005,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "approach 1.17 both flights down",
+   "metres": 9.98,
+   "start": 4.05,
+   "end": 2.1377,
+   "maxUp": 0.0005,
+   "maxDown": 0.1732,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "approach 4.81 lower flight",
+   "metres": 4.82,
+   "start": 2.0579,
+   "end": 2.6471,
+   "maxUp": 0.1563,
+   "maxDown": 0.0005,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "approach 4.81 through to entry",
+   "metres": 5.16,
+   "start": 2.6471,
+   "end": 4.05,
+   "maxUp": 0.1731,
+   "maxDown": 0.0005,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "approach 4.81 both flights down",
+   "metres": 9.98,
+   "start": 4.05,
+   "end": 2.0579,
+   "maxUp": 0.0005,
+   "maxDown": 0.1732,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "down to Mall",
+   "metres": 10.01,
+   "start": 4.05,
+   "end": 2.0565,
+   "maxUp": 0.0005,
+   "maxDown": 0.1732,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "past the auditorium",
+   "metres": 16.03,
+   "start": 2.0565,
+   "end": 1.5267,
+   "maxUp": 0,
+   "maxDown": 0.0044,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "toward Old Main",
+   "metres": 74.6648,
+   "start": 1.5267,
+   "end": -0.1248,
+   "maxUp": 0,
+   "maxDown": 0.006,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "cross the terrace",
+   "metres": 40.56,
+   "start": -0.1248,
+   "end": -0.0344,
+   "maxUp": 0.1268,
+   "maxDown": 0.0032,
+   "miss": 0,
+   "air": 0
+  },
+  {
+   "name": "climb Old Main",
+   "metres": 9,
+   "start": -0.0344,
+   "end": 2.4,
+   "maxUp": 0.1513,
+   "maxDown": 0,
+   "miss": 0,
+   "air": 0
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,15 @@
+* text=auto
+*.blend binary
+*.jpg binary
+*.png binary
+*.js text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.cjs text eol=lf
+*.css text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+**/Source/*.json -diff linguist-generated=true
+**/Source/three.min.js -diff linguist-vendored=true
+**/Library/Walk.html -diff linguist-generated=true
