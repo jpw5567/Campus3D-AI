@@ -1,5 +1,11 @@
 # Campus3D-AI
 
+[![Play Now — download the Penn State walk (19 MB)](.github/play-now.svg)](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.1.0/Walk.html)
+
+Open the downloaded **Walk.html** in Chrome or Edge on your computer. It runs offline, with no installation or Blender required.
+
+**WASD** to walk · **Drag** to look around · **K** to drive a kart
+
 **Can GPT rebuild an entire university campus from photos?**
 
 I studied mathematics at Penn State. When I started this, I knew absolutely nothing about 3D modeling or game development. I just wanted to walk around my old campus again.
