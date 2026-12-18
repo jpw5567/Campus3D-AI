@@ -19,7 +19,9 @@ I studied mathematics at Penn State. When I started this, I knew absolutely noth
 | ![The bronze turtle supporting the armillary sphere in the model](Penn-State-University-Park/Research/images/turtle.jpg) | ![The reconstructed blue chair and its pivoting writing surface](Penn-State-University-Park/Research/images/revised-tablet.jpg) |
 | GPT used plaza photos to estimate the turtle’s shape. [Penn State’s account of the sculpture](https://www.psu.edu/news/campus-life/story/old-main-beginnings-penn-state) and [a photographer’s caption](https://photo.nullprogram.com/penn-state/psu04/) helped it infer how the rings fit together and what markings were hidden from view. | GPT used the front view of the blue chair in the [lab tour](https://immersive.psu.edu/spaces/) to find a likely match, the **Steelcase i2i**. With [product photos](https://images.steelcase.com/image/upload/c_fill,q_auto,f_auto,h_848,w_1140/v1435844496/www.steelcase.com/10-0000753.jpg) and [Steelcase’s specifications](https://www.steelcase.com/content/uploads/2024/02/i2i-Spec-Guide.pdf), GPT could model the entire chair, including the back we couldn’t see in the tour. |
 
-The [illustrated PDF](Penn-State-University-Park/Research/Campus-Reconstruction.pdf) has the details on the turtle (page 5) and the chair (pages 8–10).
+The [illustrated PDF](Penn-State-University-Park/Research/Campus-Reconstruction.pdf) is my attempt to figure out what GPT actually did. I kept asking it where it found the clues, how it pieced them together and where it had to guess. GPT wrote most of the report based on those conversations. It also covers the problems I ran into and the strategies I developed to tackle them.
+
+For the two examples above, see the turtle on page 5 and the chair on pages 8–10.
 
 ## Back to campus
 
