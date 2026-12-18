@@ -6,52 +6,20 @@ Open the downloaded **Walk.html** in Chrome or Edge on your computer. It runs of
 
 **WASD** to walk · **Drag** to look around · **K** to drive a kart
 
-[**Room shortcuts and screenshots**](Penn-State-University-Park/Interiors.md) · [**Read the illustrated study**](Penn-State-University-Park/Research/Campus-Reconstruction.pdf) · [**Download the PDF**](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.2.0/Campus-Reconstruction.pdf)
+[**Explore the model**](#how-much-can-i-explore-today) · [**Room shortcuts**](Penn-State-University-Park/Interiors.md) · [**Read the illustrated study**](Penn-State-University-Park/Research/Campus-Reconstruction.pdf) · [**Download the PDF**](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.2.0/Campus-Reconstruction.pdf)
 
 I studied mathematics at Penn State. When I started this, I knew absolutely nothing about 3D modeling or game development. I just wanted to walk around my old campus again.
 
-## How much can I explore today?
-
-You start in front of Pattee Library. Head upstairs to the “Harry Potter Room,” or turn around and walk down Pattee Mall toward Old Main. Take a detour to Old Botany and try the doors. The hallway inside follows a floor plan from 1952.
-
-| Inside the HUB | Berkey Creamery |
-| --- | --- |
-| ![The timber seating steps under the glass roof of the HUB’s east atrium](Penn-State-University-Park/Library/images/Wide.jpg) | ![The chilled display and stocked shelves inside Berkey Creamery](Penn-State-University-Park/Library/images/creamInside.jpg) |
-| Start at the lawn entrance and follow the dining passage to the wooden steps in the east atrium. | Walk past the freezers and coffee counter, then go through the back doors to the patio. |
-
-- **Pattee and Paterno Libraries.** Try the sliding glass door in West Pattee’s Immersive Lab. You can also visit the café in Paterno.
-- **Student housing.** Look around an East Halls double and a two-bedroom Nittany Garden apartment. Both are example layouts.
-- **Curtin Road.** Follow the sidewalk from the Creamery past East Halls to the Intramural Building. The walk ends at the front doors.
-
-You can explore the grounds around [15 individually modeled landmarks](Penn-State-University-Park/PROGRESS.md). Most buildings across the wider map are still simple shells. [Jump straight to a room or a walking route](Penn-State-University-Park/Interiors.md).
-
 ## A little research project on the side
 
-**How much of a real place can GPT reconstruct from public information it finds on its own?** I keep coming back to two small details on campus.
+**How much of a real place can GPT reconstruct from information it finds online?**
 
-### The turtle in front of Old Main
-
-Ever notice the little turtle holding up the sphere outside Old Main? In the photos I’d seen, parts of the rings were hidden. So how did GPT know what was written on the other side?
-
-| The armillary sphere in the model | A closer look at the turtle |
+| The turtle outside Old Main | The blue chair in West Pattee |
 | --- | --- |
-| ![Reconstructed sphere with Roman numerals inside the wide band and zodiac signs outside](Penn-State-University-Park/Research/images/armillary.jpg) | ![The reconstructed bronze turtle supporting the rings](Penn-State-University-Park/Research/images/turtle.jpg) |
+| ![The bronze turtle supporting the armillary sphere in the model](Penn-State-University-Park/Research/images/turtle.jpg) | ![The reconstructed blue chair and its pivoting writing surface](Penn-State-University-Park/Research/images/revised-tablet.jpg) |
+| GPT used plaza photos to estimate the turtle’s shape. [Penn State’s account of the sculpture](https://www.psu.edu/news/campus-life/story/old-main-beginnings-penn-state) and [a photographer’s caption](https://photo.nullprogram.com/penn-state/psu04/) helped it infer how the rings fit together and what markings were hidden from view. | GPT compared [360° views of the lab](https://immersive.psu.edu/spaces/) with [a product photo](https://images.steelcase.com/image/upload/c_fill,q_auto,f_auto,h_848,w_1140/v1435844496/www.steelcase.com/10-0000753.jpg) and [Steelcase’s i2i specifications](https://www.steelcase.com/content/uploads/2024/02/i2i-Spec-Guide.pdf#page=2) to estimate how the writing surface attaches to the armrest. The i2i is a likely match. |
 
-GPT found [Penn State’s account of the Class of 1966 gift](https://www.psu.edu/news/campus-life/story/old-main-beginnings-penn-state). It describes a turtle supporting seven rings. The clue to the markings was in [a photographer’s caption from 2017](https://photo.nullprogram.com/penn-state/psu04/). The widest ring has Roman numerals on the inside and signs of the zodiac on the outside. GPT still had to estimate the spacing.
-
-### The chair that faced the wrong way
-
-In West Pattee’s Immersive Lab, GPT had six [360° views](https://immersive.psu.edu/spaces/) to work with. The first time around, it got the blue chair backwards. When GPT turned it around, the little writing surface cut into the armrest.
-
-| First attempt | After looking up the chair |
-| --- | --- |
-| ![Early reconstruction with the back of the blue chair facing the aisle](Penn-State-University-Park/Research/images/first-tablet.jpg) | ![Revised reconstruction with the seat facing the aisle and the writing surface beside the armrest](Penn-State-University-Park/Research/images/revised-tablet.jpg) |
-
-I suggested we try to identify the chair first. GPT found a likely match, the **Steelcase i2i**. I pointed it back to [one product photo](https://images.steelcase.com/image/upload/c_fill,q_auto,f_auto,h_848,w_1140/v1435844496/www.steelcase.com/10-0000753.jpg) where you can see the metal link under the writing surface. [Steelcase’s guide](https://www.steelcase.com/content/uploads/2024/02/i2i-Spec-Guide.pdf#page=2) showed how it pivots in two places. GPT used both to rebuild the support.
-
-That chair changed the way we worked. When we got to Pattee’s “Harry Potter Room,” we started with one table, eight chairs and two lamps. Once we knew how they fit together, we could build a whole room around that pattern.
-
-I asked GPT to [tell the story in pictures](Penn-State-University-Park/Research/Campus-Reconstruction.pdf), including what it found on its own, where I stepped in and what we still got wrong. It’s an informal case study. We still need to test how much the new approach helps.
+The [illustrated PDF](Penn-State-University-Park/Research/Campus-Reconstruction.pdf) has the details on the turtle (page 5) and the chair (pages 8–10).
 
 ## Back to campus
 
@@ -83,6 +51,44 @@ For instance, I swear I remember a toilet sitting right in the middle of a room 
 | [**More computing power**](https://github.com/jpw5567/Campus3D-AI/issues/new?title=I%20can%20help%20with%20rendering%20or%20testing) | Have a GPU and some time? Help render a building from several angles, test shadows or see how much campus your machine can handle. Tell us what you’d like to try. |
 
 **Please read the [photo guide](CONTRIBUTING.md) before uploading.** Original files with all their camera metadata are especially useful. Attachments are public and may reveal exact locations, times and device details. Only share material you have permission to post. Keep people, private spaces and sensitive information out of the frame.
+
+## How much can I explore today?
+
+You start in front of Pattee Library. Head upstairs to the “Harry Potter Room,” or turn around and follow Pattee Mall toward Old Main. [Jump straight to a room or a walking route](Penn-State-University-Park/Interiors.md).
+
+### Rooms and routes
+
+| Pattee’s “Harry Potter Room” | West Pattee Immersive Lab |
+| --- | --- |
+| ![Green reading lamps and wooden tables beyond the lounge in central Pattee](Penn-State-University-Park/Library/images/public-reading.jpg) | ![The main aisle beside the glass doors in the Immersive Lab](Penn-State-University-Park/Library/images/public-main.jpg) |
+| **Paterno Library café** | **HUB east atrium · Work in progress** |
+| ![Stools along the café counter in Paterno Library](Penn-State-University-Park/Library/images/study-cafeBar.jpg) | ![Timber seating between the two stairways under the glazed roof](Penn-State-University-Park/Library/images/Wide.jpg) |
+| **East Halls double** | **Nittany Garden apartment** |
+| ![Beds, desks and wardrobes in an example double room](Penn-State-University-Park/Library/images/study-eastDouble.jpg) | ![The living area in a sample two-bedroom apartment](Penn-State-University-Park/Library/images/study-garden.jpg) |
+| **Berkey Creamery** | **Creamery patio** |
+| ![The refrigerated island and display racks inside the Creamery](Penn-State-University-Park/Library/images/creamInside.jpg) | ![Blue umbrellas and outdoor tables on the brick patio](Penn-State-University-Park/Library/images/creamPatio.jpg) |
+| **Curtin Road past East Halls** | **Intramural Building entrance** |
+| ![The tree-lined sidewalk along Curtin Road beside the brick residence halls](Penn-State-University-Park/Library/images/creamRoute23.jpg) | ![The steps, planters and canopy at the end of the Curtin Road walk](Penn-State-University-Park/Library/images/creamIM.jpg) |
+
+**The HUB is still a work in progress.** You can walk between the two stair halls, but we still need to check [the turns and floor levels near the east entrance](Penn-State-University-Park/Interiors.md#the-hub-and-the-missing-connection). The two housing interiors are sample layouts. The Curtin Road walk ends outside the Intramural Building.
+
+### The original 15 landmarks
+
+Most of these buildings have detailed exteriors. Try the doors at Old Botany to see a hallway modeled from a 1952 floor plan.
+
+| Old Main | Pattee and Paterno Libraries | Schwab Auditorium |
+| --- | --- | --- |
+| ![A kart on the lawn facing Old Main](Penn-State-University-Park/Library/images/Old-Main-Kart.jpg) | ![The library steps and carved stone panels at the head of Pattee Mall](Penn-State-University-Park/Library/images/view111.jpg) | ![Schwab’s three arched doorways and front steps](Penn-State-University-Park/Library/images/view0.jpg) |
+| **Old Botany** | **Carnegie Building** | **Sparks Building** |
+| ![Old Botany’s brick façade and arched entrance](Penn-State-University-Park/Library/images/view30.jpg) | ![The approach to Carnegie’s raised entrance](Penn-State-University-Park/Library/images/view20.jpg) | ![The long walk to the terrace at Sparks](Penn-State-University-Park/Library/images/view40.jpg) |
+| **Burrowes Building** | **McAllister Building** | **Henderson Building** |
+| ![The central steps and windows of Burrowes](Penn-State-University-Park/Library/images/view50.jpg) | ![McAllister’s twin stairways and central landing](Penn-State-University-Park/Library/images/view60.jpg) | ![Henderson’s stone portico framed by brick wings](Penn-State-University-Park/Library/images/view70.jpg) |
+| **Willard Building** | **HUB–Robeson Center · Work in progress** | **Biobehavioral Health** |
+| ![The Willard Steps and entrance](Penn-State-University-Park/Library/images/view90.jpg) | ![The HUB seen from the lawn terrace](Penn-State-University-Park/Library/images/view80.jpg) | ![The limestone entrance of Biobehavioral Health](Penn-State-University-Park/Library/images/view120.jpg) |
+| **Chandlee Laboratory** | **Davey Laboratory** | **Pond Laboratory** |
+| ![Chandlee Laboratory at the corner facing Pollock Road](Penn-State-University-Park/Library/images/view100.jpg) | ![The observatory domes above Davey Laboratory](Penn-State-University-Park/Library/images/view130.jpg) | ![Pond Laboratory viewed across the lawn](Penn-State-University-Park/Library/images/view140.jpg) |
+
+[**See what’s built and what’s missing at each landmark**](Penn-State-University-Park/PROGRESS.md) · [**Tell me what I got wrong**](https://github.com/jpw5567/Campus3D-AI/issues/new?template=map-correction.yml)
 
 ## Build a piece of Penn State
 
