@@ -1,0 +1,127 @@
+{
+ "entries": [
+  "East Halls · Double",
+  "Nittany · Garden",
+  "HUB-Robeson Center",
+  "HUB south terrace",
+  "Pattee Library",
+  "West Pattee",
+  "Library East",
+  "Paterno Library"
+ ],
+ "routes": [
+  [
+   "hub",
+   [
+    -6,
+    4,
+    0
+   ]
+  ],
+  [
+   "hub",
+   [
+    -11,
+    14.9,
+    0
+   ]
+  ],
+  [
+   "lobby",
+   [
+    0,
+    5,
+    0
+   ]
+  ],
+  [
+   "commons",
+   [
+    4.78,
+    3.19,
+    0
+   ]
+  ],
+  [
+   "theater",
+   [
+    10,
+    -2.7,
+    3.74
+   ]
+  ],
+  [
+   "upper",
+   [
+    -15,
+    -1.4,
+    0
+   ]
+  ],
+  [
+   "entry",
+   [
+    -2.88,
+    2.73,
+    0
+   ]
+  ],
+  [
+   "main",
+   [
+    -4.14,
+    7.86,
+    0
+   ]
+  ],
+  [
+   "collab",
+   [
+    0,
+    -2.6,
+    0
+   ]
+  ],
+  [
+   "reading",
+   [
+    0,
+    -12.9,
+    0
+   ]
+  ],
+  [
+   "stacks",
+   [
+    0,
+    -6.25,
+    0
+   ]
+  ],
+  [
+   "paterno",
+   [
+    0,
+    7.96,
+    0
+   ]
+  ],
+  [
+   "eastDouble",
+   [
+    0.25,
+    -0.46,
+    0
+   ]
+  ],
+  [
+   "garden",
+   [
+    1.7,
+    2.2,
+    0
+   ]
+  ]
+ ],
+ "errors": []
+}

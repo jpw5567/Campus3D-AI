@@ -44,6 +44,16 @@ def _scroll(g, x, start, curves, radius):
 
 
 def build(g):
+    # Seven recessed fittings visible from below the south entablature
+    # in Abby Williams' Onward State view. The lip is below the soffit.
+    g.group('Lanterns • Recessed portico lights')
+    for i in range(-3,4):
+        x=2.98*i
+        g.ring(x,21.03,14.289,.168,.137,.026,20)
+        g.ring(x,21.03,14.287,.139,.074,.014,20)
+        g.group('Lanterns • Frosted glass')
+        g.rod((x,21.03,14.290),(x,21.03,14.302),.075,16)
+        g.group('Lanterns • Recessed portico lights')
     y = 16.415
     corners = ((-1,-1),(1,-1),(1,1),(-1,1))
     for x in (-1.595, 1.595):

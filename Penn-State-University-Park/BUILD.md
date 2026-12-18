@@ -6,10 +6,11 @@ To explore the campus, download [Library/Walk.html](Library/Walk.html) and open 
 
 ## Rebuild the browser map
 
-Start in `Penn-State-University-Park`. Run the commands below in the same terminal. Python 3.10.11 and its standard library are sufficient for the browser build.
+Start in `Penn-State-University-Park`. Run the commands below in the same terminal. Use Python 3.10 or newer. In a virtual environment, install the numerical and geometry libraries used by the generators.
 
 ```sh
 cd Library/Source
+python -m pip install numpy scipy shapely
 python game.py
 python Verify.py
 ```
@@ -46,6 +47,31 @@ node review.cjs test
 ```
 
 The six checks exercise selected routes, entries, landings and railings. They replace the JSON reports in `Library/`. Inspect any nonempty error lists.
+
+## Check the new rooms
+
+From the same directory, run the following checks against the local Walk.html. Set EDGE_PATH to your Chromium-compatible browser executable. The first four commands test travel, room changes and collisions. The final two load the lab and check the outdoor objects. Run the Creamery test from a scratch directory if you want to keep a previous Creamery.json report.
+
+```sh
+node HUBCheck.cjs audit travel
+node ReadingCheck.cjs audit
+node StudyCheck.cjs audit
+node CreameryCheck.cjs
+node ReadingCheck.cjs lab
+node OutdoorCheck.cjs
+```
+
+The checks exercise the model. They cannot verify a floor height or identify a furniture supplier. See [the location report](Interiors.md) for unresolved questions.
+
+## Regenerate the Creamery and HUB assemblies
+
+The ready-to-edit files are in [Blender/Interiors](Blender/Interiors/). To make a fresh export from the generators in Library/Source, use a new destination. Keep the two JSON files for context and view heights beside the Creamery geometry. The first command creates all four files.
+
+```sh
+python export_interiors.py NewInteriors
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P creamery_blender.py -- --source NewInteriors/creamery-model.json --output NewInteriors/Creamery
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P hub_blender.py -- --source NewInteriors/hub-model.json --output NewInteriors/HUB
+```
 
 ## Export an editable campus scene
 

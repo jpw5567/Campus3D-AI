@@ -173,6 +173,7 @@ def daylight():
 
 
 def group_material(label):
+    if label=='Access • Ivory guard':return 'Trim'
     if label.startswith('South • '):
         return {'Glazing':'Glass','Painted sash':'Trim','Glazing bars':'Column',
                 'Cut stone':'Ashlar','Pale sill':'Column'}[label.split(' • ')[1]]
@@ -232,4 +233,3 @@ def coat(mesh,label,pts,faces,paints):
             slots[key]=len(slots)
             ensure(key)
         poly.material_index=slots[key]
-

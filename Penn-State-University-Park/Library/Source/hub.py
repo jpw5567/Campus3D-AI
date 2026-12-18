@@ -7,12 +7,12 @@ from kit import Kit
 from math import sin,cos,pi,hypot,atan2,sqrt,ceil
 
 X,Z,A=326.68248194,-26.23693974,-.7745
-ENTRANCE=(-27.5,-44.73)
-LAMP=(-27.43,-44.36,6.486)
+ENTRANCE=(-26.702,-35.404)
+LAMP=(-26.91,-38.127,6.486)
 SHOTS=[
- ['hub','HUB',-1.4,102,6.75,-2,21,5.31,55],
- ['hpollock','Pollock Rd',-19.37,-59.18,0,-27.13,-42,6.14,58],
- ['hdoors','Entrance',-31.77,-50.33,0,-26.67,-42.41,5.88,67],
+ ['hub','HUB',-15.71,92,3.7,-18.61,21,6.61,53],
+ ['hpollock','Pollock Rd',-19.37,-59.18,0,-27.13,-41,6.25,55],
+ ['hdoors','Entrance',-15.73,-47.21,0,-26.95,-39.52,6.32,64],
  ['hterrace','Terrace',-27.7,38.08,0,-11.31,24.6,1.73,67],
  ['hheritage','Heritage',6.41,68.1,3.88,29.35,36.73,4.63,56],
  ['hsteps','Steps',57.6,50.9,0,45.57,40.89,-.21,67],
@@ -150,32 +150,89 @@ def pollock():
     # meeting the long slab. Profiles read H 11.36 and H 9.56 respectively.
     w=Wall((-21.91,-44.19),(-32.76,-43.37))
     u=w.w/2
-    w.box(brick,0,w.w,1.19,6.37,-5.89,11.46)
-    w.panels(.08,w.w-.08,2.712,7.417,6,2,-.064,blue,chrome)
-    w.doors(u,2.735,4,-.039)
+    # Pollock Road, Onward State DSC_8135 and Kyra Birmingham's winter
+    # night photograph. The broad barrel roof floats over an open square.
+    # In local wall coordinates, d=0 is the outside of the porch and the
+    # doors are behind it. Aerial laser returns show pier faces at depths
+    # close to 1, 3 and 10 m. The leaf and trim dimensions are estimates.
+    rear=-9.46
+    xoff=3.985
+    sz=1.14
+    def pier(x,d,top,lit=True):
+        w.box(brick,x-sz/2,x+sz/2,2.64,top,d,sz)
+        w.box(stone,x-.60,x+.60,2.56,3.392,d,1.20)
+        for level,depth in [(7.941,1.29),(top,1.276)]:
+            w.box(stone,x-depth/2,x+depth/2,level-.057,level+.055,d,depth)
+        if lit:
+            a=d+.625
+            w.box(iron,x-.155,x+.155,4.991,5.762,a,.116)
+            w.box(light,x-.113,x+.113,5.023,5.731,a+.083,.109)
+            for z in [5.025,5.185,5.554,5.731]:
+                w.box(chrome,x-.142,x+.142,z-.015,z+.015,a+.164,.054)
+        solid(*w.p(x,d),1.243,1.243,-12,top)
+    def silver(x,d,r,start,end,hit=True):
+        p=w.p(x,d)
+        C(chrome,*p,(start+end)/2,r,end-start,n=14)
+        if hit:
+            solid(*p,r*1.93,r*1.93,-10,end)
+            for z in [3.4,5.0,7.09]:
+                C(steel,*p,z,r+.006,.027,n=14)
     for t in (-1,1):
-        x=u+t*4.122
-        w.box(brick,x-.728,x+.728,2.64,9.274,.08,1.298)
-        for lo,hi,d in [(2.6,3.392,1.372),(6.395,6.547,1.359),(8.096,8.258,1.363)]:
-            w.box(stone,x-.748,x+.748,lo,hi,.092,d)
-        w.box(iron,x-.163,x+.163,4.589,5.203,.766,.135)
-        w.box(light,x-.097,x+.097,4.654,5.139,.853,.061)
-        for z in [4.63,4.739,5.04,5.154]:w.box(steel,x-.138,x+.138,z,z+.033,.905,.089)
-        rod(chrome,(*w.p(x,.23),9.12),(*w.p(x,.23),10.578),.113,12)
-        y=w.p(x,.087)
-        solid(*y,1.46,1.25,-12,9.361)
-    # Stone arch over the glass transom and visible upper mullions.
-    def arch(f,d,hi=False):
-        return (*w.p(u+3.446*f,d),7.101 if hi else 6.531-.55*f*f)
-    for j in range(32):
-        a=-1+j/16;b=-1+(j+1)/16
-        q=[arch(a,-.077),arch(b,-.077),arch(b,.479),arch(a,.479)]
-        top=[(*pt[:2],7.101) for pt in q]
-        cap(stone,top)
-        face(stone,q[::-1])
-        for k in range(4):
-            face(stone,[q[k-1],q[k],top[k],top[k-1]])
-    w.panels(.109,w.w-.109,7.088,9.84,4,1,-.26,blue,chrome)
+        x=u+t*xoff
+        for d in (-.741,-2.772):
+            pier(x,d,9.079,d> -1.)
+            silver(x,d,.334,9.05,10.54,False)
+        silver(x,-1.761,.204,2.688,10.521)
+        silver(u+t*1.131,-1.761,.228,2.697,10.962)
+        pier(x,rear+.14,8.53)
+        silver(x,rear+.14,.304,8.51,10.517,False)
+        # The side lintel spans from the inner front pier to the entrance.
+        p,q=w.p(x,rear+.14),w.p(x,-2.77)
+        side=Wall(p,q) if t<0 else Wall(q,p)
+        for j in range(3):
+            a,b=side.w*j/3,side.w*(j+1)/3
+            side.box(stone,a+.012,b-.012,6.964,7.92,0,.543)
+            side.box(chrome,a+.053,b-.053,7.942,8.051,.156,.142)
+        side.box(concrete,.019,side.w-.019,6.883,6.973,0,.553)
+        side.label(side.w/2,7.433,4.39,.415,'HUB–Robeson Center',.293,True)
+        # Receptacle placements are shared through outdoor_placements.json.
+    # Clad transom and six glazed door leaves behind the full-depth porch.
+    w.box(brick,0,w.w,1.19,9.873,rear-1.578,2.926)
+    w.panels(.10,w.w-.1,2.747,5.715,9,1,rear-.048,blue,chrome)
+    w.doors(u,2.735,6,rear+.092)
+    w.panels(u-3.42,u+3.42,5.55,9.997,6,4,rear+.078,'38707a Glass',chrome)
+    for t in (-1,1):
+        silver(u+t*1.058,rear+.422,.168,2.711,10.859,False)
+        x=u+t*5.244
+        p,q=w.p(x,-12.49),w.p(x,rear-.02)
+        side=Wall(p,q) if t<0 else Wall(q,p)
+        side.panels(0,side.w,3.15,9.98,2,3,.28,glaze,chrome)
+        side.box(stone,0,side.w,6.437,6.798,.33,.36)
+    strips([w.p(0,rear+.262),w.p(w.w,rear+.262),w.p(w.w,-12.114),w.p(0,-12.114)],10.291,.29)
+    # Segmented stone arches and silver tie beams. No glass at the
+    # outer arch. The roof-bearing posts are visible through the arch.
+    for d in (-.741,rear+.184):
+        for j in range(24):
+            a=j/12-1;b=(j+1)/12-1
+            def arch(f,q):return (*w.p(u+3.496*f,d+q),7.241-.65*f*f)
+            base=[arch(a,-.296),arch(b,-.296),arch(b,.296),arch(a,.296)]
+            top=[(*pt[:2],7.936) for pt in base]
+            cap(stone,top)
+            face(stone,base[::-1])
+            for k in range(4):
+                if k%2==0 and j not in (0,23):continue
+                face(stone,[base[k-1],base[k],top[k],top[k-1]])
+            if j in (8,16):
+                p=arch(a,.304)
+                rod(concrete,p,(*p[:2],7.94),.013)
+        w.box(chrome,u-3.97,u+3.97,9.671,9.867,d,.211)
+    for t in (-1,1):
+        x=u+t*xoff
+        w.box(chrome,x-.084,x+.084,9.493,9.684,-5.01,8.92)
+    for d in (-2.772,-5.838):
+        w.box(chrome,u-3.99,u+3.99,9.494,9.665,d,.181)
+    solid(*w.p(u,-5.132),8.41,9.256,9.87,11.365)
+    solid(*w.p(u,-.741),7.044,.591,6.77,7.93)
     for a,b,h0,d in [(0,-15.64,11.368,.52),(-15.64,-35.22,9.611,.36)]:
         for j in range(24):
             def pt(k,q):
@@ -184,33 +241,47 @@ def pollock():
             p=[pt(j,a+.75),pt(j+1,a+.75),pt(j+1,b),pt(j,b)]
             cap(chrome,p)
             low=[(x,y,z-d) for x,y,z in p]
-            face(slate,low)
+            face('b7a893 Trim' if a==0 else slate,low)
             for i in (0,1,2,3):
                 if i%2==0 and j not in [0,23]:continue
                 face(white,[low[i-1],low[i],p[i],p[i-1]])
                 face(white,[low[i],low[i-1],p[i-1],p[i]])
             rod(steel,p[0],p[3],.032)
+            if a==0 and 2<=j<22:
+                top0,top1=pt(j,rear),pt(j+1,rear)
+                v=[(*t[:2],t[2]-.49) for t in (top0,top1)]
+                face(glaze,[(*v[0][:2],9.967),v[0],v[1],(*v[1][:2],9.967)])
+                if j%2==0:rod(chrome,(*v[0][:2],9.976),v[0],.041)
     for t in (-1,1):
-        x=u+t*5.347
-        a=w.p(x,-.42);b=w.p(x,-13.32)
-        side=Wall(b,a) if t<0 else Wall(a,b)
-        side.panels(0,side.w,2.797,9.925,7,3,.016,blue,chrome)
-        side.box(stone,0,side.w,6.37,7.273,.102,.331)
-        side.label(5.77,6.861,5.298,.381,'HUB–Robeson Center',.292,True)
-        for xx in [1.203,6.97,11.57]:side.box(brick,xx-.433,xx+.433,2.6,8.76,.126,.677)
-    strips([w.p(0,-.156),w.p(w.w,-.156),w.p(w.w,-11.72),w.p(0,-11.72)],10.291)
-    floorpoly([(*w.p(-1,-.21),2.735),(*w.p(w.w+1,-.21),2.735),
-               (*w.p(w.w+1,6.73),2.559),(*w.p(-1,6.73),2.559)],1.797,tile)
-    # Grade the brick skirt back into the existing campus paving.
+        for d in (-3.64,-7.32):
+            p=w.p(u+t*2.155,d)
+            C(steel,*p,10.68,.192,.081,n=12)
+            C(light,*p,10.634,.147,.022,n=12)
+    # Carry the existing accessible approach under the roof, and ease
+    # both open sides down towards the plazas. Avoid a step at the arch.
+    for a,b,h1,h2 in [(rear,-.21,2.735,2.735),(-.21,6.73,2.735,2.559)]:
+        floorpoly([(*w.p(-1,a),h1),(*w.p(w.w+1,a),h1),
+                   (*w.p(w.w+1,b),h2),(*w.p(-1,b),h2)],1.797,tile)
     for a,b in [(-1,-2.72),(w.w+1,w.w+2.72)]:
         floorpoly([(*w.p(a,-.21),2.735),(*w.p(a,6.73),2.559),
                    (*w.p(b,7.59),2.378),(*w.p(b,-.21),2.468)],1.783,tile)
+        floorpoly([(*w.p(a,rear),2.735),(*w.p(a,-.21),2.735),
+                   (*w.p(b,-.21),2.468),(*w.p(b,rear),2.586)],1.783,tile)
     floorpoly([(*w.p(-1,6.73),2.559),(*w.p(w.w+1,6.73),2.559),
                (*w.p(w.w+2.72,7.59),2.378),(*w.p(-2.72,7.59),2.378)],1.783,tile)
-    ROUTES.append(['Pollock doors',[[-27.53,-49.61],[-27.53,-45.12]],2.702])
-    for j in range(8):
-        a,b=w.p(j*1.45,.48),w.p(j*1.45,6.675)
-        linebox('a8816d Joint',a,b,.021,2.494,2.551)
+    ROUTES.append(['Pollock doors',[[-27.53,-49.61],[-27.53,-45.12],list(ENTRANCE)],2.735])
+    ROUTES.append(['Pollock cross-porch',[list(w.p(-.68,-5.56)),list(w.p(w.w+.68,-5.56))],2.735])
+    # Fine joints mark the paver courses without generating thousands
+    # of solid bricks. Keep these overlays clear of the walkable mesh.
+    for a,b,lo,hi in [(rear,-.21,2.735,2.735),(-.21,6.73,2.735,2.559)]:
+        def ground(x,z):return (*w.p(x,z),lo+(hi-lo)*(z-a)/(b-a)+.0035)
+        for i in range(1,round((b-a)/.235)):
+            d=a+i*.235
+            if d+.015>=b:break
+            cap('996553 Trim',[ground(x,z) for x,z in [(-1,d),(w.w+1,d),(w.w+1,d+.014),(-1,d+.014)]])
+        for i in range(1,29):
+            x=-1+i*.444
+            cap('a4715d Trim',[ground(x,a),ground(x+.01,a),ground(x+.01,b),ground(x,b)])
 
 def north():
     section('101  North wings')
@@ -248,7 +319,9 @@ def central():
     # Original long curtain wall is set 4.58 degrees off the campus frame.
     p=[(-77.59,-2.5),(11.823,-9.786),(14.57,8.09),(-76.16,14.728)]
     block(p,13.924,brick)
-    block([(-45.256,11.40),(11.63,7.22),(12.601,20.18),(10.05,22.418),(-44.033,26.802)],13.881,brick)
+    # Stop the common core behind the two stepped terrace wings. This
+    # leaves room for the returns and recesses in the OPP footprint.
+    block([(-45.256,11.40),(11.63,7.22),(12.601,20.18),(-44.033,24.398)],13.881,brick)
     for a,b in [(p[0],p[3]),(p[3],(-53.95,12.95)),(p[1],p[0])]:
         w=Wall(a,b)
         n=round(w.w/4.865)
@@ -272,23 +345,112 @@ def central():
     for x,y in [(-70.4,9.88),(-65.21,9.236),(-51.137,1.78),(-33.949,4.8),(-14.72,2.79),(1.572,-4.332)]:
         B(steel,x,y,14.106,.89,.816,.41)
         B(chrome,x,y,14.332,.983,.961,.139)
-    # Front floor glazing of the terrace with a small projecting barrel roof.
+    # South dining elevation. Onward State IMG_1043, March lawn photos
+    # and Night-time-campus-2024-Kyra-Birmingham-07 agree on a glazed
+    # vertical bay, brick-framed dining rooms and continuous upper band.
     w=Wall((-34.733,26.06),(10.115,22.411))
-    w.box(brick,0,w.w,-5.609,12.936,-.481,1.025)
-    for j in range(9):
-        u=j*w.w/9;v=u+w.w/9
-        for k,(lo,hi) in enumerate([(-1.007,2.214),(2.946,6.22),(7.237,10.12),(10.72,12.47)]):
-            w.panels(u+.187,v-.177,lo,hi,3 if k<2 else 4,2 if k<2 else 1,.09,blue if j%3 else glaze,chrome)
-        w.box(brick,u-.126,u+.134,-1.701,6.66,.152,.552)
-        w.box(stone,u-.07,u+.117,6.654,13.07,.083,.318)
-        if j in (2,3):w.doors(12.52 if j==2 else 16.779,-1.157,2,.314)
-    for z,d,t in [(2.55,.671,.734),(6.727,.847,.673),(10.329,.366,.409),(12.873,.66,.522),(13.573,.448,.51)]:
-        w.box(stone,-.051,w.w+.057,z-t/2,z+t/2,.13,d)
-    for i in range(14):
-        j=i+1
-        def pt(k,t):return (*w.p(12.74+(k/7-1)*3.699,t),8.441-.954*(k/7-1)**2)
-        cap(chrome,[pt(i,-.32),pt(j,-.32),pt(j,2.37),pt(i,2.37)])
-        rod(white,pt(i,2.37),pt(j,2.37),.123)
+    tower=12.64
+    glass='578593 Glass'
+    darkglass='345565 Glass'
+    def wing(a,b,back,top,front):
+        poly=[w.p(a,back),w.p(b,back),w.p(b,front),w.p(a,front)]
+        prism(brick,poly,-5.609,top,roof)
+        strips(poly,top,.32)
+    wing(-9.39,7.36,-2.831,13.996,-.319)
+    wing(18.34,w.w,-2.785,13.998,-.285)
+    wing(7.33,18.38,-2.911,13.979,-2.173)
+    # The central front piers project beyond the upper windows. Panels
+    # on both angled returns follow the notches in the footprint.
+    wing(9.766,15.86,-2.411,8.354,-.217)
+    for a,b in [(7.33,9.77),(15.86,18.34)]:
+        # Reflect the angled return order to keep panels facing the lawn.
+        back=a+.81 if a<10 else b-.81
+        tip=a if a<10 else b
+        j=w.p(back,-2.036)
+        k=w.p(tip,-.29)
+        side=Wall(k,j) if a<10 else Wall(j,k)
+        for lo,hi in [(-1.08,2.047),(3.21,7.942),(9.312,10.941),(11.563,13.047)]:
+            side.panels(.001,side.w-.001,lo,hi,2,2,.019,glass,chrome)
+            side.box(white,0,side.w,hi,hi+(.385 if hi<12 else 1.308),.001,.194)
+        w.panels(a,b,-1.066,13.317,2,7,-1.981,glass,chrome)
+        for lo,hi in [(2.062,3.197),(7.938,9.312),(10.933,11.562),(13.064,14.308)]:
+            w.box(white,a,b,lo,hi,-1.821,.181)
+        if a<10:poly=[k,j,w.p(a,-2.283)]
+        else:poly=[j,k,w.p(b,-2.283)]
+        prism(brick,poly,-4,13.979,roof)
+        strips(poly,13.98,.29)
+    # One central aluminium door set. The adjacent openings in the
+    # terrace photograph are dining windows, not another doorway.
+    w.panels(10.597,15.081,-1.098,1.831,4,1,-.157,darkglass,chrome)
+    w.doors(tower,-1.157,2,.042)
+    w.box(white,tower-.112,tower+.112,1.924,2.087,.042,.132)
+    w.panels(10.603,15.019,3.111,6.834,3,2,-.163,glass,chrome)
+    for x in [10.212,15.364]:
+        w.box(brick,x-.496,x+.496,-2.79,8.404,-.232,.618)
+        w.box(stone,x-.547,x+.547,8.371,8.481,-.238,.682)
+        w.box(steel,x-.115,x+.115,1.004,1.733,.142,.133)
+        w.box(light,x-.068,x+.068,1.087,1.646,.214,.041)
+    for a,b,n in [(-.041,7.364,4),(18.31,44.982,13)]:
+        w.panels(a,b,11.556,13.105,n,2,-.224,glass,white)
+        w.box(white,a,b,13.143,14.327,-.131,.602)
+        w.box(steel,a-.021,b+.021,14.277,14.428,-.146,.676)
+        for j in range(1,n):
+            loc=a+(b-a)*j/n
+            w.box(chrome,loc-.012,loc+.012,13.191,14.298,.183,.026)
+    # Four main bays to the east. The broad end is unglazed below the
+    # clerestory. Each glazed bay has a white spandrel and upper split sash.
+    for left,right in [(2.14,7.35),(19.721,24.434),(24.434,29.309),
+                       (29.309,34.187),(34.187,39.071)]:
+        a,b=left+.524,right-.524
+        w.panels(a,b,-.916,1.938,3,1,-.152,darkglass,chrome)
+        w.panels(a,b,3.19,7.061,2,3,-.167,blue,chrome)
+        w.box(white,a,b,7.074,8.688,-.041,.307)
+        w.panels(a,b,8.712,10.444,4,2,-.163,glass,chrome)
+        u=(a+b)/2
+        w.box(chrome,u-.098,u+.098,8.696,10.452,-.036,.227)
+        w.box(stone,a-.003,b+.003,3.061,3.175,-.029,.285)
+        w.box(brick,a,b,10.487,11.589,-.14,.424)
+        w.box(stone,a,b,11.562,11.641,-.155,.48)
+        w.box(steel,a-.051,b+.051,1.887,2.033,.098,.527)
+        for x in (left,right):
+            if x==left and x>20:continue
+            w.box(brick,x-.542,x+.542,-2.052,11.609,-.186,.567)
+            w.box(stone,x-.562,x+.562,11.58,11.654,-.187,.623)
+            w.box(stone,x-.579,x+.579,8.489,8.621,-.196,.639)
+            w.box(steel,x-.097,x+.097,1.006,1.722,.142,.128)
+            w.box(light,x-.061,x+.061,1.066,1.665,.217,.046)
+    # The April 2025 LiDAR profile records the crown near H 17.45 m,
+    # recessed 1.2 m behind the adjacent brick faces. A shallow barrel
+    # vault runs back to station -9.7. Keep the clear glazed upper storey.
+    w.box(dark,tower-2.792,tower+2.792,8.023,16.314,-5.678,7.82)
+    w.panels(tower-2.231,tower+2.231,8.344,16.366,3,7,-1.658,'669ca4 Glass',white)
+    w.box(white,tower-2.249,tower+2.249,9.956,11.268,-1.521,.291)
+    for i in (-1,1):
+        x=tower+i*2.492
+        w.box(white,x-.199,x+.199,8.337,16.465,-1.612,.544)
+        w.box(brick,x-.506,x+.506,8.373,13.349,-1.236,.568)
+        w.box(stone,x-.533,x+.533,13.321,13.414,-1.244,.628)
+        p,q=w.p(tower+i*2.782,-9.472),w.p(tower+i*2.782,-1.79)
+        side=Wall(p,q) if i<0 else Wall(q,p)
+        side.panels(0,side.w,14.046,16.303,5,2,.104,glass,chrome)
+    for j in range(20):
+        def cp(k,d):
+            f=k/10-1
+            return (*w.p(tower+3.404*f,d),17.426-.819*f*f)
+        p=[cp(j,-1.196),cp(j+1,-1.196),cp(j+1,-9.624),cp(j,-9.624)]
+        low=[(x,y,z-.367) for x,y,z in p]
+        cap(chrome,p)
+        face(steel,low)
+        for i in (0,1,2,3):
+            if i%2==0 and j not in (0,19):continue
+            face(white,[low[i],low[i-1],p[i-1],p[i]])
+        if 2<=j<18:
+            for d in (-1.634,-9.538):
+                a,b=cp(j,d),cp(j+1,d)
+                pane=[(*a[:2],16.302),(*b[:2],16.302),(*b[:2],b[2]-.363),(*a[:2],a[2]-.363)]
+                face(glass,pane[::-1] if d>-2 else pane)
+        if j%2==0:rod(steel,p[0],p[3],.019)
+    solid(*w.p(tower,-5.483),5.56,8.15,13.89,17.11)
     # Western annex with a round end and narrow exterior return.
     block([(-65.9,22.2),(-35.96,19.736),(-34.03,34.808),(-64.66,37.31)],10.615)
     block([(-53.98,12.515),(-43.97,11.39),(-43.101,21.229),(-53.312,21.99)],8.458)
@@ -533,6 +695,22 @@ def terrace():
         C(dark,x,y,h+.366,.076,.722,n=8)
         C(dark,x,y,h+.031,.352,.064,n=8)
         solid(x,y,1.152,1.152,h,h+.768)
+        # Navy parasols appear over the terrace in Mikey DeAngelis'
+        # lawn photograph. Their exact spacing is seasonal. Keep the
+        # central plaza opening and both sides of the door clear.
+        if x not in (-31.45,-10.26,-2.432,6.21):
+            rod(steel,(x,y,h+.75),(x,y,h+2.618),.028,8)
+            C(dark,x,y,h+2.641,.064,.095,n=8)
+            solid(x,y,.064,.064,h+.755,h+2.624)
+            def rim(j,r,z):
+                a=pi*j/4+.17
+                return (x+r*cos(a),y+r*sin(a),h+z)
+            for j in range(8):
+                cloth='173773 Trim' if j%2 else '1b4688 Trim'
+                p,q=rim(j,1.248,2.232),rim(j+1,1.248,2.232)
+                cap(cloth,[(x,y,h+2.61),p,q])
+                face(cloth,[p,rim(j,1.248,2.091),rim(j+1,1.248,2.091),q])
+                rod(dark,(x,y,h+2.557),rim(j,1.222,2.21),.011,4)
         for j in range(4):
             a=j*pi/2+.27*sin(x)
             p=x+.913*cos(a);q=y+.913*sin(a)
@@ -557,4 +735,3 @@ if __name__=='__main__':
     result=make()
     print('HUB-Robeson Center',sum(len(f) for part in result.values() for v,f in part.values()),'triangles,',len(SOLIDS),'solids')
     print({k:sum(len(f) for v,f in part.values()) for k,part in result.items()})
-

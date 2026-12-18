@@ -1,6 +1,31 @@
 // Shared triangle floor. Register the source surface in local metres, before
 // the renderer releases its authoring data. The grid holds triangle indices.
 const surfaceBins=new Map(),railBins=new Map()
+// Each square plinth is one step up from the terrace. Its top is made
+// of two triangles. Only the shaft should obstruct horizontal movement.
+const columnRadius=.67
+function registerPortico(vertices,faces){
+ const caps=new Set()
+ for(const [a,b,c] of faces){
+  const [x,y,h]=vertices[a],[u,v,k]=vertices[b],[s,t,l]=vertices[c]
+  if(h<=2.4||h>=3||h!==k||h!==l)continue
+  // Exclude the much smaller triangles closing the turned mouldings.
+  if((u-x)*(t-y)-(v-y)*(s-x)<1)continue
+  const x0=min(x,u,s),x1=max(x,u,s),y0=min(y,v,t),y1=max(y,v,t)
+  const id=x0+','+y0
+  if(caps.has(id))continue
+  caps.add(id)
+  // Include the 22 mm bevel and allow a shoe to overhang it by 4 cm.
+  const d=.062
+  addFloor([[x0-d,y0-d,h],[x1+d,y0-d,h],[x1+d,y1+d,h],[x0-d,y1+d,h]],[[0,1,2],[0,2,3]])
+  const ring=[]
+  for(let j=0;j<32;j++){
+   const [X,,Z]=world((x0+x1)/2+columnRadius*cos(j*pi/16),0,(y0+y1)/2+columnRadius*sin(j*pi/16))
+   ring.push(X,Z)
+  }
+  solid([ring],oy+2.409,oy+14.3,'Column')
+ }
+}
 function addFloor(vertices,faces,grid=surfaceBins){
  for(const [i,j,k] of faces){
   const [x,y,h]=vertices[i], [x1,y1,h1]=vertices[j], [x2,y2,h2]=vertices[k]
@@ -38,10 +63,12 @@ const railPaths=[
  ...[-3.86,-1.32,1.32,3.86].map(u=>[u,24.8,0,1,5.4,'Stair rail']),
  ...[-.832,-.503,.51,.832].map(a=>[26.75*sin(a),21+26.75*cos(a),sin(a),cos(a),1.28,'Plaza rail'])
 ]
-function barAt(u,v,r=.16){
+function barAt(u,v,r=.16,feet=Infinity){
  if((v<0&&v>=-9&&abs(abs(u)-12.75)<2.3)||(v>0&&v<13&&abs(u)>35&&abs(u)<42)){
   let best=null,limit=r*r
   for(const line of data.sideRails){
+   // The high east landing guard crosses above the lower approach.
+   if(u>36&&feet<oldBase+1.36&&line[0][0]>36&&line[0][2]>3&&abs(v-7.031)<1.035)continue
    for(let j=1;j<line.length;j++){
     const [x,y,z]=line[j-1],[x1,y1,z1]=line[j]
     const dx=x1-x,dy=y1-y,len=hypot(dx,dy),du=dx/len,dv=dy/len
@@ -81,14 +108,25 @@ function walkCourt(dx,dz){
    if(abs(dx*tz-dz*tx)<.32*abs(along)){dx=tx*along;dz=tz*along}
   }
  }
- const tryDelta=(x,z)=>{
+ const tryDelta=(x,z,slide=false)=>{
   if(abs(x)+abs(z)<1e-8)return false
-  const X=p.x+x,Z=p.z+z
-  if(collision(X,Z,p.y,mode==='kart'?.86:.16))return false
+  let X=p.x+x,Z=p.z+z
+  const r=mode==='kart'?.86:.16
+  const hit=collision(X,Z,p.y,r)
+  if(hit){
+   if(!slide||mode!=='walk'||hit.name!=='Column')return false
+   // Preserve the tangential part of the step, even with long frames.
+   // Recheck the new position so a slide cannot bypass a nearby wall.
+   const a=X-hit.mx,b=Z-hit.mz,len=hypot(a,b)
+   if(len<1e-8)return false
+   const scale=(columnRadius+r+.001)/len
+   X=hit.mx+a*scale;Z=hit.mz+b*scale
+   if(collision(X,Z,p.y,r))return false
+  }
   if(groundAt(X,Z,p.y)>p.y+(p.grounded?.315:.15))return false
   p.x=X;p.z=Z;return true
  }
- if(tryDelta(dx,dz))return true
+ if(tryDelta(dx,dz,true))return true
  // Slide along the building axes so that a rotated stair does not catch feet.
  const c=cos(oldA),s=sin(oldA),a=dx*c+dz*s,b=dz*c-dx*s
  if(!tryDelta(-s*b,c*b))tryDelta(c*a,s*a)

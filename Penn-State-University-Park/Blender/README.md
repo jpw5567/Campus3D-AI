@@ -1,13 +1,19 @@
 # Edit one building or open the whole campus
 
-The University Park model has **15 independent Blender files**. Each includes its own meshes, materials and camera views. The master scenes reference the architecture through relative links. These files were built and tested in Blender 4.5 LTS.
+## New interiors
+
+[Download the 27 Blender files together](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.2.0/University-Park-Interiors.zip) or [browse by location](Interiors/). The shop and the HUB each have a linked assembly. The library and housing studies open individually. These are separate editing scenes. The walk combines the locations in one browser file.
+
+## Original campus and landmarks
+
+The first release has **15 independent landmark files**. Each includes its own meshes, materials and camera views. The master scenes reference the architecture through relative links. These files were built and tested in Blender 4.5 LTS.
 
 | I want to… | Open this |
 | --- | --- |
 | See how the clock tower and plaza were built | [Buildings/Old-Main.blend](Buildings/Old-Main.blend) |
 | Study another building | Pick one file from [Buildings](Buildings/). A single file works on its own. |
 | Compare the 15 landmarks in their campus positions | [Landmarks.blend](Landmarks.blend) with the entire Buildings folder beside it |
-| See the streets, trees, surrounding buildings and terrain as well | Extract the complete **University-Park-Blender.zip** from [Releases](https://github.com/jpw5567/Campus3D-AI/releases) and open **University-Park.blend** inside it. |
+| See the streets, trees, surrounding buildings and terrain as well | Extract the complete **University-Park-Blender.zip** from [Releases](https://github.com/jpw5567/Campus3D-AI/releases/tag/v0.1.0) and open **University-Park.blend** inside it. |
 | Walk around without Blender | Download [Walk.html](../Library/Walk.html) and open the saved file in a browser. |
 
 Landmarks.blend leaves the space between buildings open on purpose. The full site accounts for most of the file size. Both masters use the same building files.

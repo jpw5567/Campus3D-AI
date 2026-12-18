@@ -26,3 +26,9 @@ The screenshots in this project show the model. The reference photographs belong
 - The [MIT license](Source/LICENSE) covers the bundled Three.js library. Keep its copyright and permission notice with copies of the library.
 - The OpenStreetMap-derived map data in [campus.json](Source/campus.json) is available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Retain the OpenStreetMap attribution.
 - Each provider's terms apply to its own material. Some records, including the tree inventory, lack an explicit reuse license in the metadata we reviewed. Check the provider's current terms before redistributing those data. No single license covers the whole project.
+
+## Interiors and Curtin Road
+
+The [illustrated research notes](Research/Campus-Reconstruction.pdf) list records, publications and product references on pages 33–36. [Location notes](Interiors.md) describe the reconstructions and their gaps. Campus records, the public Immersive Lab tour, library archives, public photographs and manufacturers’ drawings informed the geometry. Some additional details came from visitor photos shared for this project. The working photo collection and its metadata stay outside the repository.
+
+The badge in the public Creamery model is original project artwork. BUNN and other product names identify references. A candidate product does not establish which model Penn State purchased. This independent work has no university or manufacturer endorsement.

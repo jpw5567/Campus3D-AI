@@ -44,31 +44,54 @@ def _leaf(g, x, y, angle, width, profile):
     g.mesh(verts, faces)
 
 
+def _flared_bell(g,x,y):
+    """Tall scalloped water leaves above the low acanthus band.
+
+    The Ames column closeups and WJE's drone view show a flared upper
+    course rather than large corner scrolls. The flute count is estimated.
+    """
+    n=24
+    # Shared circular rims. Vary the height of the crown with each flute.
+    rows=[(13.32,.579,.006,0),(13.53,.604,.016,0),
+          (13.79,.642,.024,0),(13.924,.698,.029,.012),
+          (14.004,.759,.033,.035),(14.018,.788,.018,.070),
+          (14.034,.751,0,.063)]
+    verts=[];faces=[]
+    for j,(z,r,rib,rise) in enumerate(rows):
+        for i in range(4*n):
+            a=i*pi/(2*n)
+            q=(0,.74,1,.74)[i%4]
+            rad=r+q*rib
+            verts.append((x+rad*cos(a),y+rad*sin(a),z+rise*q))
+            if j:
+                k=(j-1)*n*4
+                a=k+i;b=k+(i+1)%(4*n)
+                faces.append((a,b,b+4*n,a+4*n))
+    g.mesh(verts,faces)
+
+
 def _column(g, x, y, detailed):
     if detailed:
         g.box(x,y,2.54,1.68,1.68,.28,.022)
         # Attic base, taper with a very slight entasis, neck and bell.
-        _turned(g,x,y,24,[
+        _turned(g,x,y,40,[
             (2.674,.786),(2.70,.809),(2.75,.834),(2.79,.83),
             (2.843,.772),(2.86,.73),(2.9,.702),(2.938,.711),
             (2.95,.754),(2.994,.773),(3.028,.747),(3.044,.712),
             (3.106,.688),(3.19,.669),(6.95,.65),(10.45,.605),
             (12.878,.554),(12.917,.593),(12.967,.603),(12.994,.568),
-            (13.19,.57),(13.58,.594),(13.83,.645),(13.996,.752),
-            (14.047,.788),(14.101,.786),(14.126,.735)])
-        # Two staggered courses and eight curling corner stems.
+            (13.19,.57),(13.58,.592),(13.83,.626),(13.996,.694),
+            (14.024,.748),(14.093,.754),(14.126,.735)])
+        _flared_bell(g,x,y)
+        # Compact curled leaves below the much taller fluted section.
         for i in range(8):
             a = i*pi/4
             _leaf(g,x,y,a,.214,[(13.005,.54,.34,.061),
                 (13.259,.584,.91,.078),(13.44,.644,1,.082),
                 (13.466,.736,.42,.04),(13.394,.762,.16,.015)])
-            _leaf(g,x,y,a+pi/8,.194,[(13.274,.552,.21,.053),
-                (13.559,.623,.69,.111),(13.72,.694,1,.089),
-                (13.785,.825,.52,.047),(13.714,.848,.16,.016)])
-            angle = (i//2+.5)*pi/2 + (-.142 if i%2 else .142)
-            _leaf(g,x,y,angle,.108,[(13.552,.587,.26,.083),
-                (13.865,.786,.55,.098),(14.023,1.002,1,.066),
-                (14.106,1.03,.82,.049)])
+            _leaf(g,x,y,a+pi/8,.177,[(13.048,.549,.24,.032),
+                (13.26,.574,.66,.081),(13.36,.61,1,.049),
+                (13.399,.678,.57,.027),(13.354,.713,.17,.013)])
         g.box(x,y,14.128,1.616,1.616,.102,.021)
         g.box(x,y,14.227,1.765,1.765,.148,.026)
     else:

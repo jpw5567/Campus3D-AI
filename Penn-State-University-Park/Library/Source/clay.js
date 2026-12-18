@@ -23,23 +23,30 @@ function oldMain(){
     tmp.computeVertexNormals()
     soft.push([i,tmp.toNonIndexed().getAttribute('normal').array])
    }
+   if(label==='Portico • Columns')registerPortico(vertices,faces)
    if(label.endsWith('Handrails'))addFloor(vertices,faces,railBins)
    if(label==='Access • Treads')addFloor(vertices,faces)
    if(/Treads and nosings|Limestone stringers|Terrace • Landing|Parapets and coping/.test(label))addFloor(vertices,faces)
    const baseKind=finishKind(label)
    for(const [a,b,c]of faces){
-    // Smooth only the long turned shafts and the dome. Keep the
-    // intersections with the bases, capitals and stone rings crisp.
+    // Smooth around a turned profile, but keep each moulding's slope.
     if(label.endsWith('Columns')||label.endsWith('dome')){
      const va=vertices[a],vb=vertices[b],vc=vertices[c]
      const zmin=min(va[2],vb[2],vc[2]),zmax=max(va[2],vb[2],vc[2])
      const shaft=zmin>=3.185&&zmax<=12.88&&zmax-zmin>.22
+     const base=zmin>=2.674&&zmax<=3.19&&zmax-zmin>.0001&&zmin!==2.68
      const dome=zmin>=37.49&&zmax-zmin>.085
-     if(shaft||dome){
+     if(shaft||base||dome){
+      let slope=0
+      if(shaft||base){
+       const cx=(round(va[0]/2.98-.5)+.5)*2.98,cy=va[1]>19?21.03:17.7
+       const end=vb[2]===va[2]?vc:vb
+       slope=(hypot(va[0]-cx,va[1]-cy)-hypot(end[0]-cx,end[1]-cy))/(end[2]-va[2])
+      }
       for(const [k,j]of [a,c,b].entries()){
        let [x,y,z]=vertices[j]
-       if(shaft){
-        x-=(round(x/2.98-.5)+.5)*2.98;y-=y>19?21.03:17.7;z=.008
+       if(shaft||base){
+        x-=(round(x/2.98-.5)+.5)*2.98;y-=y>19?21.03:17.7;z=hypot(x,y)*slope
        }else{
         y-=7.46;z=(z-37.516)*(.752*.752)
        }
@@ -89,19 +96,4 @@ function oldMain(){
  buildCourt()
  registerReturns()
  delete data.clay;delete data.visibility
- // The handrail surfaces also serve as side colliders in court.js.
- const block=(x,y,w,d,lo,hi,label)=>localSolid(x,y,w,d,oy+lo,oy+hi,label)
- for(let i=0;i<8;i++){
-  const x=(i-3.5)*2.98
-  for(const y of (i===0||i===7?[17.7,21.03]:[21.03])){
-   const foot=1.66,r=.67
-   block(x,y,foot,foot,2.4,2.72,'Column plinth')
-   const ring=[]
-   for(let j=0;j<16;j++){
-    const [u,,v]=world(x+r*cos(j*pi/8),0,y+r*sin(j*pi/8))
-    ring.push(u,v)
-   }
-   solid([ring],oy+2.409,oy+14.3,'Column')
-  }
- }
 }

@@ -113,6 +113,16 @@ function initShots(){
   if(e.code==='KeyC'){if(schMode)schView(scActive+1);else setVantage(lawnAngle+1)}
  },true)
  if(installSch())return
+ const inside=location.hash.slice(1)
+ if(inside.startsWith('inside-')&&Object.hasOwn(publicNames,inside.slice(7))){
+  const spot=inside.slice(7)
+  scActive=['hub','food','gallery'].includes(spot)?63:90
+  schPage(true);publicView(spot);return
+ }
+ if(location.hash==='#columns'){
+  teleport(...toSite(-.13,22.44),oldA-2.335,-.52)
+  hud();return
+ }
  if(location.hash==='#rail'){
   teleport(...toSite(1.32,28.64),oldA-pi/2,-.44)
   hud();return
@@ -123,6 +133,7 @@ function initShots(){
  if(idx>=0||!location.hash||['#check','#main','#blender'].includes(location.hash))shot(idx+1||1)
 }
 function updateHints(){
+ setPublicBar()
  const common=[['Drag',activeShot>=7?'Orbit':'Look'],['H','Hide']]
  const set=ride?[['E','Get off'],['R','Speed'],['P','Map']]:
    room?[['WASD','Walk'],['E','Exit']]:
@@ -130,7 +141,7 @@ function updateHints(){
    mode!=='walk'?[['WASD','Steer'],['Shift','Fast'],[mode==='bike'?'B':'K','Dismount']]:
    [['WASD','Walk'],['Shift','Run'],['Space','Jump'],['F','Fly']]
  set.splice(1,0,common[0]);if(activeShot===1)set.splice(2,0,["C","Angle"]);set.push(common[1]);if(activeShot>=7)set.splice(2,3,['Wheel','Zoom'])
- if(mode==='walk'&&!room&&nearestDoor()?.name==='HUB-Robeson Center')set.splice(1,0,['E','HUB · sample hall'])
+ if(room?.space)set.splice(2,0,['Space','Jump'])
  if(boNear())set.splice(1,0,['E',boDoor.open?'Close doors':'Open doors'])
  const [bu,bv]=bo.local(p.x,p.z)
  if(bu<1.43&&bu> -7.5&&bv>1.51&&bv<4.73&&p.y<oldBase+8.5)set.unshift(['1952','Hall study'])

@@ -133,7 +133,9 @@ MX=-26.905
 PL=12.683
 MID=11.368
 ENTRANCE=(MX,28.74)
-LAMP=(MX,30.645,20.984)
+# Heading uses atan2(dv,du). Stand outside the two pairs of glazed doors.
+WEST_DOOR=(-68.438,22.582,-pi/2)
+LAMP=(MX,30.315,22.36)
 SHOTS=[
  ['library','Pattee',-27.02,89.51,13.978,MX,25.45,19.676,40],
  ['lsteps','Mall steps',-19.84,51.74,0,-26.96,31.84,16.72,61],
@@ -202,6 +204,97 @@ def coping(w,lo,u=0,v=None,d=.08):
         w.box(mat,u-(t-.26)*.36,v+(t-.26)*.36,lo+a,lo+b,d,t)
 def disc(m,x,y,z,r,depth,n=20):
     rod(m,(x,y-depth/2,z),(x,y+depth/2,z),r,n)
+
+def cartouche(x,y,z,r):
+    """Eight-lobed carved limestone boss. The rim sinks into the jamb."""
+    for i in range(16):
+        a=pi*i/8;b=a+pi/8
+        t,v=(r,.74*r) if i%2==0 else (.74*r,r)
+        p=(x+t*cos(a),y,z+t*sin(a))
+        q=(x+v*cos(b),y,z+v*sin(b))
+        face(pale if i%2 else sill,[p,(x,y+.042,z),q])
+
+def lamp_emblem(x,y,z,s):
+    """Paired classical oil lamps cut into the frieze above the portal."""
+    def P(u,h,d=.037):return x+u*s,y+d,z+h
+    g.group(ash)
+    g.extrude([(x+u*s,z+h) for u,h in [(-.206,.047),(.209,.047),(.101,-.042),(-.066,-.054)]],y-.01,y+.032)
+    for u,h,d,r in [(0,.047,.019,.061),(0,-.085,.026,.05),(.204,.089,.021,.024)]:
+        disc(limestone,x+s*u,y+d,z+h,r,.058,9)
+    rod(pale,P(-.085,-.113),P(.08,-.113),.019)
+    rod(limestone,P(-.08,.005),P(-.204,.064),.023)
+    rod(pale,P(.111,.016),P(.202,.063),.021)
+
+def pattee_portal(w,u,j):
+    # Onward State, March 2024. A glass center bay flanked by two timber
+    # pairs. The pediment and carved words belong to the center bay only.
+    x=MX+j*4.454
+    oak='865633 Trim'
+    colour=oak if j else bronze
+    w.box(black,u-1.084,u+1.084,PL,16.104,.111,.122)
+    w.box(bronze,u-1.014,u+1.014,PL+.01,16.043,.174,.084)
+    for s in (-1,1):
+        a=u+.491*s
+        w.box(colour,a-.483,a+.483,PL+.018,PL+2.317,.231,.088)
+        z=PL+(.566 if j else .119)
+        w.box(glass,a-.369,a+.369,z,PL+2.18,.288,.037)
+        w.box(colour,a-.017,a+.017,z,PL+2.184,.317,.026)
+        if j:
+            for h in (PL+1.121,PL+1.666):
+                w.box(oak,a-.371,a+.371,h-.017,h+.017,.318,.026)
+            w.box('5c3725 Trim',a-.351,a+.351,PL+.146,PL+.451,.289,.037)
+            w.box(oak,a-.296,a+.296,PL+.194,PL+.4,.311,.03)
+        else:
+            w.box(bronze,a-.369,a+.369,PL+1.045,PL+1.131,.327,.045)
+        t=u+s*.093
+        rod(gilt,(*w.p(t,.401),PL+.868),(*w.p(t,.401),PL+1.277),.021,8)
+        for h in (PL+.887,PL+1.258):
+            rod(bronze,(*w.p(t,.264),h),(*w.p(t,.401),h),.022,6)
+    w.panels(u-.987,u+.987,15.229,15.949,4,1,.194,glass,bronze)
+    w.box(stone,u-1.5,u+1.5,16.037,17.059,.218,.36)
+    w.box(ash,u-1.573,u+1.573,17.041,17.143,.248,.47)
+    w.box(pale,u-1.611,u+1.611,17.143,17.222,.273,.546)
+    w.box(limestone,u-1.242,u+1.242,15.968,16.143,.305,.347)
+    for s in (-1,1):
+        v=u+1.284*s
+        w.box(ash,v-.233,v+.233,PL,16.063,.194,.39)
+        t=u+1.135*s
+        w.box(limestone,t-.089,t+.089,PL,16.11,.314,.331)
+        for i in range(14):
+            cartouche(x+s*1.135,28.094,15.823-.221*i,.072)
+        lamp_emblem(x+.834*s,28.012,16.554,s)
+        if not j:
+            w.box(iron,v-.188,v+.188,13.731,14.407,.471,.163)
+            w.box(pale,v-.137,v+.137,13.783,14.347,.551,.029)
+    for i in range(-5,6):
+        cartouche(x+i*.227,28.094,16.057,.072)
+    if j:
+        # A shallow book motif on the outer lintels.
+        for k in range(-2,3):
+            B(ash,x+k*.086,28.025,16.573,.061,.067,.258)
+        return
+    w.label(u,16.695,.475,.167,'T H E',.41,True)
+    w.label(u,16.434,1.094,.19,'L I B R A R Y',.41,True)
+    for s in (-1,1):
+        for i in range(3):
+            a=u+s*(.347+.074*i)
+            w.box(ash,a-.022,a+.022,16.649,16.755,.418,.033)
+    # Central shell and two pairs of scrolls. Only the shallow carved
+    # surfaces project past the frame, leaving the transom unobstructed.
+    g.group(ash)
+    g.extrude([(x-1.54,17.225),(x+1.54,17.225),(x,17.752)],27.753,28.025)
+    for s in (-1,1):
+        rod(limestone,(x,28.052,17.75),(x+s*1.541,28.052,17.253),.048,8)
+        for center,radius,h in [(.272,.184,17.434),(.736,.091,17.344)]:
+            def point(i):
+                a=i*.468
+                r=radius*(1-.041*i)
+                return (x+s*(center+r*sin(a)),28.067,h-r*cos(a))
+            for k in range(19):rod(pale,point(k),point(k+1),.015,5)
+        for k in range(5):
+            a=k*.262
+            rod(stone,(x,28.056,17.468),(x+s*.209*sin(a),28.112,17.546+.25*cos(a)),.026,5)
+
 def figure(x,y,s):
     # Low-relief scholar and open book. Faces and hands are deliberately
     # simplified. The inscription and position are visible in PSU 576 and 589.
@@ -209,20 +302,43 @@ def figure(x,y,s):
     rect(limestone,x-.798,x+.798,y+.166,y+.199,13.927,16.431)
     def P(u,h,d=.24):return x+s*u,y+d,h
     def polygon(m,q,d=.24):
-        a=[P(u,z,d) for u,z in q]
-        face(m,a);face(m,a[::-1])
+        g.group(m)
+        g.extrude([(x+u*s,z) for u,z in q],y+.189,y+d)
     polygon('c4b398 Stone',[(-.36,14.15),(-.473,14.93),(-.195,15.91),(.09,16.013),(.477,15.738),(.429,14.237)])
     polygon(pale,[(-.26,15.79),(.04,16.01),(.33,15.83),(.13,15.17),(-.249,14.78),(-.382,15.09)],.252)
-    disc(stone,x+.092*s,y+.246,16.062,.198,.126,12)
-    rod(ash,P(-.131,16.18,.326),P(.297,16.134,.33),.048)
-    rod(pale,P(-.015,16.03,.33),P(-.153,16.041,.33),.03)
+    # Both scholars look toward the porch. On the west panel the figure
+    # wears a mortarboard and holds up a scroll. On the east he reads.
+    polygon(stone,[(-.075,16.168),(.112,16.243),(.267,16.067),(.131,15.9),(-.03,15.837),(-.121,15.977)],.338)
+    rod(ash,P(-.091,16.077,.345),P(.078,16.063,.349),.017)
+    rod(pale,P(-.055,16.063,.344),P(-.107,15.994,.382),.026)
+    rod(ash,P(-.087,15.94,.342),P(.029,15.938,.346),.011)
+    if s<0:
+        polygon(limestone,[(-.244,16.147),(.166,16.124),(.36,16.284),(-.136,16.314)],.369)
+        rod(sill,P(.317,16.253,.378),P(.333,15.965,.379),.018)
+        rod(stone,P(.333,15.965,.379),P(.353,15.873,.38),.032)
+    else:
+        disc(ash,x+.156,y+.281,16.184,.163,.126,14)
+        for i in range(5):
+            rod(stone,P(.016+.043*i,16.19,.363),P(.067+.046*i,16.083,.364),.019)
     for j in range(5):
         q=[P(.36-.07*j,15.86-.074*j,.289),P(.003-.045*j,15.15-.056*j,.29),P(-.37,14.93-.046*j,.285)]
         rod(stone,q[0],q[1],.025);rod(stone,q[1],q[2],.023)
         rod(pale,P(.426-.099*j,14.278,.271),P(.229-.064*j,14.883,.271),.029)
-    polygon(pale,[(-.724,15.535),(-.45,15.423),(-.167,15.601),(-.154,15.421),(-.461,15.227),(-.74,15.344)],.329)
-    for u in [-.707,-.173]:
-        rod(stone,P(-.463,15.389,.361),P(u,15.563,.361),.042)
+    if s<0:
+        polygon(pale,[(-.728,16.219),(-.397,16.213),(-.11,14.986),(-.551,15.034)],.324)
+        for i in range(3):
+            rod(stone,P(-.69+i*.104,16.17,.341),P(-.436+i*.101,15.117,.341),.016)
+        rod(ash,P(-.728,16.219,.349),P(-.397,16.213,.349),.059)
+        rod(stone,P(.097,15.046,.344),P(-.292,15.453,.402),.087,8)
+        for i in range(4):
+            rod(pale,P(-.242,15.361+.033*i,.419),P(-.386,15.435+.039*i,.418),.018)
+    else:
+        polygon(pale,[(-.724,15.535),(-.45,15.423),(-.167,15.601),(-.154,15.421),(-.461,15.227),(-.74,15.344)],.329)
+        for u in [-.707,-.173]:
+            rod(stone,P(-.463,15.389,.361),P(u,15.563,.361),.042)
+        rod(stone,P(-.146,14.83,.316),P(-.462,15.214,.349),.094,8)
+        for i in range(4):
+            rod(pale,P(-.539,15.203+.033*i,.385),P(-.394,15.266+.034*i,.373),.018)
     top='THE TRUE UNIVERSITY' if s>0 else 'THE LIBRARY IS A SUMMONS'
     bottom='IS A COLLECTION OF BOOKS' if s>0 else 'TO SCHOLARSHIP'
     for z,t in [(16.873,top),(16.715,bottom)]:TEXTS.append([x,y+.161,z,1.848,.116,t,True])
@@ -240,7 +356,7 @@ def pattee():
         for z,h,t in [(13.25,13.485,.192),(13.481,13.516,.244),(13.519,13.76,.154)]:
             rect(limestone,a-.067,b+.067,27.498,32.77+t,z,h)
         w0=Wall((a,32.74),(b,32.74))
-        frame(w0,x-a,2.039,17.28,22.506,5,8,.134,blue,muntin,.019)
+        frame(w0,x-a,2.039,17.28,22.506,4,6,.134,glass,muntin,.023)
         for t in [-1,1]:
             xx=x+1.167*t
             rect(ash,xx-.066,xx+.066,32.742,32.876,13.78,22.53)
@@ -249,10 +365,14 @@ def pattee():
         # Arched return jambs and relief panel surrounds.
         for u in [x-1.061,x+1.061]:
             rect(limestone,u-.052,u+.052,32.811,32.956,13.56,17.09)
-        for j in range(4):
-            xx=MX+s*(18.191+4.27*j)
+        # Three tall sash bays on each flank in the straight-on Mall views.
+        for j in range(3):
+            xx=MX+s*(18.08+5.754*j)
             frame(w,xx+62.23,2.16,13.78,22.269,4,12,.073,glass,muntin,.023)
             w.box(stone,xx+61.044,xx+63.416,13.486,13.738,.12,.384)
+            for t in [-1,1]:
+                u=xx+62.23+t*1.194
+                w.box(brick,u-.051,u+.051,13.658,22.454,.151,.244)
         low,hi=sorted([MX+s*15.83,MX+s*35.024])
         w.box(base,low+62.23,hi+62.23,6,13.416,.06,.177)
         w.box(limestone,low+62.23,hi+62.23,13.383,13.609,.104,.308)
@@ -282,28 +402,9 @@ def pattee():
     for j in [-1,0,1]:
         x=MX+j*4.454;u=x+62.23
         frame(w,u,2.178,17.897,22.316,4,6,.118,glass,muntin,.023)
-        w.box(stone,u-1.421,u+1.421,15.636,17.397,.108,.251)
-        w.doors(u,PL,2,.225,bronze)
-        for t in [-1,1]:
-            w.box(ash,u+1.293*t-.149,u+1.293*t+.149,PL,15.88,.216,.416)
-            w.box(pale,u+1.293*t-.228,u+1.293*t+.228,15.892,16.09,.219,.482)
-        w.box(limestone,u-1.534,u+1.534,15.953,16.281,.28,.58)
-        w.box(gilt,u-1.156,u+1.156,15.403,15.505,.494,.12)
-        if not j:
-            for i in range(-3,4):
-                B(ash,x+i*.388,27.889,16.734,.232,.195,.751,.035)
-                disc(pale,x+i*.388,28.004,17.098,.109,.102,10)
-            for t in [-1,1]:
-                rod(stone,(x,28.046,17.711),(x+t*1.729,28.046,17.223),.093,8)
-                B(iron,x+t*1.924,27.948,14.41,.249,.217,.822,.021)
-                B(light,x+t*1.924,28.021,14.41,.177,.157,.641)
-            w.label(u,15.779,2.656,.159,'PATTEE LIBRARY',.593,True)
-        rod(iron,(x,30.315,22.645),(x,30.315,21.587),.046)
-        C(gilt,x,30.315,21.583,.272,.21,.112)
-        C(light,x,30.315,21.181,.215,.651,n=12)
-        C(bronze,x,30.315,20.824,.249,.09,n=12)
-        for t in range(6):
-            C(iron,x+.212*cos(t*pi/3),30.315+.212*sin(t*pi/3),21.179,.019,.673,n=5)
+        pattee_portal(w,u,j)
+        C(bronze,x,30.315,22.57,.162,.054,n=12)
+        C(light,x,30.315,22.539,.12,.013,n=12)
     # Reading room rises a full storey above the copper roofs.
     a=MX-10.12;b=MX+10.12
     boxwall(a,b,11.865,27.649,32.429)
@@ -312,8 +413,12 @@ def pattee():
         n=5 if w.w>18 else 3
         for j in range(n):
             u=w.w/2+(j-(n-1)/2)*3.062
-            frame(w,u,2.103,24.443,30.973,5,10,.077,glass,muntin,.021)
-            if j!=n//2:w.box(bronze,u-1.056,u+1.056,27.435,28.042,.191,.086)
+            frame(w,u,2.103,24.443,30.973,4,10,.077,glass,muntin,.024)
+            if j!=n//2:
+                for k in (5,6):
+                    for col in range(4):
+                        uu=u-1.023+col*.52575
+                        w.box(blue,uu,uu+.47,24.473+k*.653,25.066+k*.653,.153,.01)
         w.box(ash,0,w.w,30.939,31.109,.073,.352)
         coping(w,31.95)
     hip(a-.244,b+.244,11.647,27.864,32.593,33.827)
@@ -356,6 +461,8 @@ def mall():
         rect(limestone,lo-.08,hi+.08,32.782,35.824,12.471,12.704)
         B(ash,x,35.779,11.951,2.166,.054,.777)
         B(stone,x,35.812,11.951,2.046,.027,.68)
+        for h,width,text in [(12.12,1.7,'PATTEE LIBRARY AND'),(11.95,1.49,'PATERNO LIBRARY'),(11.785,1.14,'Central Entrance')]:
+            TEXTS.append([x,35.836,h,width,.136,text,True])
         x=MX+s*13.797
         rect(base,x-.557,x+.557,37.73,44.157,5,11.674,True)
         rect(stone,x-.608,x+.608,37.72,44.271,11.673,11.858)
@@ -381,8 +488,51 @@ def mall():
         B(ash,(a+b)/2,35.664,11.215,b-a,.234,.45)
     for a in [-9.36,1.612]:
         rect(pad,a,a+5.47,27.855,35.73,6,11.375)
+    # The long low bench on the edge of the lawn is visible from the
+    # colonnade. The base follows the local DEM at the path intersection.
+    # Make the slab a walkable top, so there is no invisible body collider.
+    by=54.45
+    for j in range(-2,3):
+        B(sill,MX+j*1.932,by,9.011,.426,.414,.415,.022)
+    B(pad,MX,by,9.282,8.844,.531,.233,.019)
+    for j in range(-1,2):
+        B(ash,MX+j*2.214,by,9.395,.024,.524,.013)
     # Curved access to the porch is out of the central lane of the rail.
     ROUTES.append(['Pattee Mall',[[MX+1.22,48.26],[MX+1.22,38.56],[MX,37.414],[MX,28.74]],PL])
+
+def west_portal(w):
+    # West Pattee has four brushed metal leaves. A narrow continuous
+    # transom spans each pair. See the 2019 terrace and entrance views.
+    u=WEST_DOOR[0]-w.a[0];z=9.49
+    w.box(brick,33.09,u-2.204,8.793,12.44,.213,.493)
+    w.box(blue,u-2.209,43.975,z,12.431,.084,.108)
+    for end in [u-2.163,u+2.362,43.86]:
+        w.box(steel,end-.034,end+.034,z,12.395,.186,.104)
+    for i in range(4):
+        a=u+(i-1.5)*.944
+        w.box(white,a-.465,a+.465,z+.012,z+2.425,.178,.093)
+        for lo,hi in [(.261,.873),(1.116,2.276)]:
+            w.box(steel,a-.336,a+.336,z+lo-.018,z+hi+.018,.219,.043)
+            w.box(glass,a-.323,a+.323,z+lo,z+hi,.246,.036)
+        pull=a+(.379 if i%2==0 else -.379)
+        rod(steel,(*w.p(pull,.326),z+1.016),(*w.p(pull,.326),z+1.362),.017,8)
+        for h in (1.02,1.356):
+            rod(steel,(*w.p(pull,.223),z+h),(*w.p(pull,.326),z+h),.016,6)
+    for a in (u-1.92,u,u+1.92):
+        w.box(white,a-.04,a+.04,z,12.297,.21,.097)
+    w.box(white,u-1.946,u+1.946,z+2.43,z+2.496,.207,.11)
+    w.box(white,u-1.946,u+1.946,z+2.729,12.382,.209,.113)
+    w.box(stone,u+2.372,u+3.024,9.369,12.454,.369,.861)
+    w.box(limestone,33.008,44.022,12.319,13.372,.37,.938)
+    w.label(u,12.982,5.413,.223,'PATTEE LIBRARY AND PATERNO LIBRARY',.851,True)
+    w.label(u,12.651,1.696,.176,'West Entrance',.852,True)
+    for i in (-1,0,1):
+        C(light,*w.p(u+2.72*i,.614),12.31,.071,.02,n=9)
+    # Threshold mats are flush with the paving. Leave a continuous path
+    # from the accessible approach to the west entry interaction point.
+    for i in (-1,1):
+        B(rubber,*w.p(u+i*.936,.878),9.498,1.798,1.192,.012)
+    # Shared waste receptacle and seating are in outdoor_placements.json.
 
 def west():
     section('133  West Pattee')
@@ -397,28 +547,27 @@ def west():
         for j in range(n):
             u=(j+.5)*w.w/n
             if south:
+                w.box(steel,u-.886,u+.886,13.567,22.626,.101,.147)
                 for k in range(3):
-                    z=13.935+k*2.782
-                    frame(w,u,1.794,z,z+2.168,2,2,.115,glass,steel,.032)
+                    z=13.667+k*2.95
+                    w.panels(u-.813,u+.813,z,z+.688,4,1,.181,blue,chrome)
+                    w.panels(u-.813,u+.813,z+.694,z+2.856,2,1,.183,glass,chrome)
             else:
                 frame(w,u,1.628,13.882,22.376,3,9,.111,glass,muntin,.021)
-            w.panels(u-1.077,u+1.077,22.614,23.482,2,1,.067,blue,steel)
+            if not south:w.panels(u-1.077,u+1.077,22.614,23.482,2,1,.067,blue,steel)
             if not south and j%2==1:w.panels(u-.84,u+.84,10.653,12.614,2,2)
         if south:
-            w.panels(.316,33.1,9.349,12.447,20,2,.138,blue,bronze)
+            w.panels(.248,w.w-.228,22.642,23.432,32,1,.079,blue,steel)
+            w.panels(.316,33.1,9.349,12.447,28,1,.138,blue,steel)
+            w.box(copper,.336,33.016,10.098,10.372,.194,.033)
+            w.box(stone,-.02,33.14,12.319,13.371,.369,.938)
             for j in range(8):
                 u=.32+4.648*j
-                w.box(stone,u-.23,u+.23,8.74,12.538,.228,.596)
+                w.box(white,u-.23,u+.23,8.74,12.538,.228,.596)
                 if j>0:
                     w.box(iron,u-.074,u+.074,10.883,11.612,.542,.097)
                     w.box(light,u-.044,u+.044,10.916,11.571,.597,.042)
-            w.box(brick,33.11,43.951,8.793,12.517,.114,.471)
-            w.doors(37.812,9.484,2,.261,bronze)
-            w.box(stone,33.086,42.772,12.352,13.346,.116,.563)
-            w.label(37.78,12.974,6.239,.229,'PATTEE LIBRARY AND PATERNO LIBRARY',.416,True)
-            w.label(37.78,12.658,2.485,.182,'West Entrance',.417,True)
-            w.box(blue,33.465,36.417,10.132,11.874,.264,.178)
-            w.box(blue,39.272,42.292,10.132,11.874,.264,.178)
+            west_portal(w)
     for x,y,z in [(-99.77,-4.75,24),(-97.79,-4.54,24),(-78.34,-7.21,27.78),(-68.65,-13.6,27.78)]:
         B(chrome,x,y,z+.276,1.63,1.62,.51)
         B(steel,x,y,z+.56,1.698,1.71,.134)
@@ -429,25 +578,22 @@ def west():
     section('134  Collaboration Commons')
     ramp(-105.84,-65.164,21.66,27.607,9.493,9.481)
     ramp(-105.84,-65.164,27.607,30.854,9.481,9.544)
-    for j in range(3):
-        x=-93.514+j*6.238;y=25.441
-        B(sill,x,y,9.772,2.46,.811,.597,.065)
-        B('657a44 Turf',x,y,10.17,2.296,.675,.368,.116)
-        for i in [-1,1]:
-            a=x+2.314*i
-            C(iron,a,y,9.995,.075,1.056,n=9)
-            C(light,a,y,10.432,.08,.135,n=9)
-            C(iron,a,y,10.535,.099,.075,n=9)
-    for x in [-98.661,-89.371,-83.236,-77.946]:
-        for y in [28.645]:
-            B(iron,x,y,10.121,1.125,.693,.089,.025)
-            for s in [-1,1]:
-                B(iron,x+s*.491,y,9.796,.068,.598,.631)
-                B(steel,x,y+.687*s,9.916,1.08,.322,.083)
-                for k in [-1,1]:
-                    B(iron,x+k*.456,y+.687*s,9.723,.061,.29,.419)
+    # From the 2019 Collaboration Commons terrace photos: a hedge against
+    # the glazing, grass west of the seating area, and a paved entry lane.
+    rect('6c854a Turf',-104.37,-84.345,25.193,30.183,9.436,9.566)
+    rect('6a5141 Fieldstone',-105.452,-70.989,22.214,22.919,9.419,9.548)
+    for i in range(51):
+        x=-105.088+i*.674
+        C('536834 Turf',x,22.582,9.699,.377,.354+.079*cos(i*13),.291,7)
+    # The charging towers stand in this planting strip, above the pavement.
+    rect('795643 Fieldstone',-84.319,-74.152,26.852,29.186,9.381,9.575)
     rect(ash,-104.863,-79.472,30.122,30.556,6,9.954,True)
-    rect(stone,-104.884,-79.441,30.102,30.572,9.916,10.062)
+    for i in range(14):
+        x=-104.884+1.817*i
+        rect(pad,x,x+1.811,30.102,30.572,9.916,10.062)
+    for i in range(3):
+        x=-79.44+1.599*i
+        rect(pad,x,x+1.592,30.113,30.551,9.481,9.936-.129*i)
     ramp(-74.527,-66.12,30.854,34.96,9.544,9.951)
     ROUTES.append(['West Pattee',[[-70.11,27.516],[-68.43,22.582]],9.493])
 
@@ -674,4 +820,3 @@ if __name__=='__main__':
     site=make()
     print(sum(len(f) for part in site.values() for v,f in part.values()),'triangles,',len(SOLIDS),'solids,',len(RAILS),'rails')
     print({k:sum(len(f) for v,f in part.values()) for k,part in site.items()})
-

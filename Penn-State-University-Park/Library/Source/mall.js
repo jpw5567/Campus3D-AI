@@ -167,11 +167,7 @@ function mallSite(){
   frame(b.x,oldBase,b.z,b.a)
   for(const [x,y,w,d,lo,hi] of b.solids)localSolid(x,y,w,d,oldBase+lo,oldBase+hi,b.label)
   for(const a of b.texts)mallSign(b,...a.slice(0,6),a[6]??(b.name==='sparks'),a[7]||0)
-  if(b.entry?.length){
-    const [x,z]=b.pt(...b.entry)
-    if(b.name==='library')doors.push({x,z,t:b.a-pi/2,name:'Pattee Library',kind:'library'})
-    else doors.push({x,z,t:b.a+pi/2,name:'HUB-Robeson Center',kind:'commons'})
-  }
+  if(b.entry?.length)publicEntries(b)
   if(b!==bo){
     // A single warm pool per front door, even when two lanterns flank the entrance.
     const key=b.lamp?.length?b.lamp:{sparks:[0,12.544,12.681],burrowes:[.2,10.47,12.201],mcallister:[0,22.16,4.82]}[b.name]

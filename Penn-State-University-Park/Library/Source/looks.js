@@ -6,6 +6,7 @@ const lookFX={rcKind:{value:0},rcNight:{value:0},rcDark:{value:0},rcAO:{value:1}
  rcQuarry:{value:null},rcWeather:{value:0},rcSun:{value:new T.Vector3()},rcStone:{value:null},rcPaint:{value:null},rcSlate:{value:null},
  rcPalette:{value:Array.from({length:17},()=>new T.Color())}}
 function finishKind(label){
+ if(label==='Access • Ivory guard')return 15
  if(label==='South • Glazing')return 4
  if(label==='South • Painted sash')return 15
  if(label==='South • Glazing bars')return 16
@@ -219,7 +220,7 @@ function finishFacade(m){
         float shadeCloth=.012+.014*smoothstep(.4,.7,vAsh);
         float blind=step(.77,vAsh)*smoothstep(.11,.14,fract((p.z+.06)*.215));
         float slat=.5+.5*cos(p.z*86.);
-        
+
         vec3 behind=vec3(.63,.79,.8)*shadeCloth+vec3(.052,.047,.039)*blind*(.74+.26*slat);
         float shineAmount=mix(.29,.55,vAsh)+.50*rim;
         shine=(mix(canopy,skyGlass,outside)*shineAmount+behind+vec3(.13)*rim)*(.08+.92*rcDay)*(.47+.53*aa);
@@ -267,9 +268,18 @@ function finishFacade(m){
         lighting*=1.+brushwork;
       }
       if(rcNight>.001){
-        // Exterior illumination follows the two modeled lantern positions.
+        // Two wall lanterns plus reflected light under the front cornice.
         vec3 N=vec3(lawnN,nw.y);
         float lamps=pendant(vec3(-1.595,16.415,5.14)-p,N)+pendant(vec3(1.595,16.415,5.14)-p,N);
+        // Treat the seven small lenses as one soft source at a distance.
+        // Limit the spill to the covered porch, including the back wall.
+        if(abs(p.x)<12. && p.y>15.6 && p.y<22.2 && p.z<14.34 && p.z>2.37){
+          vec3 delta=vec3(clamp(p.x,-8.94,8.94),21.03,14.29)-p;
+          float st=dot(delta,delta);
+          float rim=(1.-smoothstep(10.,12.,abs(p.x)))*(1.-smoothstep(21.46,22.2,p.y));
+          float bounce=.26+.74*max(0.,dot(N,delta)*inversesqrt(st+.018));
+          lamps+=rim*bounce*mix(.69,.29,rcDark)*(.24+.76/(1.+.047*st));
+        }
         vec3 above=p-vec3(0.,7.46,27.115);
         float tower=(1.-smoothstep(4.1,6.45,length(above.xy)))*smoothstep(17.,22.5,p.z);
         float attenuation=1./(1.+.0055*above.z*above.z);

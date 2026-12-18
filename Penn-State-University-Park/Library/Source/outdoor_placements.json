@@ -1,0 +1,211 @@
+[
+  {
+    "id": "terrace-1",
+    "site": "library",
+    "model": "terrace-table",
+    "pose": [
+      -82.175,
+      25.588,
+      9.485073986884144,
+      0
+    ]
+  },
+  {
+    "id": "terrace-2",
+    "site": "library",
+    "model": "terrace-chair",
+    "pose": [
+      -82.9601,
+      26.1176,
+      9.484005,
+      -0.5934119
+    ]
+  },
+  {
+    "id": "terrace-3",
+    "site": "library",
+    "model": "terrace-chair",
+    "pose": [
+      -81.2351,
+      25.7034,
+      9.484841,
+      -3.0194196
+    ]
+  },
+  {
+    "id": "terrace-4",
+    "site": "library",
+    "model": "terrace-table",
+    "pose": [
+      -79.033,
+      25.588,
+      9.485073986884144,
+      0
+    ]
+  },
+  {
+    "id": "terrace-5",
+    "site": "library",
+    "model": "terrace-chair",
+    "pose": [
+      -79.8181,
+      26.1176,
+      9.484005,
+      -0.5934119
+    ]
+  },
+  {
+    "id": "terrace-6",
+    "site": "library",
+    "model": "terrace-chair",
+    "pose": [
+      -78.0931,
+      25.7034,
+      9.484841,
+      -3.0194196
+    ]
+  },
+  {
+    "id": "terrace-7",
+    "site": "library",
+    "model": "terrace-table",
+    "pose": [
+      -75.891,
+      25.588,
+      9.485073986884144,
+      0
+    ]
+  },
+  {
+    "id": "terrace-8",
+    "site": "library",
+    "model": "terrace-chair",
+    "pose": [
+      -76.6761,
+      26.1176,
+      9.484005,
+      -0.5934119
+    ]
+  },
+  {
+    "id": "terrace-9",
+    "site": "library",
+    "model": "terrace-chair",
+    "pose": [
+      -74.9511,
+      25.7034,
+      9.484841,
+      -3.0194196
+    ]
+  },
+  {
+    "id": "terrace-10",
+    "site": "library",
+    "model": "terrace-bollard",
+    "pose": [
+      -83.953,
+      27.031,
+      9.575,
+      3.141592653589793
+    ]
+  },
+  {
+    "id": "terrace-11",
+    "site": "library",
+    "model": "terrace-bollard",
+    "pose": [
+      -80.82000000000001,
+      27.031,
+      9.575,
+      3.141592653589793
+    ]
+  },
+  {
+    "id": "terrace-12",
+    "site": "library",
+    "model": "terrace-bollard",
+    "pose": [
+      -77.687,
+      27.031,
+      9.575,
+      3.141592653589793
+    ]
+  },
+  {
+    "id": "terrace-13",
+    "site": "library",
+    "model": "terrace-bollard",
+    "pose": [
+      -74.554,
+      27.031,
+      9.575,
+      3.141592653589793
+    ]
+  },
+  {
+    "id": "west-bin",
+    "site": "library",
+    "model": "bin-hood",
+    "pose": [
+      -65.68,
+      22.966,
+      9.490365,
+      0
+    ]
+  },
+  {
+    "id": "pollock-east",
+    "site": "hub",
+    "model": "bin-open",
+    "pose": [
+      -21.497669,
+      -35.729013,
+      2.735,
+      0
+    ]
+  },
+  {
+    "id": "pollock-west",
+    "site": "hub",
+    "model": "bin-open",
+    "pose": [
+      -31.896015,
+      -34.9431475,
+      2.735,
+      0
+    ]
+  },
+  {
+    "id": "terrace-window-1",
+    "model": "terrace-chair",
+    "site": "library",
+    "pose": [
+      -82.388,
+      24.6653,
+      9.486936,
+      1.3439035
+    ]
+  },
+  {
+    "id": "terrace-window-2",
+    "model": "terrace-chair",
+    "site": "library",
+    "pose": [
+      -79.246,
+      24.6653,
+      9.486936,
+      1.3439035
+    ]
+  },
+  {
+    "id": "terrace-window-3",
+    "model": "terrace-chair",
+    "site": "library",
+    "pose": [
+      -76.104,
+      24.6653,
+      9.486936,
+      1.3439035
+    ]
+  }
+]

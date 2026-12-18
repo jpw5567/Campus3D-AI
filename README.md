@@ -1,14 +1,30 @@
 # Campus3D-AI
 
-[![Play Now — download the Penn State walk (19 MB)](.github/play-now.svg)](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.1.0/Walk.html)
+[![Play Now — download the Penn State walk (32 MB)](.github/play-now.svg)](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.2.0/Walk.html)
 
 Open the downloaded **Walk.html** in Chrome or Edge on your computer. It runs offline, with no installation or Blender required.
 
 **WASD** to walk · **Drag** to look around · **K** to drive a kart
 
-**Can GPT rebuild an entire university campus from photos?**
+[**What’s new in University Park**](Penn-State-University-Park/Interiors.md) · [**Read the illustrated study**](Penn-State-University-Park/Research/Campus-Reconstruction.pdf) · [**Download the PDF**](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.2.0/Campus-Reconstruction.pdf)
 
 I studied mathematics at Penn State. When I started this, I knew absolutely nothing about 3D modeling or game development. I just wanted to walk around my old campus again.
+
+## A little research project on the side
+
+Somehow I went from missing Penn State to asking GPT why the coffee taps at the Creamery looked wrong.
+
+That got me curious. **If I give GPT a place and a few clues, how much can it figure out on its own from public information?** At Pattee, a few photos and an old floor plan helped it put the green lamps back in the “Harry Potter Room.” At the Creamery, I pointed out the triangular shape by the tap. GPT found a top view of the hardware that showed how the guard bends around the handle.
+
+| Pattee’s reading room | The coffee station at Berkey Creamery |
+| --- | --- |
+| ![Rows of green lamps and wooden reading tables in the model](Penn-State-University-Park/Library/images/public-reading.jpg) | ![The row of paired brewers and taps in the model](Penn-State-University-Park/Library/images/creamBrewers.jpg) |
+
+I asked GPT to [write up what it did](Penn-State-University-Park/Research/Campus-Reconstruction.pdf), including my corrections and the things we still can’t explain. It’s an informal case study. We haven’t tested yet how much this approach improves accuracy.
+
+**Know the HUB?** You can walk between the two stair halls now, but my estimates for the east entrance and the atrium floor disagree by **0.90 m**. A short clip from the east doors to the wooden steps with the floor in view would help settle it. [Here’s the part I’m trying to figure out](Penn-State-University-Park/Interiors.md#the-hub-and-the-missing-connection).
+
+## Back to campus
 
 My goal is to recreate **Penn State’s University Park campus and the surrounding neighborhoods of State College** in 3D, inside and out, right down to the weird little things that only someone who lived here would remember.
 
@@ -16,13 +32,13 @@ I want you to be able to revisit campus in **all four seasons**. Imagine spring 
 
 **Want to build your own campus in 3D?** Students, alumni and staff from any university are welcome to join Campus3D-AI and lead the reconstruction of their own campus. Each university gets its own folder in this repository. [Tell us which campus you’d like to build](https://github.com/jpw5567/Campus3D-AI/issues/new?title=New%20campus%20idea).
 
-[**Explore the campus**](Penn-State-University-Park/README.md) · [**See all 15 landmarks**](Penn-State-University-Park/PROGRESS.md) · [**Share your photos**](https://github.com/jpw5567/Campus3D-AI/issues/new?template=campus-photo.yml) · [**Explore the Blender models**](Penn-State-University-Park/Blender/README.md)
+[**Explore the campus**](Penn-State-University-Park/README.md) · [**See the original 15 landmarks**](Penn-State-University-Park/PROGRESS.md) · [**Share your photos**](https://github.com/jpw5567/Campus3D-AI/issues/new?template=campus-photo.yml) · [**Explore the Blender models**](Penn-State-University-Park/Blender/README.md)
 
 ![Old Main, its steps and the armillary sphere seen from the lawn in the 3D model](Penn-State-University-Park/Library/images/view9.jpg)
 
 *Old Main in the model. Campus maps, laser scans and architectural drawings help establish the scale, slopes and layout. Photos fill in the details.*
 
-What surprised me most was how much **GPT 6.3 Astra Pro** could reconstruct from a handful of photos taken from different angles. With GPT and Codex, I went from trying to get the shape of Old Main right to comparing window frames, door handles and the tiny turtles holding up the armillary sphere.
+What surprised me most was how much **GPT** could reconstruct from a handful of photos taken from different angles. With GPT and Codex, I went from trying to get the shape of Old Main right to comparing window frames, door handles and the tiny turtles holding up the armillary sphere.
 
 ## We need more photos. More videos. More compute!
 

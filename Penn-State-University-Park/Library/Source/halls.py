@@ -313,7 +313,10 @@ def build(g,fine=True):
     for x in (10.8,14.64,18.48,22.32):wall(x*s,-.18,0,-1).dormer()
     wall(wing,19.25,0,1).dormer()
     wall(wing,-7.9,0,-1).dormer()
-    for v in (-.83,4.04,8.95,13.84):wall(35.58*s,v,s,0).dormer()
+    # Five gables on each end. See Onward State's winter view past the
+    # freestanding bell and the 2017 Penn State east staircase photograph.
+    # The pitch is estimated from the window bay spacing.
+    for v in (-.62,2.54,5.70,8.86,12.02):wall(35.58*s,v,s,0).dormer()
     for v in (-16.59,-12.1,-7.62):wall(7.72*s,v,s,0).dormer()
     wall(2.065*s,-20.29,0,-1).dormer()
     g.group('Roof • Flues and downspouts')

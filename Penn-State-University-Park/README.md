@@ -4,6 +4,12 @@
 
 ![Pattee Library at the head of Pattee Mall in the campus model](Library/images/view110.jpg)
 
+## New places to explore
+
+[Download the offline walk](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.2.0/Walk.html) · [See the new rooms and shortcuts](Interiors.md) · [Read the illustrated case study](Research/Campus-Reconstruction.pdf)
+
+Start with the “Harry Potter Room” in Pattee or try the sliding glass door in the Immersive Lab. Visit the library café, look around two examples of student housing or step out of Berkey Creamery onto the patio. The HUB route now joins both stair halls through the dining area. The real height change near the east doors is still an open question.
+
 ## From Pattee to Old Main
 
 On GitHub, open [Walk.html](Library/Walk.html), choose **Download raw file** in the file toolbar and open the saved file in a desktop browser with WebGL. The map is self-contained. If you downloaded the repository ZIP, extract it first.
@@ -31,7 +37,7 @@ For a shorter visit, use the landmark selector at the bottom of the screen. Try 
 
 ## What is reconstructed
 
-The [building tracker](PROGRESS.md) separates modeled features, sample rooms and missing evidence. Over time the goal is to walk from a street in State College through campus, up the steps of a familiar building and into a recognizable room. Most buildings outside the 15 studies currently supply a footprint and a simplified shape. Most interiors still need references.
+The [building tracker](PROGRESS.md) separates modeled features, sample rooms and missing evidence. Over time the goal is to walk from a street in State College through campus, up the steps of a familiar building and into a recognizable room. Most buildings outside the detailed studies currently supply a footprint and a simplified shape. Most interiors still need references.
 
 The map includes changes of elevation, walkways and routes through the surrounding neighborhood. The tests cover selected paths, stairs, thresholds and railings. They cannot certify every route or reflect every recent renovation.
 

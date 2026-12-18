@@ -54,13 +54,23 @@ module.exports=page=>page.evaluate(()=>{
      for(const x of [-4.87,5.42])path(x<0?'Left flight':'Right flight',[[x,23.75],[0,23.75],[0,21.91]],2.171)
    }
    for(const [label,pts,expected] of m.routes||[])path(label,pts,expected)
-   if(m.name==='hub'||m.name==='library'){
+   if(m.name==='hub'){
+     if(Object.hasOwn(e.data.rooms,'hub'))errors.push('duplicate HUB')
+     for(const [alias,key] of [['hub','hubShell'],['food','hubLounge'],['gallery','hubPollock']]){
+       if(!e.hc?.g?.views?.[key]){errors.push('Missing HUB view '+key);continue}
+       e.publicView(alias)
+       const [u,v]=e.hcXZ(p.x,p.z),[x,z]=e.hc.g.views[key]
+       if(e.room||e.hc.current!==key||hypot(u-x,v-z)>.03)errors.push('HUB bookmark '+alias)
+     }
+     e.schView(18+k*9)
+   }
+   if(m.name==='library'){
      const [x,z]=b.pt(...b.entry)
      e.teleport(x,z,0,0)
      if(e.collision(x,z,p.y,.15))errors.push(m.name+' threshold obstructed')
      const feet=p.y
      e.interact()
-     if(e.room?.idx!==(m.name==='hub'?2:1))errors.push(m.name+' sample room unavailable')
+     if(e.room?.idx!==1)errors.push(m.name+' sample room unavailable')
      e.interact()
      if(e.room||hypot(x-p.x,z-p.z,feet-p.y)>.04)errors.push(m.name+' return point moved')
    }
