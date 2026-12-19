@@ -1,0 +1,47 @@
+/* Stack the three bottom rows in flow, so wrapped hints and hidden keys need no offsets. */
+#hud.omInterior{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding-bottom:10px}
+#hud.omInterior :is(#guide,#roomViews,#keys){position:static;transform:none}
+#hud.omInterior #guide{width:max-content;max-width:95vw;text-align:center;font-size:13px;padding:7px 13px}
+#hud.omInterior #roomViews{order:1;max-width:calc(100vw - 12px);border-radius:22px;gap:2px;padding:4px}
+#hud.omInterior #keys{order:2}
+#omAllViews{width:100px;padding:0 8px;height:32px;font:600 13px "Segoe UI",system-ui,sans-serif;border:0;border-radius:18px;background:#f9e7bf;color:#142835}
+#omAllViews option,#omAllViews optgroup{background:#fff;color:#142835}
+#hud.omInterior #roomViews button{height:32px;min-width:32px;padding:0 7px}
+#hud.omInterior #roomViews button:last-child{padding:0 11px;background:#315267}
+#hud.omInterior #roomViews button:last-child:hover{background:#427391;color:#fff}
+@media(max-width:408px){
+ #omAllViews{width:86px;font-size:12px;padding:0 4px}
+ #hud.omInterior #roomViews{gap:1px;padding:3px}
+ #hud.omInterior #roomViews button{min-width:clamp(24px,8vw,32px);font-size:12px;padding:0 4px}
+ #hud.omInterior #roomViews button:last-child{padding:0 6px}
+}
+@media(max-height:540px){
+ #hud.omInterior{padding-bottom:6px;gap:5px}
+ #hud.omInterior #guide{padding:5px 11px;font-size:12px}
+}
+#omGuide{position:absolute;top:74px;right:18px;z-index:15;pointer-events:auto;font:14px/1.2 "Segoe UI",system-ui,sans-serif;color:#132f43}
+#omGuide [hidden],#omGuide[hidden]{display:none!important}
+#omGuide button{width:auto;min-width:0;max-width:none;flex:0 0 auto;text-align:center;justify-content:center;font:600 13px/1.25 "Segoe UI",system-ui,sans-serif;cursor:pointer;border:0;box-sizing:border-box;border-radius:16px;background:#315267;color:#fff;padding:7px 10px;white-space:nowrap}
+#omGuide button:hover,#omGuide button:focus-visible{background:#427391}
+#omGuide #omMapButton{background:#102838ed;font-size:14px;border:1px solid #fff5;box-shadow:0 2px 9px #0002;padding:7px 14px 7px 9px;border-radius:22px}
+#omGuide #omMapButton:hover{background:#24516c}
+#omGuide kbd{font:600 12px system-ui;display:inline-block;padding:2px 5px;margin-right:3px;border:1px solid #fff8;border-radius:6px}
+#omMapSheet{width:min(465px,calc(100vw - 36px),calc((100vh - 184px)*1.69));border-radius:16px;background:#f7f9fb;box-shadow:0 4px 29px #07172744;overflow:hidden}
+#omGuide.wide{right:50%;top:50%;transform:translate(50%,-50%)}
+#omGuide.wide #omMapSheet{width:min(1230px,calc(100vw - 34px),calc((100vh - 116px)*1.69))}
+#omGuide .omTitle{display:flex;align-items:center;color:#fff;background:#102838;gap:6px;padding:8px 11px 8px 15px}
+#omGuide strong{white-space:nowrap;flex:1 1 auto;min-width:0;font-weight:650;letter-spacing:.1px;font-size:15px;margin-right:auto}
+#omGuide #omClose{font-size:21px;line-height:17px;padding:6px 9px}
+#omGuide #omPlot{display:block;width:100%;height:auto;aspect-ratio:1.699}
+#omGuide .omKey{border-top:1px solid #d6e2eb;padding:8px 15px 10px;display:flex;align-items:center;gap:17px;font-size:13px;font-weight:600}
+#omGuide .omKey span:first-child{color:#1061de}
+#omGuide .omKey span+span:before{display:inline-block;content:"";width:13px;height:4px;margin-right:6px;background:#d85820;border-radius:3px;vertical-align:middle}
+#omGuide .omKey span:nth-child(3):before{background:#008d8e}
+#omGuide small{margin-left:auto;font-size:13px;font-weight:500;color:#466074}
+@media(max-width:450px),(max-height:450px){
+ #omGuide{top:58px;right:8px}
+ #omGuide strong,#omGuide button,#omGuide small,#omGuide .omKey{font-size:11px}
+ #omGuide .omTitle,#omGuide .omKey{gap:6px;padding:5px 7px}
+ #omGuide button{padding:5px 6px}
+ #omMapSheet{width:min(335px,calc(100vw - 16px),calc((100vh - 130px)*1.69))}
+}

@@ -84,6 +84,6 @@ module.exports=page=>page.evaluate(()=>{
      if(!p.grounded||abs(h()-H)>.046)errors.push(r)
    }
  }
- if(e.additions.length!==12)errors.push('expected four new buildings after the College release')
+ if(e.additions.length!==14||!['steidle','katz'].every(key=>e.additions.some(a=>a.name===key)))errors.push('expected 14 campus extensions including Steidle and Lewis Katz')
  return {errors,routes,rails}
 })

@@ -1,6 +1,10 @@
 # Edit one building or open the whole campus
 
-## New interiors
+## New in v0.3.0
+
+[Old Main’s hall and floor studies](Studies/OldMain-Foyer.blend), [Steidle](Studies/Steidle.blend) and [Lewis Katz](Studies/Lewis-Katz.blend) are independent scenes. [Download all three](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.3.0/University-Park-Studies.zip) or pick one. The original linked campus below predates these studies. Use the [offline walk](../Library/Walk.html) to explore them together.
+
+## Earlier interiors
 
 [Download the 27 Blender files together](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.2.0/University-Park-Interiors.zip) or [browse by location](Interiors/). The shop and the HUB each have a linked assembly. The library and housing studies open individually. These are separate editing scenes. The walk combines the locations in one browser file.
 

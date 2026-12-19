@@ -1,14 +1,24 @@
 # Campus3D-AI
 
-[![Play Now — download the Penn State walk (32 MB)](.github/play-now.svg)](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.2.0/Walk.html)
+[![Play Now — download the Penn State walk (39 MB)](.github/play-now.svg)](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.3.0/Walk.html)
 
 Open the downloaded **Walk.html** in Chrome or Edge on your computer. It runs offline, with no installation or Blender required.
 
-**WASD** to walk · **Drag** to look around · **K** to drive a kart
+**WASD** to walk · **Drag** to look around · **M** for the floor map in Old Main · **K** to drive a kart outdoors
 
-[**Explore the model**](#how-much-can-i-explore-today) · [**Room shortcuts**](Penn-State-University-Park/Interiors.md) · [**Read the illustrated study**](Penn-State-University-Park/Research/Campus-Reconstruction.pdf) · [**Download the PDF**](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.2.0/Campus-Reconstruction.pdf)
+[**Explore the model**](#how-much-can-i-explore-today) · [**Room shortcuts**](Penn-State-University-Park/Interiors.md) · [**Read the illustrated study**](Penn-State-University-Park/Research/Campus-Reconstruction.pdf) · [**Download the PDF**](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.3.0/Campus-Reconstruction.pdf)
 
 I studied mathematics at Penn State. When I started this, I knew absolutely nothing about 3D modeling or game development. I just wanted to walk around my old campus again.
+
+## You can finally go inside Old Main
+
+I started with the view from the lawn. Now you can walk up the grand staircase, turn around on the landing and look back through the columns toward the front doors. Try **M** to see which floor you’re on.
+
+| Grand stair hall | Second-floor gallery |
+| --- | --- |
+| ![The split stairs, portraits, chandelier and mural in Old Main](Penn-State-University-Park/Library/images/foyer.jpg) | ![Looking past the iron rail and columns toward the front entrance](Penn-State-University-Park/Library/images/omBalcony.jpg) |
+
+[Explore the basement through the fourth floor](Penn-State-University-Park/Interiors.md#inside-old-main) or choose **Tower deck** for the view over campus. The white rooms are rough layouts based on evacuation maps. The last stretch to the tower is still a shortcut.
 
 ## A little research project on the side
 
@@ -21,7 +31,9 @@ I studied mathematics at Penn State. When I started this, I knew absolutely noth
 
 The [illustrated PDF](Penn-State-University-Park/Research/Campus-Reconstruction.pdf) is my attempt to figure out what GPT actually did. I kept asking it where it found the clues, how it pieced them together and where it had to guess. GPT wrote most of the report based on those conversations. It also covers the problems I ran into and the strategies I developed to tackle them.
 
-For the two examples above, see the turtle on page 5 and the chair on pages 8–10.
+**The biggest surprise was a staircase that passed two different walking tests.** The first time, the simulated visitor turned around just short of a blank wall. After GPT opened a way out, the visitor made 18 round trips. Then I looked back from the sidewalk. Part of the stair enclosure was sticking out of the building. GPT had already saved a picture showing the problem and missed it.
+
+The [revised 45-page paper](Penn-State-University-Park/Research/README.md) follows the turtle on page 5, the chair on pages 8–10 and Old Main on pages 32–39. You can [see what GPT’s self-tests missed](Penn-State-University-Park/Research/Self-tests.md) or [try the checklist on another building](Penn-State-University-Park/Research/AI-Reconstruction-Checklist.pdf).
 
 ## Back to campus
 
@@ -56,7 +68,15 @@ For instance, I swear I remember a toilet sitting right in the middle of a room 
 
 ## How much can I explore today?
 
-You start in front of Pattee Library. Head upstairs to the “Harry Potter Room,” or turn around and follow Pattee Mall toward Old Main. [Jump straight to a room or a walking route](Penn-State-University-Park/Interiors.md).
+You start in Old Main. Step out onto the lawn, follow Pattee Mall to the library and head upstairs to the “Harry Potter Room.” [Jump straight to a room or a walking route](Penn-State-University-Park/Interiors.md).
+
+### New in v0.3.0
+
+| Old Main · Wing chair under the horses | Old Main · Tower deck |
+| --- | --- |
+| ![The gallery chair and lamp beneath the horse mural](Penn-State-University-Park/Library/images/omWingback.jpg) | ![Looking across campus from the balustrade](Penn-State-University-Park/Library/images/omDeck.jpg) |
+| **Steidle Building · Exterior** | **Lewis Katz Building · Exterior** |
+| ![Steidle’s curved portico and front steps](Penn-State-University-Park/Library/images/view150.jpg) | ![The glass facade of Lewis Katz above the sloping lawn](Penn-State-University-Park/Library/images/view160.jpg) |
 
 ### Rooms and routes
 
@@ -94,7 +114,7 @@ Most of these buildings have detailed exteriors. Try the doors at Old Botany to 
 
 ## Build a piece of Penn State
 
-Each landmark has its own editable [Blender file](Penn-State-University-Park/Blender/README.md). You can start with [Old Main](Penn-State-University-Park/Blender/Buildings/Old-Main.blend) or pick a building you know better than I do. The [build guide](Penn-State-University-Park/BUILD.md) covers the code behind the walk and how to test your changes.
+Each landmark has its own editable [Blender file](Penn-State-University-Park/Blender/README.md). You can start with [Old Main’s stair hall](Penn-State-University-Park/Blender/Studies/OldMain-Foyer.blend) or pick a building you know better than I do. The [build guide](Penn-State-University-Park/BUILD.md) covers the code behind the walk and how to test your changes.
 
 **A small confession** — I know absolutely nothing about Git. I’m figuring out GitHub and pretty much everything else as I go. If you need me to do anything on my end, please just let me know! If you can walk me through it step by step, I’d really appreciate it.
 

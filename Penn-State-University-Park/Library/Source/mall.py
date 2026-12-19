@@ -8,7 +8,8 @@ buildings=[('botany',909,'Old Botany',40,22),('sparks',1103,'Sparks',60,53),('bu
  ('henderson',988,'Henderson',90,57),('hub',1113,'HUB-Robeson',100,112),
  ('willard',1203,'Willard',110,76),('chandlee',555,'Chandlee',120,55),
  ('library',556,'Pattee & Paterno',130,126),('bbh',1042,'BBH',140,47),
- ('davey',456,'Davey',150,57),('pond',620,'Pond',160,56)]
+ ('davey',456,'Davey',150,57),('pond',620,'Pond',160,56),
+ ('steidle',1147,'Steidle',170,69),('katz',781,'Lewis Katz',180,83)]
 def modules():
     for name,id,label,index,r in buildings:
         if (base/(name+'.py')).is_file():

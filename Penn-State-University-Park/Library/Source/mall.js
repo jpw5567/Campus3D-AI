@@ -54,6 +54,7 @@ function mallFloor(x,z,h,feet){
   if(abs(x-b.x)>b.r+10||abs(z-b.z)>b.r+10)continue
   const [u,v]=b.local(x,z)
   if(b===bo&&u> -7.65&&u<1.42&&v>1.45&&v<5.116&&(v<4.8||abs(u)<.67))return oldBase+5.05
+  if(b.name==='steidle'&&u> -35.772&&u< -29.19&&v>11.296&&v<18.529)return oldBase-1.3
   const f=surfaceTop(b.bins,u,v),rail=mallRail(b,u,v)
   if(Number.isFinite(f))h=max(h,oldBase+f)
   if(rail)h=max(h,oldBase+rail.h)

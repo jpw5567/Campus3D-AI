@@ -20,6 +20,12 @@ def splice(text, start, end, replacement):
     return text[:a] + replacement + text[text.index(end, a):]
 
 site=json.loads(asset('campus.json'))
+# These saved grid edits only affect 9 m nodes crossed by new walks.
+for j,i,h in json.loads(local('grades.json')):site['dem'][j][i]=h
+# Suppress only old duplicates after matching their outlines to the detailed paving.
+site['s']['path']=[r for i,r in enumerate(site['s']['path']) if i not in (673,674,1251,1252,1253,1254,1516,1637)]
+del site['edges'][877]
+del site['s']['pad'][375]
 # The detailed Davey model supplies both halves of the high covered link.
 # Trim the shared spur out of Osmond's ground-floor collider and outer shell.
 import math
@@ -35,6 +41,9 @@ for b in site['b']:
 # The detailed replacement contains its own paving, planter and low walls.
 site['edges']=[r for r in site['edges'] if r[:4]!=[-108.73,51.82,-103.03,57.66]]
 site['shrubs']=[r for r in site['shrubs'] if r!=[-107.82,54.12,1.5]]
+# The Curtin Road walk supplies these trees in its own local coordinates.
+path_trees={(188,-606.3),(193.6,-615.3),(200.1,-610.2),(201.1,-597.6),(193.9,-601.5)}
+site["trees"]=[r for r in site["trees"] if tuple(r[:2]) not in path_trees]
 # Use the six survey trees represented by the more detailed Berkey group.
 def berkey_tree(row):
     x,z=row[0]-229.300653,row[1]+630.309011
@@ -42,9 +51,6 @@ def berkey_tree(row):
     u,v=math.cos(a)*x+math.sin(a)*z,math.cos(a)*z-math.sin(a)*x
     return any(math.hypot(u-i,v-j)<.085 for i,j in [(-8.01,-4.07),(8.23,-4),(16.67,-3.94),(25.24,-4.23),(32.9,4.29),(34.28,-4.37)])
 site["trees"]=[r for r in site["trees"] if not berkey_tree(r)]
-# The Curtin Road walk supplies these trees in its own local coordinates.
-path_trees={(188,-606.3),(193.6,-615.3),(200.1,-610.2),(201.1,-597.6),(193.9,-601.5)}
-site["trees"]=[r for r in site["trees"] if tuple(r[:2]) not in path_trees]
 survey=json.dumps(site,ensure_ascii=False,separators=(',',':'))[:-1]
 del site
 import mall
@@ -158,6 +164,11 @@ if lighting.exists():
     if data['hash']==hashlib.sha256((here/'geometry.json').read_bytes()).hexdigest():
         survey+=',"visibility":"'+data['levels']+'"'
     else: print('Lighting skipped. Run Blender with bounce.py after editing.')
+foyer=json.loads(local('foyer.json'))
+from FloorSections import make as floor_sections
+foyer['maps']=floor_sections(foyer)
+foyer['paintings']={f.stem:'data:image/jpeg;base64,'+b64encode(f.read_bytes()).decode() for f in sorted((here/'Fresco').glob('*.jpg'))}
+survey+=',"foyer":'+json.dumps(foyer,ensure_ascii=False,separators=(',',':'))
 payload = b64encode(gzip.compress((survey+'}').encode(),compresslevel=5,mtime=0)).decode()
 names='engine streets westgate oldmain lion stadium buildings library campus sky motion atlas play'.split()
 js = {k:asset(k+'.js') for k in names}
@@ -254,7 +265,7 @@ html=change(html,'Explore　☰','Campus')
 html=change(html,'PENNSYLVANIA　　 /　　 MAP 02','PENN STATE　　 /　　 ARCHITECTURE')
 html=change(html,'<h1>University Park</h1><p id="message">','<h1>Old Main</h1><p id="message">')
 html=change(html,'href="Notes.md"','href="../Notes.md"')
-js['buildings']=change(js['buildings'],'if(id===318||','if([445,183,1138,909,1103,1137,825,988,1113,1172,1203,555,186,556,639,1042,456,620].includes(id)||id===984||id===319||id===318||')
+js['buildings']=change(js['buildings'],'if(id===318||','if([445,183,1138,909,1103,1137,825,988,1113,1172,1203,555,186,556,639,1042,456,620,1147,781].includes(id)||id===984||id===319||id===318||')
 js['atlas']=change(js['atlas']," for(let [n,...loc]of locs)if("," if('schwab auditorium'.includes(term))button('places','Schwab Auditorium','Steps ↗',()=>{menu(false);schView(0)})\n for(let [n,...loc]of locs)if(")
 js['buildings']=splice(js['buildings']," section='HUB • south patio'",' frame();flush()', '')
 js['buildings']=splice(js['buildings'],' if(abs(x-339.5)<19',' return libraryFloor','')
@@ -277,6 +288,7 @@ js['oldmain']=local('outdoor.js')+'\n'+local('mall.js')+'\n'+local('carnegie.js'
 js['play']=change(js['play'],'studyMaterials();skyInit();','studyMaterials();groundMaterials();skyInit();')
 js['play']=change(js['play'],'applyMaterials(bank)','applyMaterials(bank);updatePaving()')
 js['motion']=change(js['motion'],'if(!schMove(x*t,z*t)&&!walkCourt','if(!caMove(x*t,z*t)&&!returnMove(x*t,z*t)&&!schMove(x*t,z*t)&&!walkCourt')
+js['streets']=local('well.js')+'\n'+change(js['streets'],'  for(const [u,w]of [[x,z],[x,z+9]',"  if(x>=-54&&x<=-27&&z>=324&&z<=360){trimWell(b,x,z,v);continue}\n  for(const [u,w]of [[x,z],[x,z+9]")
 js['streets']=change(js['streets'],"brickway:[.106,'c68d76','brick']","brickway:[.106,'ffffff','mallBrick']")
 js['streets']=change(js['streets'],"for(const r of data.s[k]||[])pave(r,...style[k])","for(const [i,r] of (data.s[k]||[]).entries())if(k==='brickway'&&[162,164,165].includes(i))pave(r,.106,'ffffff','pollockBrick');else pave(r,...style[k])")
 js['streets']=change(js['streets'],'m.uv.push(q.x/scale,-q.y/scale)',"if(k==='pollockBrick'){const [x,z]=bo.local(q.x,q.y);m.uv.push(x/scale,-z/scale)}else m.uv.push(q.x/scale,-q.y/scale)")
@@ -303,7 +315,9 @@ html=html.replace('</style>',"""#shotbar button[hidden]{display:none!important}
 @media(max-width:760px){#shotbar{white-space:normal;width:min(96%,490px);justify-content:center;flex-wrap:wrap;border-radius:18px}#shotbar button{padding:5px 7px}}
 @media(max-width:964px){#comparison{top:61px}}
 </style>""")
-js['oldmain']='\n'.join(local(name+'.js') for name in ('desk','lounge','room_light','reading'))+'\n'+local('w003.js').replace('FIELD_BYTES',b64encode((west/'light.gz').read_bytes()).decode())+'\n'+local('room_studies.js')+'\n'+local('public.js')+'\n'+local('hub_world.js')+'\n'+local('cream_world.js').replace('BREWER_BADGE_PNG',b64encode((here/'public-seal.png').read_bytes()).decode())+'\n'+js['oldmain']
+west_code=local('w003.js')
+if 'FIELD_BYTES' in west_code:west_code=west_code.replace('FIELD_BYTES',b64encode((west/'light.gz').read_bytes()).decode())
+js['oldmain']='\n'.join(local(name+'.js') for name in ('desk','lounge','room_light','reading'))+'\n'+west_code+'\n'+local('room_studies.js')+'\n'+local('public.js')+'\n'+local('hub_world.js')+'\n'+local('cream_world.js').replace('BREWER_BADGE_PNG',b64encode((here/'public-seal.png').read_bytes()).decode())+'\n'+js['oldmain']
 js['motion']=change(js['motion']," const idx=['hall'", " if(a.view){publicView(a.view,a);return}\n const idx=['hall'")
 js['motion']=change(js['motion'],'function groundAt(x,z,y){','function groundAt(x,z,y){\n if(room?.space)return publicSupport(room.space,x,z,y)')
 js['motion']=change(js['motion'],'function moveAxis(x,z){','function moveAxis(x,z){\n if(room?.space)return publicStep(x,z)')
@@ -320,7 +334,13 @@ html=html.replace('</style>','''#roomViews:not([hidden]){display:flex;position:a
 #roomViews button{cursor:pointer;border:0;border-radius:21px;font:600 14px system-ui;color:#fff;padding:8px 13px;background:none}
 #roomViews button:hover,#roomViews button.here{background:#fff2d6;color:#162c40}
 #hud.insideRoom #shotbar,#hud.insideRoom #comparison,#hud.insideRoom #guide{display:none!important}
+#hud.insideRoom.inFoyer #guide:not([hidden]){display:block!important;bottom:119px;pointer-events:none}
 #hud.insideRoom #roomViews{bottom:58px;width:max-content;max-width:95%;flex-wrap:wrap;justify-content:center}
+#roomViews button.leap{background:#f6ca7c;color:#122b39;font-weight:750}
+#hud.inFoyer #roomViews{max-width:min(94vw,920px);border-radius:17px;gap:1px;padding:3px}
+#hud.inFoyer #roomViews button{font-size:13px;padding:6px 11px}
+#hud.insideRoom.inFoyer #guide:not([hidden]){bottom:146px}
+@media(max-width:800px){#hud.insideRoom.inFoyer #guide:not([hidden]){bottom:194px}}
 @media(max-width:760px){#roomViews:not([hidden]){bottom:143px}#roomViews button{font-size:12px;padding:6px}}
 </style>''')
 js['buildings']=change(js['buildings']," let first=fronts[0]",""" let first=fronts[0]
@@ -352,6 +372,54 @@ js['buildings']=change(js['buildings'],'if(id===464)base=hi+3.6','if(id===464)ba
 js['campus']=change(js['campus']," for(const [j,type]of rooms.entries()){"," for(const [j,type]of rooms.entries()){\n  if(type==='commons')continue")
 js['play']=change(js['play'],"scActive=['hub','food','gallery'].includes(spot)?63:90","scActive=90")
 js['play']=change(js['play'],'if(installSch())return',"if(location.hash.startsWith('#inside-')&&Object.hasOwn(hubBookmarks,location.hash.slice(8))){installSch();hcAim(hubBookmarks[location.hash.slice(8)]);return} if(installSch())return")
+# Keep the original geometry and AO ordering. Omit only removed faces from the drawing index.
+js['oldmain']='\n'.join(local('foyer_'+part+'.js') for part in ('view','lower','wings','north','rear','bays','arcade','suite','south','groundwing','groundends','jump','support','court','level','upper','cellar','bstairs','bexit','rooftrim','roof','walk','map'))+'\n'+js['oldmain']
+js['oldmain']=change(js['oldmain'],"if(label==='Portico • Columns')registerPortico(vertices,faces)","""if(/^(Roof •|Rear • Brick arch|Portico • Entablature|Portico • Upper tablet|Halls • Continuous cores|Access • Lanterns)/.test(label))addFloor(vertices,faces,omRoofs)
+   if(label==='Portico • Columns')registerPortico(vertices,faces)""")
+js['oldmain']=change(js['oldmain'],'function clipCourt(b){','function clipCourt(b){\n clipRect(b,-7.70,7.70,12.49,15.42,138,234,113,212)\n clipRect(b,-7.74,7.74,-20.50,15.35,100,265,55,254)\n clipRect(b,-25.52,25.52,-.16,15.04,100,265,55,254)\n clipRect(b,25.32,35.13,-7.5,18.82,100,265,55,254)\n clipRect(b,-35.13,-25.32,-7.5,18.82,100,265,55,254)\n clipRect(b,35.02,36.11,6.225,7.837,100,265,55,254)\n clipRect(b,-36.00,-28.89,18.72,21.34,100,265,55,254)\n for(const z of [-10.26,-7.1,-3.99,-.817,5.428,8.578,11.776])clipRect(b,-36.864,-35.04,z+4.01,z+5.71,100,265,55,254)\n for(const x of [-33.17,-30.15,-27.13])clipRect(b,x-.85,x+.85,-9.464,-7.4,100,265,55,254)')
+js['oldmain']=change(js['oldmain'],'\n buildCourt()','\n buildCourt();omStart()')
+js['oldmain']=change(js['oldmain'],'  const m=new T.Mesh(g,clay)',"""  const masked=new Set(data.foyer.remove[kind]||[])
+  if(masked.size)g.setIndex(new T.BufferAttribute(g.index.array.filter(index=>!masked.has(Math.floor(index/3))),1))
+  omRoofTrim(g,kind)
+  const m=new T.Mesh(g,clay)""")
+js['oldmain']=change(js['oldmain'],'function setPublicBar(){','function setPublicBar(){\n if(omNav())return')
+js['buildings']=change(js['buildings'],'function collision(x,z,y,r=.34,bottom=1.72){',"""function collision(x,z,y,r=.34,bottom=1.72){
+ if(!room&&mode==='walk'&&abs(x-oldX)<41&&abs(z-oldZ)<41){const a=omLocal(x,z,y);if(omZone(...a))return omBlock(...a)?{name:'Old Main'}:null}""")
+js['buildings']=change(js['buildings'],";entrance(a,b,oldA,'Old Main','hall')","")
+js['motion']=change(js['motion'],'if(room?.space||!ccStep(x*t,z*t)','if(room?.space||!omStep(x*t,z*t)&&!ccStep(x*t,z*t)')
+js['motion']=change(js['motion'],'function groundAt(x,z,y){',"""function groundAt(x,z,y){
+ if(!room&&mode==='walk'&&abs(x-oldX)<41&&abs(z-oldZ)<41){const a=omLocal(x,z,y);if(onOmRoof()){const s=omSkin(a[0],a[1]);if(isFinite(s))return oldBase+2.424+s}else if(omZone(...a))return oldBase+2.424+omFloor(...a)}""")
+js['motion']=change(js['motion'],'const top=room?.space?', 'const top=omHere()?oldBase+2.424+omTop(...omLocal())-1.72:room?.space?')
+js['motion']=change(js['motion'],'const zoom=room?.space||ccHere','const zoom=room?.space||omHere()||ccHere')
+js['motion']=change(js['motion'],' const head=ccHere',' const head=omHere()?p.y+1.64+(om.lift||0):ccHere')
+js['motion']=change(js['motion'],'if(!hc.hold&&!room?.space?.study','if(!om.inspect&&!hc.hold&&!room?.space?.study')
+js['motion']=change(js['motion'],'hc.hold=false; if((u||v||keys.Space',"{hc.hold=false;om.inspect=false;om.lift=0;om.shot=''} if((u||v||keys.Space")
+js['motion']=change(js['motion'],' clearShot();extraEye=0;leaveRide();room=null;', " om.air=null;om.roof=false;om.returnHere=null;om.lift=0;om.inspect=false;om.shot='';clearShot();extraEye=0;leaveRide();room=null;")
+js['motion']=change(js['motion'],'function step(dt){','function step(dt){\n if(om.air){omLeapTick(dt);return}')
+# The east exterior treads turn tightly. Limit each physics update to less
+# than half a tread even at low frame rates or while running.
+js['motion']=change(js['motion'],'dt*max(1,abs(p.speed))/.28', "dt*max(1,abs(p.speed))/(mode==='walk'&&!room&&abs(p.x-oldX)<54&&abs(p.z-oldZ)<54?.118:.28)")
+js['atlas']=change(js['atlas'],"if(e.code==='Space'&&!ride&&mode!=='fly'", "if(e.code==='Space'&&!ride&&omJump())return\n  if(e.code==='Space'&&!ride&&mode!=='fly'")
+js['motion']=change(js['motion']," if(a.view){publicView(a.view,a);return}", """ if(a.kind==='hall'&&a.name.startsWith('Old Main · ')){omAim('foyer');return}
+ if(a.view){publicView(a.view,a);return}""")
+js['motion']=change(js['motion'],'function draw(dt=.01){','function draw(dt=.01){\n omTick(dt);omMapUpdate()')
+js['motion']=change(js['motion'],'function interact(){','function interact(){\n if(omInteract())return')
+js['motion']=change(js['motion'],'function transport(next){','function transport(next){\n if(om.air||omHere()||onOmRoof()&&next!=="fly")return')
+js['motion']=change(js['motion'],"if(before==='fly')landClear(mode==='kart'?1:.46)","if(before==='fly'&&!(mode==='walk'&&roofFromFlight()))landClear(mode==='kart'?1:.46)")
+js['motion']=change(js['motion'],"p.x=clamp(p.x+x*dt,-2248,2248)","const rx0=p.x,rz0=p.z,rh0=p.y;p.x=clamp(p.x+x*dt,-2248,2248)")
+js['motion']=change(js['motion'],"terrain(p.x,p.z)+.64,880)","terrain(p.x,p.z)+.64,880);roofFly(rx0,rz0,rh0)")
+
+js['atlas']=change(js['atlas'],"$('guide').textContent=info","$('guide').textContent=info&&e?.name?.startsWith('Old Main · ')?'E   View foyer   ·   Shortcut':info;omHint()")
+js['sky']=change(js['sky'],'particles.visible=!room&&weather>=2','particles.visible=!room&&omHere()!==1&&weather>=2')
+js['play']=change(js['play'],' const set=ride?',""" const set=omHere()?[['WASD','Walk'],['Shift','Run'],['Space','Jump'],['M','Floor map']]:ride?""")
+js['play']=change(js['play'],'sel.onchange=()=>{const i=+sel.value;',"""sel.add(new Option('Old Main · Foyer','-2'));sel.add(new Option('Clock balcony','-3'))
+ sel.onchange=()=>{const i=+sel.value;if(i===-2||i===-3){omAim(i===-2?'foyer':'omDeck');sel.blur();$('view').focus();return}""")
+js['play']=change(js['play'],'if(installSch())return',"if(!location.hash||Object.hasOwn(omViews,location.hash.slice(1))){installSch();omAim(location.hash.slice(1)||'foyer');return} if(installSch())return")
+js['play']=change(js['play'],'window.explore={','window.explore={roofHop,omSkin,onOmRoof,transport,upperAt,cellarZone,levelBlock,oldA,wingShift,omSupport,om,omAim,omWorld,omLocal,omZone,omFloor,omBlock,omTop,omHere,omStep,omTick,omViews,omJump,omRoofs,surfaceTop,')
+html=html.replace('</style>',local('foyer_map.css')+'</style>')
+js['atlas']=change(js['atlas'],"if(e.code==='KeyM')mini=!mini","if(e.code==='KeyM'){if(omHere())omMapToggle();else mini=!mini}")
+js['atlas']=change(js['atlas'],"if(e.code==='Escape'){menu(!paused);return}","if(e.code==='Escape'){if(!paused&&omHere()&&omGuide.open)omMapToggle();else menu(!paused);return}")
+js['atlas']=change(js['atlas'],"$('minibox').hidden=!mini||!!room;if(mini&&!room)drawMap()","$('minibox').hidden=!mini||!!room||!!omHere();if(mini&&!room&&!omHere())drawMap()")
 code='<script>/*\n'+asset('LICENSE')+'\n*/\n'+asset('three.min.js')+'</script>\n<script>\n(async()=>{\n'
 code+='\n'.join('\n// '+name+'\n'+js[name] for name in names)+'\n})().catch(fail)\n</script>'
 html=html.replace('University Park · Library Walk | RetroCart','Campus3D-AI · Penn State University Park')

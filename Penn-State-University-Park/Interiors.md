@@ -1,15 +1,21 @@
 # Inside University Park
 
-[**Download Walk.html**](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.2.0/Walk.html) · [**Read the illustrated study**](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.2.0/Campus-Reconstruction.pdf) · [Campus landmarks](PROGRESS.md)
+[**Download Walk.html**](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.3.0/Walk.html) · [**Read the illustrated study**](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.3.0/Campus-Reconstruction.pdf) · [Campus landmarks](PROGRESS.md)
 
 Remember the green lamps in Pattee? Try climbing the stairs from the Mall entrance. Then head to the Creamery and see if you can find the patio door under the pennants.
 
-Version **v0.2.0** puts all these visits in one offline file. Open the downloaded **Walk.html** in a desktop browser with WebGL 2. Use **WASD** to walk, drag to look around and press **H** to hide the controls. No Blender installation is required.
+Version **v0.3.0** puts all these visits in one offline file. Open the downloaded **Walk.html** in a desktop browser with WebGL 2. Use **WASD** to walk, drag to look around and press **H** to hide the controls. No Blender installation is required.
 
 **Jump to a view.** Add one of the shortcuts below to the end of the local file address in your browser, then press Enter. For example, the address might end in `Walk.html#inside-reading`. If the file is already open, reload it once after changing the shortcut.
 
 | Where to start | Shortcut | What to try |
 | --- | --- | --- |
+| Old Main grand stair hall | `#foyer` | Walk upstairs, turn toward the entrance and press **M**. |
+| Old Main gallery | `#omWingback` | Look for the lamp and wing chair under the horses. |
+| Old Main basement | `#om018` | Try the stair and look back from outside. |
+| Third and fourth floors | `#omThree` or `#omFour` | Compare the white interiors with the floor map. |
+| Tower approach and deck | `#omUp` or `#omDeck` | The final connection is a shortcut. |
+| Steidle and Lewis Katz | `#steidle` or `#katz` | Explore the two exteriors. |
 | Pattee Mall entrance | `#inside-mallHall` | Follow the center aisle and climb either staircase. |
 | Humanities Reading Room | `#inside-reading` | Choose **Windsor chair** or **Green lamps**. |
 | West Pattee Immersive Lab | `#inside-main` | Press **G** to move the sliding glass doors. |
@@ -19,6 +25,22 @@ Version **v0.2.0** puts all these visits in one offline file. Open the downloade
 | HUB lawn terrace | `#hubTerrace` | Cross the lounge and climb to the Pollock Road exit. |
 | Berkey Creamery | `#creamInside` | Try **Brewers**, **Taps** and **Back door**. |
 | Curtin Road walk | `#creamRoute0` | Follow the sidewalk toward the Intramural Building. |
+
+## Inside Old Main
+
+| From the entrance | From the gallery |
+| --- | --- |
+| ![Stair hall with the two busts and sweeping return flights](Library/images/foyer.jpg) | ![Looking across the upper railing toward the front windows](Library/images/omBalcony.jpg) |
+
+At the foot of the staircase, look for Pugh and Atherton. Walk up to the mural and turn left or right. The model includes the repeating ironwork, decorated column tops, chandelier, hanging lanterns and gallery seating. The painted scenes are original interpretations.
+
+Press **M** for the current floor. The basement and floors 1–4 share a model. The map comes from that model, so a missing doorway can disappear from both. Compare it with the [original evacuation diagrams](https://equity.psu.edu/staff/evacuation-maps/old-main.pdf). White walls, steps and doors mark places where the evidence ran out. Room sizes, door swings and floor heights are estimates.
+
+| The floor map in the hall | The stair by 401 |
+| --- | --- |
+| ![Old Main’s floor map over the game view](Library/images/Floor-map.jpg) | ![The white flight leading toward the upper landing](Library/images/omUp.jpg) |
+
+The final turns to the tower remain unknown. Use the shortcut on the upper landing or select **Tower deck**. For a different kind of tour, follow [the test that missed the projecting stair at 018](Research/Self-tests.md).
 
 ## Pattee and Paterno Libraries
 
@@ -68,4 +90,4 @@ At `#creamBackDoor`, walk forward and the glass doors should swing open. The pat
 
 The [campus walk video](https://www.youtube.com/watch?v=GGRjOBS3U2g) helped with the first stretch of Curtin Road. The modeled route continues past East Halls to the Intramural Building entrance, about **536 m** in the model. Several buildings along the way are still rough, and the walk ends outside the IM doors.
 
-All pictures here are game views. The [illustrated study](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.2.0/Campus-Reconstruction.pdf) shows how the reconstructions changed as more evidence came in. The layouts are for exploration and may differ from the buildings today.
+All pictures here are game views. The [illustrated study](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.3.0/Campus-Reconstruction.pdf) shows how the reconstructions changed as more evidence came in. The layouts are for exploration and may differ from the buildings today.

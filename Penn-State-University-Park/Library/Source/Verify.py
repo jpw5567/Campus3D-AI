@@ -78,9 +78,11 @@ print('Schwab',sum(len(f) for parts in schwab.values() for v,f in parts.values()
 buildings={'Schwab':schwab}
 for stem,title,series in [('carnegie','Carnegie',None),('botany','Old Botany',None),
                           ('sparks','Sparks',60),('burrowes','Burrowes',70),('mcallister','McAllister',80),('henderson','Henderson',90),('hub','HUB-Robeson',100),('willard','Willard',110),('chandlee','Chandlee',120),
-                          ('library','Pattee',130),('bbh','BBH',140),('davey','Davey',150),('pond','Pond',160)]:
+                          ('library','Pattee',130),('bbh','BBH',140),('davey','Davey',150),('pond','Pond',160),
+                          ('steidle','Steidle',170),('katz','Lewis Katz',180)]:
     path=source/(stem+'.json')
-    if series and not (path.exists() and (source/(stem+'.py')).exists()):continue
+    if series:
+        assert path.exists() and (source/(stem+'.py')).exists(),stem
     groups=json.loads(path.read_text(encoding='utf8'))
     assert groups,stem
     for block,parts in groups.items():
@@ -89,9 +91,21 @@ for stem,title,series in [('carnegie','Carnegie',None),('botany','Old Botany',No
             assert len(label.split(' ',1)[0])==6,(stem,label)
             assert verts and faces and all(len(v)==3 and all(map(isfinite,v)) for v in verts),(stem,label)
             assert all(len(set(f))==len(f)==3 and min(f)>=0 and max(f)<len(verts) for f in faces),(stem,label)
-    buildings[title]=groups
+    # The original linked master predates these two standalone studies.
+    if stem not in ('steidle','katz'):
+        buildings[title]=groups
     print(title,len(groups),'sections',sum(len(f) for p in groups.values() for v,f in p.values()),'triangles.')
 assert {'45','46','47','48'}<={k[:2] for k in buildings['Old Botany']}
+foyer=json.loads((source/'foyer.json').read_bytes())
+assert foyer['meshes'] and all((source/'Fresco'/(name+'.jpg')).is_file()
+    for name in ('east','north','west','portraits','damask','chintz'))
+face_count=0
+for group,material,points,uv,indices in foyer['meshes']:
+    assert points and len(points)%3==0 and all(map(isfinite,points)),group
+    assert len(uv)==len(points)//3*2 and all(map(isfinite,uv)),group
+    assert indices and len(indices)%3==0 and min(indices)>=0 and max(indices)<len(points)//3,group
+    face_count+=len(indices)//3
+print('Old Main interior and tower studies',len(foyer['meshes']),'meshes',face_count,'triangles.')
 if bpy is not None:
     campus=bpy.context.scene
     assert len(buildings)==14

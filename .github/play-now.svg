@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="292" height="56" viewBox="0 0 292 56" role="img" aria-labelledby="title">
-  <title id="title">Play Now — download Walk.html (32 MB)</title>
+  <title id="title">Play Now — download Walk.html (39 MB)</title>
   <rect x="0.5" y="0.5" width="291" height="55" rx="12" fill="#064a98" stroke="#619ee2"/>
   <path fill="#fff" d="M24 18v20l16-10z"/>
   <g font-family="Arial,Helvetica,sans-serif" fill="#fff">
     <text x="53" y="35" font-size="21" font-weight="bold">Play Now</text>
     <path stroke="#8eb9e7" d="M166 14v28"/>
     <path d="M193 19v13m-5-5 5 5 5-5m-13 7v3h16v-3" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
-    <text x="212" y="34" font-size="16" font-weight="bold">32 MB</text>
+    <text x="212" y="34" font-size="16" font-weight="bold">39 MB</text>
   </g>
 </svg>

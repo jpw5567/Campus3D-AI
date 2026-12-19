@@ -21,3 +21,13 @@ Use volunteered original files and metadata only within the contributor’s perm
 2. Walk the approach both ways. Check the side of each stair, jump onto the rail and verify headroom under bridges or covered passages.
 3. Run the relevant checks in BUILD.md. If geometry intentionally changes, update the baseline in Blender/manifest.json after comparing the new counts and cameras. Reopen the linked scene from another folder to verify portability.
 4. Summarize the evidence, changes, tests and uncertainty in the pull request. Do not claim real-world accuracy from a collision test.
+
+## GPT self-tests for a reconstruction
+
+Read [the worked example](Penn-State-University-Park/Research/Self-tests.md) and [the reusable checklist](Penn-State-University-Park/Research/AI-Reconstruction-Checklist.md). Keep movement, geometry and source evidence separate in the results.
+
+- Start before the approach and finish beyond the defect. Turn around, repeat the journey and test the wall alongside the route.
+- Check both sides of the completed exterior in the exported walk. Save an approach view and an oblique reverse view. Look at the image before declaring the test passed.
+- Test the position and destination of each changed opening. A count alone missed two opposing errors on Old Main’s fourth floor.
+- Compare with a second source. An in-game map generated from the same geometry can reproduce the same mistake.
+- For Old Main run the normal and strict checks in [BUILD.md](Penn-State-University-Park/BUILD.md#old-main-self-tests). Report open findings even when every route passes. Explain any baseline change, show before and after views and record who spotted the error.

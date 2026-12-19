@@ -1,0 +1,35 @@
+{
+  "OldMain-Foyer.blend": {
+    "objects": {
+      "EMPTY": 315,
+      "LIGHT": 8,
+      "CAMERA": 1,
+      "MESH": 2509,
+      "FONT": 2
+    },
+    "faces": 530830,
+    "packed_images": 6
+  },
+  "Lewis-Katz.blend": {
+    "objects": {
+      "EMPTY": 1,
+      "CAMERA": 9,
+      "LIGHT": 1,
+      "MESH": 91,
+      "FONT": 1
+    },
+    "faces": 33097,
+    "packed_images": 0
+  },
+  "Steidle.blend": {
+    "objects": {
+      "EMPTY": 1,
+      "CAMERA": 9,
+      "LIGHT": 1,
+      "MESH": 76,
+      "FONT": 19
+    },
+    "faces": 85556,
+    "packed_images": 0
+  }
+}

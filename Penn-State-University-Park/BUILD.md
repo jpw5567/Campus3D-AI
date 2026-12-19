@@ -26,7 +26,7 @@ Run the relevant generator after editing the Python files. Each writes new geome
 | Old Main, steps, hardware and armillary sphere | `python kit.py` | `bounce.py` |
 | Schwab Auditorium and memorial bench | `python schwab.py` | `schwab_bake.py` |
 | Carnegie Building and surroundings | `python carnegie.py` | `carnegie_bake.py` |
-| Twelve other landmark groups, including the libraries | `python mall.py` | `mall_bake.py` |
+| Fourteen other landmark groups, including the libraries, Steidle and Lewis Katz | `python mall.py` | `mall_bake.py` |
 
 The plaza uses the supplied `court.json`. For the twelve groups in `mall.py`, update the building module’s saved views, collision shapes, rails and test routes when moving an entrance. Check the generated JSON changes before committing.
 
@@ -47,6 +47,24 @@ node review.cjs test
 ```
 
 The six checks exercise selected routes, entries, landings and railings. They replace the JSON reports in `Library/`. Inspect any nonempty error lists.
+
+## Old Main self-tests
+
+From `Library/Source`, use Node.js with Playwright and Chromium as above. Set `EDGE_PATH` to use Edge instead. The test runs offline against the compiled walk, writes [OldMain.json](Library/checks/OldMain.json) and saves two views of the stair by 018. Pass a separate output folder to keep the published report intact.
+
+```sh
+node OldMainSelfTest.cjs
+node OldMainSelfTest.cjs ../Walk.html ../review-output --strict
+```
+
+**Expect a nonzero exit from the strict command in v0.3.0.** The slab by 018 still projects past the terrace. Normal mode checks movement, doors, map markers and roof behavior and records the independent exterior finding. Strict mode also fails on that projection. Inspect [the two views and the reason for the failure](Research/Self-tests.md) before changing the expected values.
+
+To rebuild the hall after editing a `foyer_*.py` module, run `python foyer.py`, then `python game.py` and the tests above. The six illustrations in `Fresco/` ship with the source. To export new editable studies, use the commands below. They write to `Library/` and leave the published scenes in [Blender/Studies](Blender/Studies/) unchanged.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P foyer_blend.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P blend_pair.py
+```
 
 ## Check the new rooms
 

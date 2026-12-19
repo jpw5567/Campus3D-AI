@@ -7,15 +7,11 @@ function registerReturns(){
   const [X,Z]=toSite(x,z)
   doors.push({x:X,z:Z,t:oldA+theta,name:'Old Main · '+name,kind:'hall',level:level+oldBase})
  }
- route(0,-22.54,-pi/2,'North entrance')
- route(-36.79,7.22,pi,'West entrance')
- route(36.69,7.02,0,'East entrance')
+ // North door now opens directly onto the original landing.
+ // Upper east and west doorways are now physical openings in the hall.
  // East landing spans the undercroft. Its lower door is below the arch.
- route(36.69,7.02,0,'East lower entrance',-.923)
  box(36.68,7.031,1.34,2,1.378,2.308,'East landing')
  for(let s of [-1,1]){
-  route(s*22.901,-2.18,-pi/2,'North court')
-  route(s*12.752,-2.089,-pi/2,'Lower court',-1.652)
   box(s*11.606,-11.35,.364,20.512,-3,3.185,'Light well')
   box(s*10.08,-21.445,3.168,.315,-3,3.185,'Return wall')
   box(s*17.725,-8.228,8.097,.34,-3,3.185,'Return wall')

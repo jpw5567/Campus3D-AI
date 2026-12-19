@@ -6,7 +6,7 @@ function leafSpray(x,y,z,s,v,a,tint){
  face(pt(-1,-1),pt(1,-1),pt(1,1),pt(-1,1),tint,'bough',[0,0,1,1])
 }
 function studyTree(x,z,h,R,t,u,conifer){
- const aroundSchwab=hypot(x-schX,z-schZ)<63||hypot(x-caX,z-caZ)<61||hypot(x-bo.x,z-bo.z)<48||hypot(x+67.96,z-114.34)<73||hypot(x-6.72,z-40.42)<73||hypot(x-232.31,z-47.44)<67||hypot(x-306.84,z-110.69)<68||hypot(x-326.68,z+26.24)<105||hypot(x-54.47,z-254.13)<76||hypot(x-112.58,z-47.58)<62
+ const aroundSchwab=hypot(x+23.88,z-311.69)<65||hypot(x+120.53,z+1048.5)<85||hypot(x-schX,z-schZ)<63||hypot(x-caX,z-caZ)<61||hypot(x-bo.x,z-bo.z)<48||hypot(x+67.96,z-114.34)<73||hypot(x-6.72,z-40.42)<73||hypot(x-232.31,z-47.44)<67||hypot(x-306.84,z-110.69)<68||hypot(x-326.68,z+26.24)<105||hypot(x-54.47,z-254.13)<76||hypot(x-112.58,z-47.58)<62
  if(!aroundSchwab&&Math.hypot(x-197,z-188)>91||R<.4)return false
  const old=section;section='Lawn trees'
  const rnd=prng(991+Math.floor(x*60+z*130))

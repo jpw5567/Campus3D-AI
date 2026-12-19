@@ -1,0 +1,53 @@
+{
+  "scope": "Old Main game regression checks. Counts describe simulated movement and the current model only.",
+  "movement": {
+    "status": "PASS",
+    "stairRoundTripsFromGalleryAndWings": 18,
+    "basementToFirstFloorRoundTrips": 12,
+    "basementRouteRoundTrips": 36,
+    "separate018RoundTripsReachingPath": 18,
+    "throughBothSideEntrances": 12,
+    "doorsOnFloors1and2": 122,
+    "doorRoundTripsOnFloors1and2": 732,
+    "jumpsAtDoorwaysOnFloors1and2": 122,
+    "doorsOnB3and4": 161,
+    "doorRoundTripsOnB3and4": 483,
+    "roofCeilingAndShortcutAssertions": 63
+  },
+  "fourthFloorDoorChecks": {
+    "total": 49,
+    "corridorBy404": [
+      13.54,
+      16.41,
+      19.91,
+      24.93
+    ],
+    "bayBy416": [
+      -16.84
+    ],
+    "wall417to419": [],
+    "wallBlocksMovement": true
+  },
+  "mapLabelsAndMarkers": [
+    "Basement",
+    "Floor 1",
+    "Floor 2",
+    "2–3 · Landing",
+    "Floor 3",
+    "Floor 4",
+    "Tower deck"
+  ],
+  "exterior018": {
+    "measurement": "Distance the stair slab extends west of the terrace deck at its centerline, in model millimeters.",
+    "terraceEdgeX": -36080,
+    "stairEdgeX": -36454,
+    "projection": 374,
+    "status": "OPEN",
+    "caveat": "The user spotted the exposed white enclosure. A change in this offset alone cannot establish the correct exit shape.",
+    "images": [
+      "OldMain018-inside.jpg",
+      "OldMain018-outside.jpg"
+    ]
+  },
+  "review": "Compare the inside and outside views. Check the white enclosure, landing and path from both sides. Confirm against independent photos before accepting the shape."
+}

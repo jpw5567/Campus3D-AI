@@ -15,6 +15,12 @@ The model combines measurements and observations from different years. A footpri
 | Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | Additional streets, paths, buildings, points of interest, land use and traffic directions in and around State College. |
 | Centre Area Transportation Authority · [Transit data](https://catabus.com/developer-tools/) and [Blue Loop route](https://catabus.com/services-schedules/catabus/system-map/blue-loop-campus-route-schedule/) | The model fits the route to its road surfaces and traffic islands. It simulates travel times. |
 
+## Old Main, Steidle and Lewis Katz
+
+[Penn State’s evacuation diagrams](https://equity.psu.edu/staff/evacuation-maps/old-main.pdf) supplied ten views of five floors. They helped place adjoining rooms and stairs. Matching opposite sheet orientations left uncertain wall positions and heights. [The lighting project](https://sladenfeinstein.com/index.php/projects/details/pennsylvania-state-university), [Penn State’s account of the frescoes](https://www.psu.edu/news/campus-life/story/hidden-gems-land-grant-frescoes-old-main) and a [student tower tour](https://onwardstate.com/2022/04/28/photo-story-a-tour-of-old-mains-bell-tower/) helped identify fixtures, scenes and views. The game uses original illustrations. The tower shortcut is a modeling choice.
+
+For Steidle and Lewis Katz the project used the OPP building outlines and 2025 survey listed above. Checking matching vertices revealed a coordinate offset of about 0.93 m between the two exports. The fit informs the game’s geometry. No new site measurements were taken.
+
 ## Reading the architecture
 
 At Old Main, compare the [lawn view](https://commons.wikimedia.org/wiki/File:Old_Main_at_Pennsylvania_State_University_from_Old_Main_Lawn.jpeg), [terrace and portico](https://commons.wikimedia.org/wiki/File:Penn_state_old_main_summer.jpg) and [clock tower](https://commons.wikimedia.org/wiki/File:Penn_state_old_main_bell_tower.jpg) with the [restoration team's measurements](https://www.masonrypreservation.com/project/restoring-a-treasured-university-landmark-for-generations-to-come/). Penn State also documents the [armillary sphere](https://www.psu.edu/news/campus-life/story/old-main-beginnings-penn-state) and the [1871 bell](https://www.psu.edu/news/story/old-main-bell-penn-state).
@@ -29,6 +35,6 @@ The screenshots in this project show the model. The reference photographs belong
 
 ## Interiors and Curtin Road
 
-The [illustrated research notes](Research/Campus-Reconstruction.pdf) list records, publications and product references on pages 33–36. [Location notes](Interiors.md) describe the reconstructions and their gaps. Campus records, the public Immersive Lab tour, library archives, public photographs and manufacturers’ drawings informed the geometry. Some additional details came from visitor photos shared for this project. The working photo collection and its metadata stay outside the repository.
+The [illustrated research notes](Research/Campus-Reconstruction.pdf) list records, publications and product references on pages 41–45. [Location notes](Interiors.md) describe the reconstructions and their gaps. Campus records, the public Immersive Lab tour, library archives, public photographs and manufacturers’ drawings informed the geometry. Some additional details came from visitor photos shared for this project. The working photo collection and its metadata stay outside the repository.
 
 The badge in the public Creamery model is original project artwork. BUNN and other product names identify references. A candidate product does not establish which model Penn State purchased. This independent work has no university or manufacturer endorsement.

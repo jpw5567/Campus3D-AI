@@ -1,20 +1,22 @@
 # Penn State · University Park
 
-[**Get the offline walk**](Library/Walk.html) · [**15 landmark studies**](PROGRESS.md) · [**Blender models**](Blender/README.md) · [**Share photos**](../CONTRIBUTING.md)
+[**Get the offline walk**](Library/Walk.html) · [**17 landmark studies**](PROGRESS.md) · [**Blender models**](Blender/README.md) · [**Share photos**](../CONTRIBUTING.md)
 
 ![Pattee Library at the head of Pattee Mall in the campus model](Library/images/view110.jpg)
 
 ## New places to explore
 
-[Download the offline walk](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.2.0/Walk.html) · [See the new rooms and shortcuts](Interiors.md) · [Read the illustrated case study](Research/Campus-Reconstruction.pdf)
+[Download the offline walk](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.3.0/Walk.html) · [See the new rooms and shortcuts](Interiors.md) · [Read the illustrated case study](Research/Campus-Reconstruction.pdf)
 
-Start with the “Harry Potter Room” in Pattee or try the sliding glass door in the Immersive Lab. Visit the library café, look around two examples of student housing or step out of Berkey Creamery onto the patio. The HUB route now joins both stair halls through the dining area. The real height change near the east doors is still an open question.
+The walk opens in [Old Main’s grand stair hall](Interiors.md#inside-old-main). Press **M** for the floor map. The white spaces show tentative room layouts. Upstairs, try the gallery and the tower shortcut. Outside, look for the new Steidle and Lewis Katz models. [See what passed and what still looks wrong](Research/Self-tests.md).
 
-## From Pattee to Old Main
+You can also visit the “Harry Potter Room” in Pattee or try the sliding glass door in the Immersive Lab. Visit the library café, look around two examples of student housing or step out of Berkey Creamery onto the patio. The HUB route now joins both stair halls through the dining area. The real height change near the east doors is still an open question.
+
+## From Old Main to Pattee
 
 On GitHub, open [Walk.html](Library/Walk.html), choose **Download raw file** in the file toolbar and open the saved file in a desktop browser with WebGL. The map is self-contained. If you downloaded the repository ZIP, extract it first.
 
-The walk starts in front of Pattee Library. Look up at the reliefs, then turn around and follow the paths down Pattee Mall. Stop at Old Botany to try the doors. Its hall is based on an old Zoology plan. Continue toward Schwab Auditorium and Old Main. Look closely at the armillary sphere and its supports on the plaza.
+Head back through the middle pair of front doors to see the armillary sphere on the plaza. Walk around Old Main toward the Mall and continue past Schwab and Old Botany to Pattee. Try the doors at Old Botany along the way. Its hall follows a historical Zoology plan.
 
 For a shorter visit, use the landmark selector at the bottom of the screen. Try Davey’s covered bridge to Osmond, the glass terrace beside Biobehavioral Health or the lawn doors at Pond. Some high viewpoints start in flight.
 
@@ -29,6 +31,7 @@ For a shorter visit, use the landmark selector at the bottom of the screen. Try 
 | F | Fly or return to walking |
 | E | Use an available doorway or leave a room |
 | Number keys | Choose a view of the selected landmark |
+| M | Show the current floor map in Old Main |
 | H | Hide or restore the controls |
 
 | The return around Old Botany | A covered walk at Davey |

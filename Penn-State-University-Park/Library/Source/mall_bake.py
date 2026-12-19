@@ -3,7 +3,7 @@ from pathlib import Path
 import json,hashlib,sys
 here=Path(__file__).resolve().parent
 script=(here/'botany_bake.py').read_text(encoding='utf-8-sig')
-for name in sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['botany','sparks','burrowes','mcallister','henderson','hub','willard','chandlee','library','bbh','davey','pond']:
+for name in sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['botany','sparks','burrowes','mcallister','henderson','hub','willard','chandlee','library','bbh','davey','pond','steidle','katz']:
     src=here/(name+'.json')
     ao=here/(name+'-ao.json')
     if not src.exists():continue

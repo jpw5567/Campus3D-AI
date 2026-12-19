@@ -234,6 +234,9 @@ function finishFacade(m){
       }else if(matID==10.){
         shine=vec3(1.,.62,.24)*(.09+2.8*rcNight);
       }else if(!cel)base*=1.+.14*grain+.074*grit;
+      // At a long view the glazing bars are narrower than one screen pixel.
+      // Limit their peak contrast with the glass as their coverage drops.
+      if(matID==16.)base*=1.-.24*smoothstep(15.,43.,length(vViewPosition));
       if(matID==15.){
         // Broad white casing remains distinct from the slimmer glazing bars.
         base*=1.04+.075*grain;
