@@ -4,7 +4,7 @@
 
 I miss the shade on the walk from downtown State College to Pattee and Paterno Libraries. How much of that walk could I bring back?
 
-For now, I’m focusing on campus exteriors. This release covers Old Main, the lawn and the approaches from College Avenue. You can walk from the gates to the plaza, change the season and see how the light moves. I’ll return to interiors as better photos and plans become available.
+For now, I’m focusing on campus exteriors. This release is a more detailed model of Old Main and its lawn, from the bus stop on College Avenue to the roof above the front columns. You can walk from the gates to the plaza, change the season and see how the light moves. I’ll return to interiors as better photos and plans become available.
 
 [**Download the game**](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.4.0/Old-Main-Lawn.html) · [**Read the illustrated release notes**](Old-Main-Lawn-Release-Notes.pdf) · [Explore the full campus](../README.md)
 

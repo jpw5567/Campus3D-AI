@@ -1,10 +1,12 @@
 # Campus3D-AI
 
-## Old Main in four seasons
+## A more detailed model of Old Main and its lawn
 
 [**Download Old Main Lawn**](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.4.0/Old-Main-Lawn.html) · [**Read the illustrated release notes**](Penn-State-University-Park/Old-Main-Lawn/Old-Main-Lawn-Release-Notes.pdf) · [How to help](Penn-State-University-Park/Old-Main-Lawn/README.md#help-improve-old-main)
 
-I miss the shade on the walk from downtown State College to Pattee and Paterno Libraries. For now, I’m focusing on exteriors, starting with Old Main Lawn. Try the same walk in all four seasons or click **Campus now** to try an experimental weather simulation.
+I miss the shade on the walk from downtown State College to Pattee and Paterno Libraries. For now, I’m focusing on exteriors. I started with a more detailed version of Old Main and the walk up from College Avenue.
+
+Look for the curved steps at the bus stop, follow the slope of the lawn to the plaza, then fly up to see the windows and the shallow roof above the columns. Explore the same view in **all four seasons** or try **Campus now**, an experimental weather simulation.
 
 | Spring | Summer | Autumn | Winter |
 | --- | --- | --- | --- |
