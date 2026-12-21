@@ -4,7 +4,13 @@
 
 ![Pattee Library at the head of Pattee Mall in the campus model](Library/images/view110.jpg)
 
-## New places to explore
+## Old Main Lawn in four seasons
+
+[Download the standalone exterior](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.4.0/Old-Main-Lawn.html) · [Read the release notes](Old-Main-Lawn/Old-Main-Lawn-Release-Notes.pdf) · [Help improve the model](Old-Main-Lawn/README.md#help-improve-old-main)
+
+Try the walk from College Avenue to the plaza in spring, summer, autumn or winter. **Campus now** uses a nearby weather report to approximate the scene. For interiors and the rest of University Park, open the full campus walk below.
+
+## The full campus walk
 
 [Download the offline walk](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.3.0/Walk.html) · [See the new rooms and shortcuts](Interiors.md) · [Read the illustrated case study](Research/Campus-Reconstruction.pdf)
 

@@ -1,5 +1,19 @@
 # Campus3D-AI
 
+## Old Main in four seasons
+
+[**Download Old Main Lawn**](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.4.0/Old-Main-Lawn.html) · [**Read the illustrated release notes**](Penn-State-University-Park/Old-Main-Lawn/Old-Main-Lawn-Release-Notes.pdf) · [How to help](Penn-State-University-Park/Old-Main-Lawn/README.md#help-improve-old-main)
+
+I miss the shade on the walk from downtown State College to Pattee and Paterno Libraries. For now, I’m focusing on exteriors, starting with Old Main Lawn. Try the same walk in all four seasons or click **Campus now** to try an experimental weather simulation.
+
+| Spring | Summer | Autumn | Winter |
+| --- | --- | --- | --- |
+| ![Old Main in spring](Penn-State-University-Park/Old-Main-Lawn/images/spring.jpg) | ![Old Main in summer](Penn-State-University-Park/Old-Main-Lawn/images/summer.jpg) | ![Old Main in autumn](Penn-State-University-Park/Old-Main-Lawn/images/autumn.jpg) | ![Old Main in winter](Penn-State-University-Park/Old-Main-Lawn/images/winter.jpg) |
+
+Open **Old-Main-Lawn.html** in desktop Chrome or Edge. The scene runs offline except for the optional weather report. To go inside Old Main or explore the rest of campus, use the full walk below.
+
+## The full campus walk
+
 [![Play Now — download the Penn State walk (39 MB)](.github/play-now.svg)](https://github.com/jpw5567/Campus3D-AI/releases/download/v0.3.0/Walk.html)
 
 Open the downloaded **Walk.html** in Chrome or Edge on your computer. It runs offline, with no installation or Blender required.
@@ -10,7 +24,7 @@ Open the downloaded **Walk.html** in Chrome or Edge on your computer. It runs of
 
 I studied mathematics at Penn State. When I started this, I knew absolutely nothing about 3D modeling or game development. I just wanted to walk around my old campus again.
 
-## You can finally go inside Old Main
+## Inside Old Main
 
 I started with the view from the lawn. Now you can walk up the grand staircase, turn around on the landing and look back through the columns toward the front doors. Try **M** to see which floor you’re on.
 
@@ -39,7 +53,7 @@ The [revised 45-page paper](Penn-State-University-Park/Research/README.md) follo
 
 My goal is to recreate **Penn State’s University Park campus and the surrounding neighborhoods of State College** in 3D, inside and out, right down to the weird little things that only someone who lived here would remember.
 
-I want you to be able to revisit campus in **all four seasons**. Imagine spring rain on College Avenue, summer mist lifting off Old Main Lawn, autumn leaves swirling down Pattee Mall and that quiet walk home from the library as snow piles up along the sidewalks.
+I’d love to extend **all four seasons** to the rest of campus. Imagine spring rain on College Avenue, summer mist lifting off Old Main Lawn, autumn leaves swirling down Pattee Mall and that quiet walk home from the library as snow piles up along the sidewalks.
 
 **Want to build your own campus in 3D?** Students, alumni and staff from any university are welcome to join Campus3D-AI and lead the reconstruction of their own campus. Each university gets its own folder in this repository. [Tell us which campus you’d like to build](https://github.com/jpw5567/Campus3D-AI/issues/new?title=New%20campus%20idea).
 

@@ -2,6 +2,12 @@
 
 [Explore the campus](README.md) · [Read the photo guide](../CONTRIBUTING.md) · [Share a photo](https://github.com/jpw5567/Campus3D-AI/issues/new?template=campus-photo.yml)
 
+## New in v0.4.0
+
+[Old Main Lawn](Old-Main-Lawn/README.md) is a separate exterior scene with four seasons, a sloping lawn, revised windows and stairs, the College Avenue bus stop and an experimental weather setting. The full walk and Blender studies are unchanged.
+
+The lawn grade comes from the campus elevation grid. We used the 2025 laser survey and mapped stair outlines to revise the west walk. Its three rises remain estimates. Road edges, planting and tree heights still need review. [See the matched views and sources](Old-Main-Lawn/Old-Main-Lawn-Release-Notes.pdf).
+
 ## New in v0.3.0
 
 | Place | What you can explore | Still uncertain |
