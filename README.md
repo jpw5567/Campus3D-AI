@@ -1,5 +1,18 @@
 # Campus3D-AI
 
+## University of Iowa · Iowa City campus walks
+
+[**Download Iowa Explorer (ZIP, 130 MB)**](https://github.com/jpw5567/Campus3D-AI/releases/download/iowa-v0.1.0/Iowa-Explorer.zip) · [Map, controls and troubleshooting](University-of-Iowa/README.md)
+
+Start on the east lawn of the Old Capitol, walk past Jessup and Macbride, or explore downtown Iowa City. The map offers seven starting points and loads one area at a time. Try the same walk in different seasons, weather and light.
+
+1. Download **Iowa-Explorer.zip** above. It contains all seven walks. GitHub’s green **Code** button and the **Source code** files on the release page are for the project source and leave out the playable walk.
+2. **Extract the entire ZIP.** In Windows, right-click it and choose **Extract All…**. On a Mac, double-click the ZIP.
+3. In the extracted folder, open **`index.html`** in desktop Edge or Chrome. Keep `walk.html`, `assets` and `previews` beside it. You can play offline.
+4. Choose **A3 · Old Capitol** and click **Enter walk**. Use **WASD** to move, drag to look around, and press **M** to choose another area.
+
+---
+
 ## Release v0.4.0 · December 21, 2026
 
 ### A more detailed model of Old Main and its lawn
